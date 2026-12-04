@@ -11,7 +11,7 @@ M.focus.widget=function(el){
     <g id="lc" style="opacity:0;transition:opacity .5s"><rect x="140" y="88" width="110" height="78" rx="8" fill="none" stroke="#a24c27" stroke-width="3" stroke-dasharray="6 4"/><text x="148" y="184" font-size="12" font-weight="700" fill="#a24c27">四接：防波堤、圍堤造地、卸收碼頭</text></g>
   </svg>
   <div class="wg-note" id="wn">四接工程與兩種保護區的位置關係。</div>
-  <div class="wg-cap">示意圖，非實際範圍。依據 4/24 聲明稿：工程位於基隆水產動植物保育區與一級海岸保護區。</div>`;
+  <div class="wg-cap">示意圖，非實際範圍。依據 04.24 聲明稿：工程位於基隆水產動植物保育區與一級海岸保護區。</div>`;
   const on={a:0,b:0,c:0},note=el.querySelector('#wn');
   el.querySelectorAll('.wg-tabs button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;on[k]^=1;b.classList.toggle('on',!!on[k]);el.querySelector('#l'+k).style.opacity=on[k];
     note.innerHTML=on.a&&on.b&&on.c?'三層全打開：四接的海事工程<b>同時壓在兩種保護區上</b>，一旦動工，損害難以回復。':'四接工程與兩種保護區的位置關係。'});

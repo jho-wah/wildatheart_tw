@@ -1,3 +1,5 @@
+/* 數字等寬：日期、數字卡上下對齊 */
+html{font-variant-numeric:tabular-nums lining-nums}
 /* 字型：蘋果裝置用內建宋體／蘋方；沒有這兩套字的裝置（如 Android）改用思源宋體／黑體，不再落到手機預設字型 */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap");
 :root{

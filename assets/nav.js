@@ -142,6 +142,7 @@
 .site-ft .cp{max-width:1080px;margin:28px auto 0;padding:16px 24px 0;border-top:1px solid rgba(254,254,254,.3);font-size:12.5px;opacity:.85}
 body[class*="th-"] .site-ft{background:var(--th)}
 body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
+.site-ft .sns a.old{width:auto;height:42px;padding:0 16px;gap:5px;border-radius:21px;background:none;border:1.5px solid rgba(254,254,254,.7);font-size:14px;font-weight:700;white-space:nowrap}
 @media(max-width:820px){.site-ft .in{grid-template-columns:1fr}.site-ft .lg{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:16px;max-width:none}.site-ft .lg>a{align-self:auto;flex:0 1 230px;min-width:0}.site-ft .lg .badge{flex:none;margin:0;padding:0}.site-ft .lg .badge img{height:52px}}
 @media print{.site-ft .sns{display:none}}`;
   document.head.appendChild(s);
@@ -160,26 +161,28 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
     ['YouTube','https://youtube.com/@wildatheart-ngo',S('<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>')]
   ];
   const EN=/^en/.test(document.documentElement.lang);
+  // 新官網首頁（Logo 連結）；舊官網放在頁尾
+  const HOME="https://jho-wah.github.io/wildatheart_tw/home/"+(EN?"en.html":""),OLD="https://www.wildatheart.org.tw/";
   const ORG=EN?'Taiwan Wild at Heart Legal Defense Association':'台灣蠻野心足生態協會';
   const W=EN?{sup:'Support Us',ct:'Contact Us',tel:'Phone',fax:'Fax',mail:'Email',adr:'Address',addr:'9F, No. 63, Sec. 1, Hangzhou S. Rd., Zhongzheng Dist., Taipei 100022, Taiwan',fl:'Follow Us',badge:'1% for the Planet Member',cp:'© Copyright 2026 Taiwan Wild at Heart Legal Defense Association. All rights reserved.'}:{sup:'支持蠻野',ct:'聯絡我們',tel:'電話',fax:'傳真',mail:'電子郵件',adr:'地址',addr:'100022 台北市中正區杭州南路一段63號9樓',fl:'追蹤我們',badge:'1% for the Planet 會員',cp:'© Copyright 2026 台灣蠻野心足生態協會 版權所有'};
   // 頁首 Logo
   const hw=document.querySelector('.hero .wrap');
   if(hw&&hw.querySelector(".crumb,.topnav,a.home"))hw.classList.add("wl-r");
-  if(hw&&!hw.querySelector('.wlogo'))hw.insertAdjacentHTML("afterbegin",`<div class="wlogo-row"><a class="wlogo" href="https://www.wildatheart.org.tw/" target="_blank" rel="noopener"><img src="${L(document.body.className.includes("th-")?"logo-black-text.png":"logo-white-text.png")}" alt="${ORG}" onerror="this.parentNode.remove()"></a>${document.body.dataset.home!==undefined?`<div class="wl-act"><a class="wl-sup" href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">${W.sup}</a></div>`:""}</div>`);
+  if(hw&&!hw.querySelector('.wlogo'))hw.insertAdjacentHTML("afterbegin",`<div class="wlogo-row"><a class="wlogo" href="${HOME}"><img src="${L(document.body.className.includes("th-")?"logo-black-text.png":"logo-white-text.png")}" alt="${ORG}" onerror="this.parentNode.remove()"></a>${document.body.dataset.home!==undefined?`<div class="wl-act"><a class="wl-sup" href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">${W.sup}</a></div>`:""}</div>`);
   // 首頁：語言切換移到「支持蠻野」旁（電腦在下方、手機在右邊）
   const wa=hw&&hw.querySelector('.wl-act'),lg=document.querySelector('.mnav .lang');
   if(wa&&lg){wa.appendChild(lg);wa.parentNode.classList.add('has-act')}
   // 頁尾
   const ft=document.createElement('footer');ft.className='site-ft';ft.id='contact';
   ft.innerHTML=`<div class="in">
-    <div class="lg"><a href="https://www.wildatheart.org.tw/" target="_blank" rel="noopener"><img src="${L('logo-white-text.png')}" alt="${ORG}" onerror="this.closest('.lg').firstChild.textContent='${ORG}'"></a><span class="badge"><img src="${L('1percent-planet.png')}" alt="${W.badge}" onerror="this.parentNode.remove()"></span></div>
+    <div class="lg"><a href="${HOME}"><img src="${L('logo-white-text.png')}" alt="${ORG}" onerror="this.closest('.lg').firstChild.textContent='${ORG}'"></a><span class="badge"><img src="${L('1percent-planet.png')}" alt="${W.badge}" onerror="this.parentNode.remove()"></span></div>
     <div><h2>${W.ct}</h2><ul>
       <li>${IC.tel}<span class="sr">${W.tel}</span><a href="tel:+886223825789">${EN?'+886-2-2382-5789':'02-2382-5789'}</a></li>
       <li>${IC.fax}<span class="sr">${W.fax}</span><span>${EN?'+886-2-2382-5810':'02-2382-5810'}</span></li>
       <li>${IC.mail}<span class="sr">${W.mail}</span><a href="mailto:comment@wildatheart.org.tw">comment@wildatheart.org.tw</a></li>
       <li>${IC.pin}<span class="sr">${W.adr}</span><a href="https://maps.google.com/?q=100022 台北市中正區杭州南路一段63號9樓" target="_blank" rel="noopener">${W.addr}</a></li>
     </ul></div>
-    <div id="follow"><h2>${W.fl}</h2><div class="sns">${SNS.map(([n,u,ic])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ic}</a>`).join('')}</div></div>
+    <div id="follow"><h2>${W.fl}</h2><div class="sns">${SNS.map(([n,u,ic])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ic}</a>`).join('')}<a class="old" href="${OLD}" target="_blank" rel="noopener">${EN?'Previous site':'舊版官網'}<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8M9 8h7v7"/></svg></a></div></div>
   </div>
   <div class="cp">${W.cp}</div>`;
   document.body.appendChild(ft);

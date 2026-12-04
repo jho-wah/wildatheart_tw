@@ -7,7 +7,7 @@ M.focus.widget=function(el){
   <div class="bubble" id="b3"><small>環境部</small>照單全收交通部的說法</div>
   <div class="wg-note" id="wn"></div>`;
   const note=el.querySelector('#wn'),B={a:el.querySelector('#b1'),b:el.querySelector('#b2'),c:el.querySelector('#b3')};
-  const T={a:'自己的報告書寫得很清楚：這是<b>外海</b>。',b:'一遇到環評，就改口成<b>防波堤內</b>。前後說法矛盾。',c:'所以，環團在 9/16 正式對環境部提起<b>公民訴訟</b>，並聲請南填方區停工。'};
+  const T={a:'自己的報告書寫得很清楚：這是<b>外海</b>。',b:'一遇到環評，就改口成<b>防波堤內</b>。前後說法矛盾。',c:'所以，環團在 09.16 正式對環境部提起<b>公民訴訟</b>，並聲請南填方區停工。'};
   const show=k=>{Object.entries(B).forEach(([x,b])=>{b.classList.toggle('on',x===k);b.style.opacity=x<=k?1:.35});
     el.querySelectorAll('.wg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));note.innerHTML=T[k]};
   el.querySelectorAll('.wg-tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));

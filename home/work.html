@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我們做了這些事｜台灣蠻野心足生態協會</title>
+<link rel="stylesheet" href="../assets/project.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body data-home>
+<header class="hero wk-hero" id="top"><div class="wrap">
+  <nav class="topnav"><a class="home" href="index.html">← 回首頁</a></nav>
+  <p class="say" data-rng></p>
+  <h1>我們做了這些事</h1>
+  <p class="mis">每一場記者會、每一次出庭、每一份審查意見，都記錄在這裡。依行動類型與月份整理，清單取自協會的工作成果統計。</p>
+  <div class="outl" id="wjump"></div>
+</div></header>
+<main class="wrap">
+  <div id="kinds"></div>
+  <p class="src">資料來源：協會 2026 年工作成果統計。只列出公開的行動，內部會議與討論不在其中。</p>
+</main>
+<script src="../assets/stats.js"></script>
+<script src="work.js"></script>
+<script>(()=>{const W=window.WORK;document.getElementById('wjump').innerHTML=W.all.map(x=>`<a href="#${x.id}">${(document.documentElement.lang==='en'?x.en:x.zh)[1]}</a>`).join('')})();</script>
+<script>window.FTOC=[["#top","頂端"],["#press","記者會"],["#legal","法律行動"],["#review","環評與都計審查"],["#events","講座、活動、擺攤"]];</script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

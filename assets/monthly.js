@@ -7,9 +7,11 @@ const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
 const prl=(id,l)=>id?`<a class="pr" href="${POST(id)}" target="_blank" rel="noopener">${l||(/^https?:/.test(id)?'報導':'新聞稿')} ↗</a>`:'';
 const pjl=p=>p?`<a class="pj" href="projects/${p}.html">專案 →</a>`:'';
 const ym=d=>{const[y,mo]=d.split('/');return [+y,+mo]};
+// 顯示用日期：「2026 / 3 / 2」「3/2」→「2026.03.02」「03.02」，資料檔不用改
+const FD=s=>String(s).replace(/\s*\/\s*/g,'/').replace(/\s*–\s*/g,'–').replace(/\d+(?:\/\d+)+/g,v=>v.split('/').map(p=>p.padStart(2,'0')).join('.')).replace(/–(\d)(?!\d)/g,'–0$1');
 
 // 對外顯示時拿掉開頭的同仁代號，例如「CK.YT 中火開庭」→「中火開庭」
-const clean=s=>s.replace(/^\+/,'').replace(/^(?:[A-Za-z]+|[一-龥]{2,5})(?:\.(?:[A-Za-z]+|[一-龥]{2,5}))+\s*/,'').replace(/^(?:[A-Z]{2,3}|ALL)\s+/,'').replace(/^[A-Z]{2}(?=[「《])/,'').replace(/（[^）]*旁聽）/g,'').replace(/^(?:美惠|稔毅|醒之|憲政|月英|紋全|家茂|楠傑|可欣|瑞珠|湛博|秉亨|愛龍)\s+/,'');
+const clean=s=>s.replace(/^\+/,'').replace(/^(?:[A-Za-z]+|[一-龥]{2,5})(?:\.(?:[A-Za-z]+|[一-龥]{2,5}))+\s*/,'').replace(/^(?:[A-Z]{2,3}|ALL)\s+/,'').replace(/^[A-Z]{2}(?=[「《])/,'').replace(/（[^）]*旁聽）/g,'').replace(/(準備程序)[0-9]+(?:-[^（]*)?/,"$1").replace(/^(?:美惠|稔毅|醒之|憲政|月英|紋全|家茂|楠傑|可欣|瑞珠|湛博|秉亨|愛龍)\s+/,'').replace(/(\d{1,2})\/(\d{1,2})/g,(_,a,b)=>a.padStart(2,'0')+'.'+b.padStart(2,'0')).replace(/(\d{2}\.\d{2})-(?=\d{2}\.)/g,'$1–').replace(/(\d{2}\.\d{2})-(\d{1,2})(?![\d.])/g,(_,a,b)=>a+'–'+b.padStart(2,'0'));
 // 依關鍵字把活動對應到議題專案
 const KW=[["degrowth",/去成長|被賣掉的電力政策|被漂綠的化石氣|「能」怎麼辦|改稱為化石氣/],["dolphin",/台中港|白海豚棲地|南填方|廢土填海|漁民獎勵金/],["reef",/三接|藻礁|觀塘/],["taichung-power",/中火|台中電廠/],
   ["mining",/礦業|礦權|礦場|礦山|亞泥|亞洲水泥|石礦|大理石礦/],["tcc-hoping",/德卡倫|台泥|克尼布|吾谷子|卡那岸/],["kehe",/協和|四接/],["nuclear",/核四|核三|核二|反核|非核|廢核|核電|核能/],
@@ -47,13 +49,13 @@ const TY="台灣環境與食材系列：從日常食材的來源，看見森林�
 const NX={
  "3/6｜台中港擴建":{p:"僅剩 47 隻的台灣白海豚，棲地正被台中港南填方區填海造陸，已填築 10 公頃、放置 18 座沉箱。團體要求環境部撤銷免環評認定，南填方區立即停工、補辦二階環評。",pr:"https://www.twsousa.org.tw/%E8%AD%B0%E9%A1%8C%E8%88%87%E8%A1%8C%E5%8B%95/%E8%A8%98%E8%80%85%E6%9C%83/%E5%8F%B0%E4%B8%AD%E6%B8%AF%E5%A1%AB%E6%B5%B7%E9%80%A0%E9%99%B8%E7%99%BD%E6%B5%B7%E8%B1%9A%E6%BB%85%E7%B5%95%E5%8A%A0%E9%80%9F",prl:"台灣媽祖魚保育聯盟記者會稿"},
  "3/16｜四接土污":{p:"台電協和電廠土地有嚴重土壤污染，環評資料卻只放未驗出污染的檢測點位。我們要求政府不再放水，四接環評應重新審查。",pr:"2435",prl:"2025/3/20 相關新聞稿"},
- "3/18｜台中電廠第二期":{p:"中火燃氣二期規劃 5,500MW，完成後將使中火成為全球最大火力發電廠。我們主張本案應進入二階環評；10/8 法院已判決撤銷本案環評結論。",pr:"2626",prl:"10/8 判決新聞稿"},
+ "3/18｜台中電廠第二期":{p:"中火燃氣二期規劃 5,500MW，完成後將使中火成為全球最大火力發電廠。我們主張本案應進入二階環評；10/8 法院已判決撤銷本案環評結論。",pr:"2626",prl:"10.08 判決新聞稿"},
  "3/2｜德卡倫案件-空污許可":{p:"德卡倫案的另一條訴訟線，針對台泥和平廠代燒垃圾的空污許可。準備程序是正式辯論前，法院與雙方整理爭點和證據的庭期。"},
  "5/6｜德卡倫案件-空污許可":{p:"德卡倫案的另一條訴訟線，針對台泥和平廠代燒垃圾的空污許可。準備程序是正式辯論前，法院與雙方整理爭點和證據的庭期。"},
- "4/29｜核三延役":{p:"核三有恆春活動斷層通過廠區，歷年至少 7 次起火、35 次輻射污染事件。我們主張核三延役應先做環評，專心除役、不冒險重啟。",pr:"2571",prl:"4/27 聲明"},
- "5/27｜石門綠能":{p:"台泥石門綠能風場規劃 2 座約 8.6MW 風機，加上台電更新案，尖鹿里將被 5 座近 200 公尺高的風機包圍。我們懇請環評委員決議不應開發。",pr:"2579",prl:"5/26 文章"},
- "6/18｜土方送台中港":{p:"全台營建剩餘土石方去化失控，台中港被提議當作填海去處。蠻野與多個團體 4/7 已共同聲明：海洋不應是土方的最終去處。",pr:"2562",prl:"4/7 共同聲明"},
- "7/23｜禁止廢土填海":{p:"台中港 7/25 起收受營建廢土，9 月起將填入白海豚重要棲息環境。7/16 多個團體已向監察院陳情，要求調查八個機關、補辦環評。",pr:"2608",prl:"7/16 新聞稿"},
+ "4/29｜核三延役":{p:"核三有恆春活動斷層通過廠區，歷年至少 7 次起火、35 次輻射污染事件。我們主張核三延役應先做環評，專心除役、不冒險重啟。",pr:"2571",prl:"04.27 聲明"},
+ "5/27｜石門綠能":{p:"台泥石門綠能風場規劃 2 座約 8.6MW 風機，加上台電更新案，尖鹿里將被 5 座近 200 公尺高的風機包圍。我們懇請環評委員決議不應開發。",pr:"2579",prl:"05.26 文章"},
+ "6/18｜土方送台中港":{p:"全台營建剩餘土石方去化失控，台中港被提議當作填海去處。蠻野與多個團體 4/7 已共同聲明：海洋不應是土方的最終去處。",pr:"2562",prl:"04.07 共同聲明"},
+ "7/23｜禁止廢土填海":{p:"台中港 7/25 起收受營建廢土，9 月起將填入白海豚重要棲息環境。7/16 多個團體已向監察院陳情，要求調查八個機關、補辦環評。",pr:"2608",prl:"07.16 新聞稿"},
  "7/30｜福漢風機":{p:"彰化福漢風電規劃 14 座、高約 200 公尺的陸域風機，最近一座距住宅僅 21 公尺，並鄰近漢寶濕地與福寶酪農區。專案小組初審建議不應開發。",pr:"https://news.pts.org.tw/article/831898",prl:"公視我們的島"},
  "8/5｜大鵬風機":{p:"苗栗大鵬、新北石門兩個風場更新案，500 公尺內仍有住家，居民長期受低頻噪音與眩影影響。我們主張住宅 500 公尺內的風機應一律不通過。",pr:"https://news.pts.org.tw/article/837190",prl:"公視新聞"},
  "10/1｜南科沙崙範疇界定":{p:"南科沙崙園區二階環評範疇界定第二次會議，每次從早上開到傍晚。我們要求開發單位提出能迴避環境衝擊的替代方案，並面對 2.7GW 用電與用水的整體衝擊。",pr:"https://eiadoc.moenv.gov.tw/public/documentDetail/1150589A",prl:"環評書件與直播紀錄"},
@@ -104,7 +106,7 @@ document.body.innerHTML=`
   ${F.proj?`<a class="projbtn" href="projects/${F.proj}.html">看「${PJ.find(p=>p.id===F.proj).title}」完整時間軸 →</a>`:''}
   <div class="story">
     <div class="sticky">${F.widget?`<div class="wg" id="wg"></div>`:''}<div class="statbox${F.widget?' row':''}">${F.stats.map(s=>`<div class="stat"><b>${s.n}<small>${s.u||''}</small></b><span>${s.l}</span></div>`).join('')}</div>${F.cap?`<div class="caption">${F.cap}</div>`:''}</div>
-    <div class="steps">${F.steps.map(s=>`<div class="step"><div class="d">${s.d}</div><h3>${s.h}${prl(s.pr,s.prl)}</h3>${s.p?`<p>${s.p}</p>`:''}</div>`).join('')}</div>
+    <div class="steps">${F.steps.map(s=>`<div class="step"><div class="d">${FD(s.d)}</div><h3>${s.h}${prl(s.pr,s.prl)}</h3>${s.p?`<p>${s.p}</p>`:''}</div>`).join('')}</div>
   </div>
 </section>
 <section id="tracks">
@@ -116,11 +118,11 @@ document.body.innerHTML=`
     ${P.stages?`<div class="bar" style="grid-template-columns:repeat(${P.stages.length},1fr)">${P.stages.map((s,i)=>`<div class="${i<P.stage?'done':i===P.stage?'now':''}"></div>`).join('')}</div>
     <div class="barlab" style="grid-template-columns:repeat(${P.stages.length},1fr)">${P.stages.map(s=>`<span>${s}</span>`).join('')}</div>`:''}
     <button>看本月進展 ↓</button><a class="projbtn" href="projects/${P.id}.html">專案頁 →</a>
-    <ol>${n.map(x=>`<li><b>${x.d.length===10?(+x.d.slice(5,7))+'/'+(+x.d.slice(8)):x.dl||(m+'月')}</b> ${x.t}${prl(x.pr,x.prl)}</li>`).join('')}</ol></div>`).join('')}</div>
+    <ol>${n.map(x=>`<li><b>${x.d.length===10?x.d.slice(5).replace('/','.'):x.dl||(m+'月')}</b> ${x.t}${prl(x.pr,x.prl)}</li>`).join('')}</ol></div>`).join('')}</div>
 </section>
 ${M.quiz?`<section id="quiz"><div class="kicker">猜猜看</div><h2>你猜得到嗎？</h2><div class="quiz" id="quizList"></div></section>`:''}
 ${nextEv.length?`<section id="next"><div class="kicker">即將登場 ・ 2026 年 ${nm} 月</div><h2>${CN[nm]}月，邀你一起關注、參與</h2><p class="lede">${live?'歡迎一起參與，也邀請你轉發給關心這些議題的朋友。':`本期出刊時預告的 ${nm} 月公開行程。`}</p>
-  <div class="cal">${nextEv.map(x=>`<div class="ev"><div class="day">${x.md}<small>週${x.w}</small></div><div><h4>${x.t}<span class="tag">${x.tag}</span></h4>${x.n?`<p>${x.n.p||(x.n.t===x.t?"":x.n.t)}${x.n.pr?prl(x.n.pr,x.n.prl):''}${pjl(x.p)}</p>`:(x.p?`<p>${pjl(x.p)}</p>`:'')}</div>${live?`<a class="add" href="${gcal(x)}" target="_blank" rel="noopener">＋ 加入日曆</a>`:''}</div>`).join('')}</div></section>`:''}
+  <div class="cal">${nextEv.map(x=>`<div class="ev"><div class="day">${FD(x.md)}<small>週${x.w}</small></div><div><h4>${x.t}<span class="tag">${x.tag}</span></h4>${x.n?`<p>${x.n.p||(x.n.t===x.t?"":x.n.t)}${x.n.pr?prl(x.n.pr,x.n.prl):''}${pjl(x.p)}</p>`:(x.p?`<p>${pjl(x.p)}</p>`:'')}</div>${live?`<a class="add" href="${gcal(x)}" target="_blank" rel="noopener">＋ 加入日曆</a>`:''}</div>`).join('')}</div></section>`:''}
 <div class="act"><div><div class="kicker" style="color:#fefefe;opacity:.85">一起行動</div><h2>讓每一次行動<br>都有人看見</h2><p style="margin:8px 0 0;opacity:.92">蠻野的訴訟、出海與教育工作，靠的是每一位支持者。</p></div>
   <div class="btns"><a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">支持蠻野 <svg class="hrt" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a><a href="#" id="shareBtn">分享這期月報 <svg class="shr" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path transform="rotate(-28 12 12)" d="M14 4l8.5 7.5L14 19v-4.6c-5.6-.2-9.3 1.6-12 5.6.8-6.3 4.4-10.6 12-11.6z"/></svg></a></div></div>
 <footer>資料來源：台灣蠻野心足生態協會 2026 年 ${m} 月工作成果統計、各場記者會新聞稿${M.src?'、'+M.src:''}。</footer>
@@ -132,7 +134,7 @@ CARDS.forEach(c=>{
   const b=document.createElement('button');b.className='card'+(c.big?' big':'');
   b.innerHTML=`<i>+</i><b>${c.it.length}</b><span>${c.l}</span>`;
   const d=document.createElement('div');d.className='drawer';
-  d.innerHTML=`<h4>${c.it.length} ${c.l}</h4><ul>${c.it.map(x=>`<li>${x.md} ${x.t}${prl(x.pr)}${pjl(x.p)}</li>`).join('')}</ul>`;
+  d.innerHTML=`<h4>${c.it.length} ${c.l}</h4><ul>${c.it.map(x=>`<li>${FD(x.md)} ${x.t}${prl(x.pr)}${pjl(x.p)}</li>`).join('')}</ul>`;
   b.onclick=()=>{const on=!d.classList.contains('on');document.querySelectorAll('.drawer').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.card').forEach(x=>x.classList.remove('open'));if(on){d.classList.add('on');b.classList.add('open')}};
   cards.appendChild(b);cards.appendChild(d);
 });

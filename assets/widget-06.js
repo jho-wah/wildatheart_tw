@@ -15,7 +15,7 @@ M.focus.widget=function(el){
     el.querySelectorAll('.wg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
     note.innerHTML={old:'2003 年，台電在石門尖鹿里設置本島第一座陸域風機，當年不需環評，也不需地方同意。',
       new:'更新計畫的新風機高度約 <b>200 公尺</b>，將近舊風機的三倍。尖鹿里不到 1,500 人，將被 5 座近 200 公尺的風機包圍。',
-      fire:'5/31 雲林麥寮風機起火，<b>高空燃燒超過 3 小時</b>才自然熄滅。消防隊沒有能力滅火，只能等它自己燒完。'}[k]};
+      fire:'05.31 雲林麥寮風機起火，<b>高空燃燒超過 3 小時</b>才自然熄滅。消防隊沒有能力滅火，只能等它自己燒完。'}[k]};
   el.querySelectorAll('.wg-tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));
   show('old');
 };

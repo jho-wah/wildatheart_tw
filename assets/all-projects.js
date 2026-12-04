@@ -8,17 +8,17 @@ PJ.push({
  title:"拯救環境的去成長",
  h1:"不是更多成長，<br><em>而是適足與平等</em>",
  sub:"再生能源一直在增加，台灣的火力發電卻沒有減少，因為用電成長得更快。去成長（degrowth）主張從源頭減量開始，以平等和社會需求為本，讓人人都能過適足的生活，同時守住地球的極限。",
- now:"「拯救環境的去成長」系列第三場 12/23 報名中",
+ now:"「拯救環境的去成長」系列第三場 12.23 報名中",
  tracks:false,
  facts:[
   {n:"21.5",u:"GW",l:"2015–2035 年全台火力裝置由 29.3 GW 增至 50.8 GW，增加 73%"},
   {n:"82",u:"倍",l:"甲烷 20 年內的暖化潛勢，是二氧化碳的倍數"},
   {n:"6",u:"場",l:"2026 年兩個系列的免費線上講座"}
  ],
- milestone:{k:"下一場講座",h:"12/23（三）19:30–21:30｜走向不需成長的繁榮",p:"「拯救環境的去成長」系列第三場。主講洪碩辰研究員，台灣蠻野心足生態協會主辦，免費線上講座。各場次兩日前寄發 Teams 會議連結。",links:[["報名表單","https://forms.gle/CfoVP2u8Gwgi9mii7"],["活動貼文","https://www.facebook.com/share/p/1N9WDPqqAL/"]]},
+ milestone:{k:"下一場講座",h:"12.23（三）19:30–21:30｜走向不需成長的繁榮",p:"「拯救環境的去成長」系列第三場。主講洪碩辰研究員，台灣蠻野心足生態協會主辦，免費線上講座。各場次兩日前寄發 Teams 會議連結。",links:[["報名表單","https://forms.gle/CfoVP2u8Gwgi9mii7"],["活動貼文","https://www.facebook.com/share/p/1N9WDPqqAL/"]]},
  home:{id:"what",kicker:"去成長是什麼",title:"我們需要的是適足和平等",lede:"去成長不是要大家過苦日子，而是減少非必要的消費與生產，把資源留給真正的需求。",items:[
   {img:DG_IMG_A,h:"改善不平等：從「耗竭」走向「適足」",p:"全球不平等研究室的「全球正義報告」沒有要求更多經濟成長，而是提出「適足」：可以適當消費，但不過度消費。問題不在缺乏資源，而在資源分配不平等。",s:[["蠻野貼文","https://www.facebook.com/share/p/18M6yk5dK6/"],["衛報報導","https://www.theguardian.com/environment/2026/jun/04/world-inequality-lab-equality-academics-planetary-survival"],["全球正義報告","https://globaljusticeproject.wid.world/"]]},
-  {img:DG_IMG_B,h:"富裕國家，有縮減生態足跡的義務",p:"2026 年的地球超載日是 7/30，這天人類已耗盡地球一年能提供的資源。富裕國家和富裕階層往往更早迎來自己的超載日，使用的資源早已超出地球負荷。",s:[["蠻野貼文","https://www.facebook.com/share/p/1EstUTJh29/"]]},
+  {img:DG_IMG_B,h:"富裕國家，有縮減生態足跡的義務",p:"2026 年的地球超載日是 07.30，這天人類已耗盡地球一年能提供的資源。富裕國家和富裕階層往往更早迎來自己的超載日，使用的資源早已超出地球負荷。",s:[["蠻野貼文","https://www.facebook.com/share/p/1EstUTJh29/"]]},
   {img:DG_IMG_C,h:"從「掠奪者」回到「互助者」",p:"自然界的生物除了競爭也互相合作，沒有任何生命能獨自活在地球上。我們需要從追求競爭與利潤的經濟模式，轉向合作、再生、復育與照護。",s:[["蠻野貼文","https://www.facebook.com/share/p/1EstUTJh29/"]]}
  ]},
  blocks:[
@@ -30,7 +30,7 @@ PJ.push({
    {g:"根本的問題",n:"用電",u:"成長",h:"再生能源，追不上用電成長",p:"再生能源持續增加，但用電需求成長更多，努力被抵銷。傳統能源占比減少，不代表用量減少。",s:[["講座回顧","https://www.facebook.com/share/p/1CLZscs6pf/"]]},
    {g:"根本的問題",n:"源頭",u:"減量",h:"不能再無條件、無上限滿足產業用電",p:"除了發展再生能源，還要同時減少傳統能源的實際用量，才能真正減少污染和碳排。",s:[["講座回顧","https://www.facebook.com/share/p/1CLZscs6pf/"]]}
   ]},
-  {id:"recap0819",deckRatio:"4/5",kicker:"講座回顧",title:"被賣掉的電力政策？剖析台灣成長中的火力發電",lede:"8/19「聊聊環境政策」第一場的課程回顧。資料來源：全國電力資源供需報告、環評書件系統、台電網站。",deck:[["degrowth-0819/1.jpeg","電力結構變化：2025 原訂目標氣 50%、煤 30%、綠 20%，實際為氣 47.7%、煤 35.3%、綠 13.3%（其中 1.3% 為燒垃圾）"],["degrowth-0819/2.jpeg","能源地圖：當前規劃或運轉中的 7 個接收站和火力發電廠，裝置容量以 2025 年底商轉中容量為準"],["degrowth-0819/3.jpeg","大幅擴建中的接收站和儲槽"],["degrowth-0819/4.jpeg","火力電廠裝置量和規劃"],["degrowth-0819/5.jpeg","火力發電裝置總量變化：2015 年 29.31 GW 到 2035 年 50.83 GW，總計增加 21.5 GW，增加 73%"],["degrowth-0819/6.jpeg","2015–2025 發電量分析與 10 年間變化"],["degrowth-0819/7.jpeg","至 2035 用電與火力發電推估：以氣候變遷委員會 2030、2035 目標估算"],["degrowth-0819/8.jpeg","2050 用電與火力發電推估"],["degrowth-0819/9.jpeg","開源不節流的後果"],["degrowth-0819/10.jpeg","刻意誤導資訊的政府：能源統計網站發電量結構、台電中火二期環評圖表扭曲比例、國發會氣候變遷委員會簡報"],["degrowth-0819/11.jpeg","我們的發現與擔憂：增加中的火力、追不上的再生能源"]]},
+  {id:"recap0819",deckRatio:"4/5",kicker:"講座回顧",title:"被賣掉的電力政策？剖析台灣成長中的火力發電",lede:"08.19「聊聊環境政策」第一場的課程回顧。資料來源：全國電力資源供需報告、環評書件系統、台電網站。",deck:[["degrowth-0819/1.jpeg","電力結構變化：2025 原訂目標氣 50%、煤 30%、綠 20%，實際為氣 47.7%、煤 35.3%、綠 13.3%（其中 1.3% 為燒垃圾）"],["degrowth-0819/2.jpeg","能源地圖：當前規劃或運轉中的 7 個接收站和火力發電廠，裝置容量以 2025 年底商轉中容量為準"],["degrowth-0819/3.jpeg","大幅擴建中的接收站和儲槽"],["degrowth-0819/4.jpeg","火力電廠裝置量和規劃"],["degrowth-0819/5.jpeg","火力發電裝置總量變化：2015 年 29.31 GW 到 2035 年 50.83 GW，總計增加 21.5 GW，增加 73%"],["degrowth-0819/6.jpeg","2015–2025 發電量分析與 10 年間變化"],["degrowth-0819/7.jpeg","至 2035 用電與火力發電推估：以氣候變遷委員會 2030、2035 目標估算"],["degrowth-0819/8.jpeg","2050 用電與火力發電推估"],["degrowth-0819/9.jpeg","開源不節流的後果"],["degrowth-0819/10.jpeg","刻意誤導資訊的政府：能源統計網站發電量結構、台電中火二期環評圖表扭曲比例、國發會氣候變遷委員會簡報"],["degrowth-0819/11.jpeg","我們的發現與擔憂：增加中的火力、追不上的再生能源"]]},
   {id:"terms",kicker:"關鍵用語",title:"先讀懂這幾個詞",items:[
    {h:"去成長 degrowth",p:"批判追求無限經濟成長的發展模式，主張從源頭減量開始，以平等和社會需求為本進行轉型。",s:[["蠻野貼文","https://www.facebook.com/share/p/1W7ZphYz9u/"]]},
    {h:"適足 sufficiency",p:"也可譯為充足性、豐足：人人都能享有足夠的資源，但不過度消費。",s:[["蠻野貼文","https://www.facebook.com/share/p/18M6yk5dK6/"]]},
@@ -88,7 +88,7 @@ PJ.push({
     img:`<svg viewBox="0 0 240 110" role="img" aria-label="海岸線因填海工程向海推進"><rect width="240" height="110" fill="#cfe0ec"/><rect x="170" y="0" width="70" height="110" fill="#e8dccb"/><rect x="110" y="30" width="60" height="50" fill="#c9a27e"/><rect x="122" y="40" width="22" height="14" fill="#7e6a58"/><rect x="136" y="28" width="6" height="12" fill="#7e6a58"/><path d="M156 48V18H134M138 18V28" stroke="#5c4a3a" stroke-width="2.5" fill="none"/><rect x="40" y="40" width="3" height="50" fill="#8a8a8a"/><g stroke="#8a8a8a" stroke-width="2.5" stroke-linecap="round"><path d="M41.5 40V24M41.5 40L55.4 48M41.5 40L27.6 48"/></g><circle cx="41.5" cy="40" r="2.8" fill="#6d6d6d"/><path d="M170 94H112M120 88L112 94L120 100" stroke="#224c6a" stroke-width="2" fill="none"/><text x="140" y="108" font-size="10" fill="#224c6a" text-anchor="middle">外推 1.5–5 km</text></svg>`},
    {h:"二十多年少了一半",p:"約 99 隻到 45–50 隻，一年只多出兩、三頭小海豚。",s:[["環境資訊中心","https://e-info.org.tw/node/241746"]],
     img:`<svg viewBox="0 0 240 110" role="img" aria-label="族群數量：2002 年 99 隻、2010 年 74 隻、2025 年約 45 至 50 隻"><g fill="#6196b5"><rect x="30" y="20" width="44" height="70"/><rect x="98" y="38" width="44" height="52"/></g><rect x="166" y="57" width="44" height="33" fill="#224c6a"/><g font-size="13" fill="#224c6a" text-anchor="middle" font-weight="700"><text x="52" y="15">99</text><text x="120" y="33">74</text><text x="188" y="52">45–50</text></g><g font-size="11" fill="#224c6a" text-anchor="middle"><text x="52" y="104">2002</text><text x="120" y="104">2010</text><text x="188" y="104">2025</text></g><path d="M20 90H220" stroke="#224c6a"/></svg>`},
-   {h:"台中港是育幼的地方",p:"禁漁、魚多，2026 年看到 14 隻的育幼群；施工時牠們游進來就匆匆離開。",s:[["我們的島","https://ourisland.pts.org.tw/content/11919"],["7/1 新聞稿","https://wildatheart.org.tw/posts/2603"]],
+   {h:"台中港是育幼的地方",p:"禁漁、魚多，2026 年看到 14 隻的育幼群；施工時牠們游進來就匆匆離開。",s:[["我們的島","https://ourisland.pts.org.tw/content/11919"],["07.01 新聞稿","https://wildatheart.org.tw/posts/2603"]],
     img:`<svg viewBox="0 0 240 110" role="img" aria-label="台中港防波堤內的育幼群"><rect width="240" height="110" fill="#cfe0ec"/><rect x="200" y="0" width="40" height="110" fill="#e8dccb"/><path d="M200 18H60V28H200ZM200 92H90V82H200Z" fill="#8a8a8a"/><g fill="#e9b9b0" stroke="#c98c84" stroke-width="3"><use href="#dph" transform="translate(96 44) scale(.34)"/><use href="#dph" transform="translate(136 62) scale(.34)"/></g><use href="#dph" transform="translate(150 42) scale(.22)" fill="#a7adb3" stroke="#7d858c" stroke-width="4"/><text x="30" y="60" font-size="11" fill="#224c6a" text-anchor="middle">港內</text></svg>`},
    {h:"育幼方式在改變",p:"從一母帶一子，變成多隻成體一起陪幼豚，提高存活機率。",s:[["蠻野與夥伴海上觀察",""]],
     img:`<svg viewBox="0 0 240 110" role="img" aria-label="從一隻母豚帶一隻幼豚，變成多隻成體陪伴幼豚"><rect width="240" height="110" fill="#cfe0ec"/><g fill="#e9b9b0" stroke="#c98c84" stroke-width="3"><use href="#dph" transform="translate(14 46) scale(.36)"/><use href="#dph" transform="translate(132 26) scale(.32)"/><use href="#dph" transform="translate(176 50) scale(.32)"/><use href="#dph" transform="translate(128 74) scale(.32)"/></g><g fill="#a7adb3" stroke="#7d858c" stroke-width="4"><use href="#dph" transform="translate(30 68) scale(.22)"/><use href="#dph" transform="translate(146 54) scale(.22)"/></g><path d="M86 58H112M104 52L112 58L104 64" stroke="#224c6a" stroke-width="2" fill="none"/><g font-size="11" fill="#224c6a" text-anchor="middle"><text x="40" y="104">過去</text><text x="172" y="104">現在</text></g></svg>`},
@@ -96,7 +96,7 @@ PJ.push({
     img:`<svg viewBox="0 0 240 110" role="img" aria-label="族群分成北中南三群，群間連結微弱"><g stroke="#6196b5" stroke-width="1.5" fill="none"><path d="M30 30L50 20L60 40L30 30M50 20L40 50"/><path d="M110 55L130 45L135 68L110 55"/><path d="M185 75L205 65L215 88L185 75M205 65L195 95L215 88"/></g><g stroke="#6196b5" stroke-dasharray="2 5" opacity=".7"><path d="M60 40L110 55M135 68L185 75"/></g><g fill="#224c6a"><circle cx="30" cy="30" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="40" cy="50" r="5"/><circle cx="110" cy="55" r="5"/><circle cx="130" cy="45" r="5"/><circle cx="135" cy="68" r="5"/><circle cx="185" cy="75" r="5"/><circle cx="205" cy="65" r="5"/><circle cx="215" cy="88" r="5"/><circle cx="195" cy="95" r="5"/></g><g font-size="11" fill="#224c6a" text-anchor="middle"><text x="20" y="62">北</text><text x="122" y="88">中</text><text x="172" y="100">南</text></g></svg>`}
   ]
  },
- blocks:[{id:"advise",after:"threats",nav:"四項建議",kicker:"國際顧問團建言",title:"國際顧問團提出的四項建議",lede:"12/4，台灣白海豚保育國際顧問團在第八屆國際研討會後提出保育建言。",items:[
+ blocks:[{id:"advise",after:"threats",nav:"四項建議",kicker:"國際顧問團建言",title:"國際顧問團提出的四項建議",lede:"12.04，台灣白海豚保育國際顧問團在第八屆國際研討會後提出保育建言。",items:[
  {img:`<svg viewBox="0 0 160 80" role="img" aria-label="行政院統籌五個部會合作"><rect width="160" height="80" fill="#e3edf3"/><path d="M58 30L80 16L102 30Z" fill="#224c6a"/><rect x="60" y="30" width="40" height="4" fill="#224c6a"/><g fill="#6196b5"><rect x="63" y="36" width="5" height="18"/><rect x="72" y="36" width="5" height="18"/><rect x="83" y="36" width="5" height="18"/><rect x="92" y="36" width="5" height="18"/></g><rect x="58" y="54" width="44" height="5" fill="#224c6a"/><g stroke="#6196b5" stroke-width="1.4" stroke-dasharray="2 2"><path d="M58 44H30M102 44H130M70 60L44 70M90 60L116 70M80 60V70"/></g><g fill="#224c6a"><circle cx="24" cy="44" r="6"/><circle cx="136" cy="44" r="6"/><circle cx="40" cy="72" r="5"/><circle cx="120" cy="72" r="5"/><circle cx="80" cy="73" r="5"/></g></svg>`,h:"行政院統籌跨部會",p:"漁業署、海委會、勞動部、環境部、經濟部一起規劃，讓刺網退出棲地，也保障漁村生計。",s:[["中央社","https://www.cna.com.tw/news/aipl/202612040099.aspx"]]},
  {img:`<svg viewBox="0 0 160 80" role="img" aria-label="海面下由浮子與沉子撐開的刺網被收購，漁民改用替代漁具"><rect width="160" height="80" fill="#e3edf3"/><rect y="16" width="160" height="64" fill="#cfe0ea"/><path d="M0 16Q10 13 20 16T40 16T60 16T80 16T100 16T120 16T140 16T160 16" stroke="#6196b5" stroke-width="1.4" fill="none"/><path d="M10 16V4" stroke="#224c6a" stroke-width="1.4"/><path d="M10 4L18 7L10 10Z" fill="#224c6a"/><circle cx="10" cy="16" r="3" fill="#224c6a"/><path d="M10 19V24" stroke="#224c6a" stroke-width="1"/><g stroke="#224c6a" stroke-width=".8" opacity=".75"><path d="M10 24L66 24M10 30H66M10 36H66M10 42H66M10 48H66M10 54H66M10 60H66"/><path d="M14 24L14 66M20 24V66M26 24V66M32 24V66M38 24V66M44 24V66M50 24V66M56 24V66M62 24V66"/></g><path d="M10 24H66M10 66H66" stroke="#224c6a" stroke-width="1.8"/><g fill="#fefefe" stroke="#224c6a" stroke-width="1"><ellipse cx="16" cy="24" rx="3" ry="2"/><ellipse cx="28" cy="24" rx="3" ry="2"/><ellipse cx="40" cy="24" rx="3" ry="2"/><ellipse cx="52" cy="24" rx="3" ry="2"/><ellipse cx="64" cy="24" rx="3" ry="2"/></g><g fill="#224c6a"><rect x="14" y="65" width="4" height="3" rx="1"/><rect x="26" y="65" width="4" height="3" rx="1"/><rect x="38" y="65" width="4" height="3" rx="1"/><rect x="50" y="65" width="4" height="3" rx="1"/><rect x="62" y="65" width="4" height="3" rx="1"/></g><path d="M76 42H94M88 36L96 42L88 48" stroke="#224c6a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 16H150L144 26H112Z" fill="#224c6a"/><rect x="118" y="8" width="10" height="8" fill="#6196b5"/><path d="M144 17L156 4" stroke="#224c6a" stroke-width="1.6" stroke-linecap="round"/><path d="M156 4V44" stroke="#224c6a" stroke-width=".8"/><path d="M156 44q0 4-3 4" stroke="#224c6a" stroke-width="1.2" fill="none"/><path d="M112 30V58" stroke="#224c6a" stroke-width=".8"/><path d="M104 58H120V70H104Z" fill="none" stroke="#224c6a" stroke-width="1.3"/><path d="M104 64H120M108 58V70M112 58V70M116 58V70" stroke="#224c6a" stroke-width=".7"/></svg>`,h:"收購刺網、協助轉型",p:"與漁民和漁業團體一起規劃收購，協助改用替代漁具、漁法，或轉向其他生計。",s:[["中央社","https://www.cna.com.tw/news/aipl/202612040099.aspx"]]},
  {img:`<svg viewBox="0 0 160 80" role="img" aria-label="2027 年 5 月啟動規劃，2028 年 7 月前全棲地禁用"><rect width="160" height="80" fill="#e3edf3"/><path d="M24 44H136" stroke="#6196b5" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="44" r="7" fill="#fefefe" stroke="#224c6a" stroke-width="2.4"/><circle cx="120" cy="44" r="9" fill="#224c6a"/><path d="M116 44l3 3 6-6" stroke="#fefefe" stroke-width="2" fill="none" stroke-linecap="round"/><g font-size="11" fill="#224c6a" text-anchor="middle" font-weight="700"><text x="40" y="27">2027.5</text><text x="120" y="27">2028.7</text></g><g font-size="9" fill="#224c6a" text-anchor="middle"><text x="40" y="67">啟動規劃</text><text x="120" y="67">全棲地禁用</text></g></svg>`,h:"訂定刺網禁用時程",p:"最遲 2027 年 5 月啟動禁用規劃，2028 年 7 月前在白海豚全棲地範圍實施。",s:[["中央社","https://www.cna.com.tw/news/aipl/202612040099.aspx"]]},
@@ -153,7 +153,7 @@ PJ.push({
   "台中港擴建、第二與第五天然氣接收站等開發，不應再侵害白海豚重要棲息環境。",
   "監察院徹查交通部、台灣港務公司、台中港務分公司、環境部、海委會、海保署、內政部國土署和臺中市政府，追究失職責任。"
  ],
- askSrc:[["8/26 新聞稿","2614"],["7/14 新聞稿","2607"],["7/16 新聞稿","2608"],["8/31 新聞稿","2615"]],
+ askSrc:[["08.26 新聞稿","2614"],["07.14 新聞稿","2607"],["07.16 新聞稿","2608"],["08.31 新聞稿","2615"]],
  extraSrc:"台灣媽祖魚保育聯盟、台灣動物平權促進會、公視《我們的島》、IUCN 鯨豚專家小組、Aquatic Conservation 期刊、海洋委員會海洋保育署、環境資訊中心、工商時報",
  tl:[
   {d:"2003/07",k:"背景",big:1,t:"研究團隊公布：台灣西海岸有一群獨立的白海豚族群",p:"國立海洋生物博物館特約研究員王愈超團隊 2002–2003 年海上調查，在竹南到北港溪口一帶發現白海豚，估計不超過 200 隻，與香港、中國族群不同。",pr:"https://twsousa.blogspot.com/2003/08/?m=0",prl:"報導"},
@@ -165,7 +165,7 @@ PJ.push({
   {d:"2014/04/21",k:"背景",t:"農委會預告白海豚重要棲息環境，因爭議未能正式公告",pr:"https://www.oca.gov.tw/ch/home.jsp?id=14&parentpath=0&mcustomize=news_view.jsp&dataserno=202008310003",prl:"海保署"},
   {d:"2015/05/29",k:"記者會",big:1,t:"「台灣第一個鯨豚類新亞種──台灣白海豚」記者會",p:"科學研究確認台灣白海豚是獨立亞種（Sousa chinensis taiwanensis）。蠻野理事長文魯彬出席，呼籲降低五大威脅、加速劃設重要棲息環境。",pr:"http://twsousa.blogspot.com/2015/05/",prl:"媽祖魚聯盟"},
   {d:"2017/10/03",k:"記者會",t:"世界動物日，白海豚為海洋眾生請命",p:"到行政院陳情：海洋保育的腳步，要跟上海洋開發的進度。",pr:"1358"},
-  {d:"2020/08/31",k:"背景",big:1,t:"海委會公告「中華白海豚野生動物重要棲息環境」，9/1 生效",p:"面積 763 平方公里，涵蓋苗栗、台中、彰化、雲林海域。區內開發須擇影響最少的方式，不得破壞原有生態功能。",pr:"https://www.oca.gov.tw/ch/home.jsp?id=14&parentpath=0&mcustomize=news_view.jsp&dataserno=202008310003",prl:"海保署"},
+  {d:"2020/08/31",k:"背景",big:1,t:"海委會公告「中華白海豚野生動物重要棲息環境」，09.01 生效",p:"面積 763 平方公里，涵蓋苗栗、台中、彰化、雲林海域。區內開發須擇影響最少的方式，不得破壞原有生態功能。",pr:"https://www.oca.gov.tw/ch/home.jsp?id=14&parentpath=0&mcustomize=news_view.jsp&dataserno=202008310003",prl:"海保署"},
   {d:"2021",k:"現勘・行動",t:"與海保署合作白海豚陸地觀測，漁民加入目擊回報",p:"漁民從過去擔心保育影響生計，到成為回報白海豚目擊的保育夥伴。",pr:"https://www.ctee.com.tw/news/20231031701509-431401",prl:"報導"},
   {d:"2022",k:"背景",t:"台中港南填方區的開放海域被畫成「既有防波堤內」，填海免環評",p:"台中港務分公司聯手交通部，把南填方區預定地的開放海域認定為「既有防波堤內」，前環保署據此判定免環評。",pr:"2607",prl:"見新聞稿"},
   {d:"2025/04/08",k:"開庭・判決",big:1,t:"法院首度肯認：公民團體可以為台灣白海豚提告",p:"臺北高等行政法院 111 年度訴字第 867 號判決，肯認長期投入保育且參與審查程序的公民團體具「當事人適格」，可為台灣白海豚提起行政訴訟。判決採「野生動物如同兒童，應受監護與代理」的觀點，由長期守護牠們的人代為主張權益。",pr:"2517",prl:"見蠻野回顧"},
@@ -188,7 +188,7 @@ PJ.push({
   {d:"2026/11",k:"現勘・行動",t:"七趟漁港發放漁民獎勵金",p:"安平、麗水、鹿港、福興、梧棲、台西、台中港。獎勵金鼓勵漁民回報白海豚目擊，讓漁民成為保育夥伴。"},
   {d:"2026/11/16",k:"推廣",t:"海洋保育面面觀 IN 高雄「關於站在海邊看白海豚的那些事」"},
   {d:"2026/11/30",k:"推廣",t:"2026 第 8 屆台灣漁民福祉與白海豚復育國際研討會",p:"台灣媽祖魚保育聯盟、蠻野與臺灣白海豚國際顧問團共同舉辦，邀請 9 位國際鯨豚保育學者來台。",pr:"https://www.oac.gov.tw/ch/home.jsp?id=661&parentpath=0,6&mcustomize=news_view.jsp&dataserno=202611300002",prl:"海委會"},
-  {d:"2026/12/04",k:"記者會",big:1,t:"第八屆白海豚保育國際研討會：國際顧問團保育建言記者會",p:"系列會議 11/30 至 12/4 在臺北、鹿港、雲林舉行，來自 7 國的專家研擬刺網收購方案架構。顧問團在立法院提出四項建議。",pr:"https://www.cna.com.tw/news/aipl/202612040099.aspx",prl:"中央社",inIssue:false}
+  {d:"2026/12/04",k:"記者會",big:1,t:"第八屆白海豚保育國際研討會：國際顧問團保育建言記者會",p:"系列會議 11.30 至 12.04 在臺北、鹿港、雲林舉行，來自 7 國的專家研擬刺網收購方案架構。顧問團在立法院提出四項建議。",pr:"https://www.cna.com.tw/news/aipl/202612040099.aspx",prl:"中央社",inIssue:false}
  ],
  cta:"讓更多人聽見白海豚"
 });
@@ -203,7 +203,7 @@ PJ.push({
   {n:"352",u:"公頃",l:"開發面積，主要為台糖農地"},
   {n:"12",u:"年",l:"環評歷時（自民國 103 年起）"},
   {n:"31.3",u:"%",l:"隔壁中科二林園區出租率"},
-  {n:"6:5",u:"",l:"9/9 環評大會記名表決結果"}
+  {n:"6:5",u:"",l:"09.09 環評大會記名表決結果"}
  ],
  stages:["倡議","專案小組","環評大會","審查結論"],stage:2,
  askTitle:"守住二林台糖農地",
@@ -214,13 +214,13 @@ PJ.push({
   "產業需求、水電供應、污染與健康風險，應以 2026 年最新資料重新檢驗，退回專案小組重審。",
   "廢水不應排入彰濱海域，衝擊僅存約 48 隻的台灣白海豚。"
  ],
- askSrc:[["9/9 新聞稿","2619"],["9/9 書面意見","2620"]],
+ askSrc:[["09.09 新聞稿","2619"],["09.09 書面意見","2620"]],
  tl:[
   {d:"2014",k:"背景",t:"彰化縣政府推動二林精機產業園區（民國 103 年）",pr:"2619",prl:"見新聞稿"},
   {d:"2020",k:"背景",t:"第 5 次專案小組審查",p:"之後環評大會停了超過五年；農業部堅持應等中科二林基地進駐率超過七成。",pr:"2619",prl:"見新聞稿"},
   {d:"2026/09/09",k:"記者會",big:1,t:"二林精機環評過時 12 年 拒絕二林農地變工業區",p:"與彰化縣環境保護聯盟、環境權保障基金會、彰化青農等在環境部前抗議。",pr:"2619"},
   {d:"2026/09/09",k:"審查",t:"環評大會第 54 次會議書面意見",p:"蔡雅瀅律師：環評審查的是現在與未來，不是替十多年前的預測蓋章。",pr:"2620",prl:"書面意見"},
-  {d:"2026/09/09",k:"審查",big:1,t:"環評大會記名表決 6 比 5，決議「補正後提大會再審」",p:"開發單位須在 12/31 前補正，待委員確認後再提環評大會。",pr:"https://money.udn.com/money/story/7307/9744847",prl:"報導"}
+  {d:"2026/09/09",k:"審查",big:1,t:"環評大會記名表決 6 比 5，決議「補正後提大會再審」",p:"開發單位須在 12.31 前補正，待委員確認後再提環評大會。",pr:"https://money.udn.com/money/story/7307/9744847",prl:"報導"}
  ],
  extraSrc:"經濟日報環評結果報導",
  cta:"農地一旦蓋廠，就回不去了"
@@ -247,7 +247,7 @@ PJ.push({
   "除役協和 3、4 號機，停止繼續污染。",
   "儘早放棄協和四接，把資源轉向節能、能源管理、儲能和再生能源等永續四能。"
  ],
- askSrc:[["3/23 新聞稿","2558"],["3/31 聯合聲明","2561"]],
+ askSrc:[["03.23 新聞稿","2558"],["03.31 聯合聲明","2561"]],
  tl:[
   {d:"2025/02",k:"背景",t:"協和四接在爭議聲中通過環評",pr:"2570",prl:"見聲明稿"},
   {d:"2025/09/23",k:"背景",big:1,t:"協和電廠被環境部公告為土壤污染整治場址，四接暫停開發",pr:"2558",prl:"見新聞稿"},
@@ -324,7 +324,7 @@ PJ.push({
  title:"非核家園・核電公投",
  h1:"台灣要核災風險，<br><em>還是非核家園？</em>",
  sub:"台灣的反核運動，從 1980 年核四計畫提出、核四廠還沒動工就已開始。蠻野長年以公益訴訟、記者會與投書投入：協助居民挑戰核二重新啟動、核一與核二的用過核燃料露天乾式貯存，一路走到 2025 年 5 月 17 日核三停機、台灣成為非核家園。一年後，立法院又發動八年來第四次核能公投，蠻野與擔任第 22 案反方辦事處的全國廢核行動平台並肩，持續回應核電謠言。",
- now:"11/28 公投第 22 案通過，持續監督核安與核廢",
+ now:"11.28 公投第 22 案通過，持續監督核安與核廢",
  issues:["2026-11"],
  facts:[
   {n:"4",u:"次",l:"八年來的核能公投"},
@@ -400,11 +400,11 @@ PJ.push({
   "禁止在生態敏感區、地質敏感區及高衝突區域設置陸域風機。",
   "限制環評展延次數與期限；會議公告後原則上不得再展延，並公開展延理由。"
  ],
- askSrc:[["6/5 新聞稿","2585"],["6/10 聲明","2589"]],
+ askSrc:[["06.05 新聞稿","2585"],["06.10 聲明","2589"]],
  tl:[
   {d:"2003",k:"背景",t:"台電在石門區尖鹿里設置本島第一座陸域風機",p:"當年風機不需環評，也不需取得地方同意。",pr:"2579",prl:"見文章"},
   {d:"2026/05/06",k:"審查",t:"台電「石門風力發電更新計畫」通過環評初審",p:"新設三座風機，高度從 70 公尺增加到約 200 公尺。",pr:"2579",prl:"見文章"},
-  {d:"2026/05/26",k:"新聞稿・聲明",t:"是發展？還是犧牲？——被風機包圍的石門區",p:"台泥「石門綠能」風機案 5/27 第三次初審前發表。尖鹿里不到 1,500 人，將被 5 座近 200 公尺的風機包圍。",pr:"2579"},
+  {d:"2026/05/26",k:"新聞稿・聲明",t:"是發展？還是犧牲？——被風機包圍的石門區",p:"台泥「石門綠能」風機案 05.27 第三次初審前發表。尖鹿里不到 1,500 人，將被 5 座近 200 公尺的風機包圍。",pr:"2579"},
   {d:"2026/06/04",k:"新聞稿・聲明",t:"先有安全，再談能源——台電風機第三度起火，應儘速檢討災害處理機制",pr:"2584"},
   {d:"2026/06/05",k:"記者會",big:1,t:"全台陸域風機受影響居民串聯 要求全面停止新設陸域風機",p:"新北石門、苗栗苑裡、彰化芳苑、雲林麥寮與四湖等地居民齊聚立法院。",pr:"2585"},
   {d:"2026/06/10",k:"新聞稿・聲明",t:"聲明｜環評可以想開就開，想延就延嗎？",p:"「彰化福漢風力發電廠計畫」在環評前一天臨時取消，已是彰化風機案第三度如此。",pr:"2589"},
@@ -433,7 +433,7 @@ PJ.push({
  casesTitle:"各地的森林，各有各的難題",
  casesLede:"都市林是全國性的議題，但每個案件的爭點不同。",
  cases:[
-  {id:"qt",n:"橋頭糖廠百頃森林",place:"高雄・新市鎮第三期",now:"都委會 7/21 修正後通過，持續監督",
+  {id:"qt",n:"橋頭糖廠百頃森林",place:"高雄・新市鎮第三期",now:"都委會 07.21 修正後通過，持續監督",
    p:"新市鎮三期要在糖廠旁開 60 米道路與住商用地，砍約十萬棵樹。這裡有螢火蟲、環頸雉等 8 種保育類動物，也有日治防空洞與五分車軌道。除了森林，本案還有程序與法律上的爭議。",
    asks:[
     "森林綠地剔除區段徵收，154 公頃泛公有地劃為公園，作都市林示範園區。",
@@ -449,7 +449,7 @@ PJ.push({
     ["利益迴避","審查委員與案件有利害關係時應自行迴避。台糖持有本案過半土地，台糖獨董卻擔任審查委員與主席。"],
     ["天然滯洪","林地與農地能吸收雨水。1996 年環評已示警開發「可能致下游產生洪泛災害」。"]
    ],
-   src:[["7/21 新聞稿","2610"],["5/22 新聞稿","2580"],["5/27 新聞稿","2581"],["6/8 聲明","2587"]]},
+   src:[["07.21 新聞稿","2610"],["05.22 新聞稿","2580"],["05.27 新聞稿","2581"],["06.08 聲明","2587"]]},
   {id:"ym",n:"陽明山保變住・住 6-6",place:"台北・士林",deckTitle:"懶人包：陽明山坡地，不該再冒險開發",deck:[["yms/7.jpg","成為鍵盤超人，一起支持陽明山保變住回復保護區：議題簡介暨意見表達懶人包"],["yms/8.jpg","止開發，守護陽明山坡地：讓住 6-6 回復保護區，確保山坡地安全、維持生態豐富的自然環境、強化台北的氣候韌性"],["yms/9.jpg","陽明山坡地，不該再冒險開發：北市府預計將 19 處保變住回復保護區，住 6-6 也應一併回復"],["yms/10.jpg","什麼是「保變住」？原本屬於保護區的土地，後來被變更為附條件住宅區"],["yms/11.jpg","保變住地區開發流程示意"],["yms/12.jpg","住 6-6 不應成為例外：1993 年都委會決議未依限開發應回復保護區"],["yms/13.jpg","為什麼住 6-6 應回復保護區？人口負成長、極端氣候、棲地破碎、交通壅塞、污水處理廠承諾未兌現"],["yms/14.jpg","我們的主張：支持回復保護區，守住陽明山坡地安全"]],now:"北市府擬將 19 處回復保護區，住 6-6 因環評訴訟中擬維持原計畫",
    p:"1979 年北市府為了人口成長，把陽明山 25 處、465.5 公頃保護區劃為「保變住地區」。住 6-6 是第一件開發案，2001 年起在地媽媽們組成草山生態文史聯盟監督，蠻野協助打環評訴訟，2014 年勝訴確定。如今人口已負成長，北市府擬將 19 處回復保護區，面積最大的住 6-6 卻不在其中。",
    asks:[
@@ -464,7 +464,7 @@ PJ.push({
     ["通盤檢討","都市計畫定期的全面檢查，須先調查災害潛勢、人口與住宅供需、交通與公共設施容受力。"],
     ["氣候韌性","面對強降雨與坡地災害的承受能力。圓山落石事件顯示，人為水保設施無法取代避免開發。"]
    ],
-   src:[["6/24 發言單","2596"],["7/5 投書","2604"],["6/29 行動攻略","2600"],["媽媽們的漫長奮戰","846"],["勝訴確定","905"]]}
+   src:[["06.24 發言單","2596"],["07.05 投書","2604"],["06.29 行動攻略","2600"],["媽媽們的漫長奮戰","846"],["勝訴確定","905"]]}
  ],
  cta:"都市林是城市的韌性",
  tl:[
@@ -490,7 +490,7 @@ PJ.push({
   {d:"2026/06/24",c:"qt",k:"記者會",t:"抗議「內政布」黑箱會議反民主、不公益、恐將圖利",p:"內政部原本限制非地主不得參加，經抗議後才讓團體進場發言。",pr:"2595"},
   {d:"2026/06/24",c:"qt",k:"審查",big:1,t:"內政部土地徵收審議小組第 326 次會議",p:"蔡雅瀅律師逐條指出區段徵收欠缺必要性與公益性。",pr:"2606",prl:"發言單"},
   {d:"2026/06/24",c:"ym",k:"審查",big:1,t:"臺北市都市計畫通盤檢討公展說明會發言單",p:"肯定 19 處回復保護區，並列出住 6-6 也應回復的六項理由。",pr:"2596",prl:"發言單"},
-  {d:"2026/06/29",c:"ym",k:"推廣",t:"成為鍵盤超人，一起支持陽明山保變住回復保護區",p:"教民眾在 7/27 公展截止前，向北市府陳情表達意見。",pr:"2600",prl:"行動攻略"},
+  {d:"2026/06/29",c:"ym",k:"推廣",t:"成為鍵盤超人，一起支持陽明山保變住回復保護區",p:"教民眾在 07.27 公展截止前，向北市府陳情表達意見。",pr:"2600",prl:"行動攻略"},
   {d:"2026/07/05",c:"ym",k:"新聞稿・聲明",t:"投書｜圓山落石對「保變住」的啟示",p:"落石受害地住 27 也是保變住地區；人為水保設施無法取代避免開發。",pr:"2604",prl:"投書"},
   {d:"2026/07/21",c:"qt",k:"記者會",big:1,t:"搶救橋頭糖廠百頃森林提雙贏解套方案",p:"提出 3 大解套方案；本案涉及 3 項違法，已以檢舉或告發形式行動。",pr:"2610"},
   {d:"2026/07/21",c:"qt",k:"審查",big:1,t:"內政部都委會第 1104 次會議：高雄新市鎮第三期修正後通過",p:"媒體與民眾被擋在會議室外。",pr:"2612",prl:"發言單"}
@@ -506,7 +506,7 @@ PJ.push({
  facts:[
   {n:"18",u:"座",l:"G2 外海暫置、擾動海流的沉箱"},
   {n:"95.4",u:"公頃",l:"被判決撤銷確定的三接海岸利用許可"},
-  {n:"157",u:"場",l:"搶救大潭藻礁記者會（至 11/23）"},
+  {n:"157",u:"場",l:"搶救大潭藻礁記者會（至 11.23）"},
   {n:"一級",u:"",l:"柴山多杯孔珊瑚的保育等級"}
  ],
  home:{
@@ -528,7 +528,7 @@ PJ.push({
   "劃設大潭藻礁野生動物保護區。",
   "經濟部公開道歉，並召開協調會。"
  ],
- askSrc:[["11/23 新聞稿","2635"],["11/10 新聞稿","2630"]],
+ askSrc:[["11.23 新聞稿","2635"],["11.10 新聞稿","2630"]],
  tl:[
   {d:"2025/05/05",k:"開庭・判決",t:"三接海岸利用許可案發回更審記者會",p:"最高行政法院把海岸利用許可部分發回台北高等行政法院。",pr:"2463"},
   {d:"2026/01/15",k:"記者會",t:"【三接霸凌 藻礁哀鳴】記者會",p:"搶救大潭藻礁第 152 場記者會。三接港灣工程改變海流，漂砂沉降在藻礁上方，退潮時已可見大片堆積。",pr:"2518"},
@@ -571,7 +571,7 @@ PJ.push({
   "公開供水、供電承載力評估，成立「水資源供應協作平台」，讓利害關係人實質參與。",
   "生態數據不能動手腳：鳳梨田的生態功能不該在生物多樣性淨無損失（NNL）計算中算成零。"
  ],
- askSrc:[["5/27 新聞稿","2582"],["9/18 新聞稿","2622"]],
+ askSrc:[["05.27 新聞稿","2582"],["09.18 新聞稿","2622"]],
  tl:[
   {d:"2026/04/20",k:"推廣",t:"邀您連署 搶救沙崙草鴞"},
   {d:"2026/05/21",k:"推廣",t:"南科沙崙案 即將環評！"},
@@ -606,7 +606,7 @@ PJ.push({
   "甲烷逸漏要納入溫室氣體評估。",
   "依最新空品標準，評估營運期間的空污。"
  ],
- askSrc:[["10/8 新聞稿","2626"]],
+ askSrc:[["10.08 新聞稿","2626"]],
  tl:[
   {d:"2018",k:"背景",t:"台電推行以氣代煤，提出中火燃氣一期、二期計畫",p:"一期 2,600MW、二期 5,500MW；中火現有燃油及燃煤總裝置容量 5,780MW。",pr:"2626",prl:"見新聞稿"},
   {d:"2024",k:"背景",big:1,t:"燃氣二期快速通過一階環評，地方居民提起行政訴訟",p:"只開了一次專案小組、一次環評大會就通過。居民委由環境權保障基金會與蠻野的專職律師提告。",pr:"2626",prl:"見新聞稿"},
@@ -629,7 +629,7 @@ PJ.push({
   {n:"150",u:"公噸/天",l:"代燒的花蓮生活垃圾"},
   {n:"1",u:"橋之隔",l:"和平廠與德卡倫部落的距離"},
   {n:"6",u:"年多",l:"部落等待真正的諮商同意"},
-  {n:"9",u:"個",l:"11/18 共同連署的團體"}
+  {n:"9",u:"個",l:"11.18 共同連署的團體"}
  ],
  stages:["發現代燒","環差通過","提起訴訟","更一審"],stage:3,
  askTitle:"重新環評，落實諮商同意",
@@ -639,7 +639,7 @@ PJ.push({
   "台泥和平廠代燒垃圾案應依法重新辦理環評，完整檢視氣化爐、廢棄物處理及水泥窯協同處理的實際開發性質。",
   "落實真正的諮商同意：事前提供充分、可理解的資訊，讓部落有時間、有空間自主討論。"
  ],
- askSrc:[["11/18 新聞稿","2633"]],
+ askSrc:[["11.18 新聞稿","2633"]],
  tl:[
   {d:"2020",k:"背景",t:"部落發現台泥和平廠代燒垃圾",p:"台泥與花蓮縣環保局簽訂 BOO 契約，新設「DAKA 再生資源利用中心」，以既有兩座水泥窯加上新建一座氣化爐處理花蓮生活垃圾。",pr:"1822",prl:"見新聞稿"},
   {d:"2020/09/20",k:"背景",big:1,t:"台泥和平廠通過環差審查",p:"花蓮縣環保局環評委員會只以環境差異分析審查。台泥已歷經 3 次變更、4 次環差，部落族人卻沒有管道了解。",pr:"1822",prl:"見新聞稿"},
@@ -677,8 +677,8 @@ PJ.push({
   "成立專責的國家濕地管理處，維護從福興、芳苑、大城到濁水溪口潮間帶的完整性。",
   "不讓風光電開發持續踐踏彰化海岸濕地。"
  ],
- askSrc:[["2/2 新聞稿（公民行動影音紀錄資料庫轉載）","https://www.civilmedia.tw/archives/137569"]],
- extraSrc:"彰化縣環境保護聯盟 2/2 新聞稿",
+ askSrc:[["02.02 新聞稿（公民行動影音紀錄資料庫轉載）","https://www.civilmedia.tw/archives/137569"]],
+ extraSrc:"彰化縣環境保護聯盟 02.02 新聞稿",
  tl:[
   {d:"2009",k:"背景",big:1,t:"彰化海岸被評選為「國際級彰化海岸濕地」",p:"當時 76 處國家濕地中評鑑排名第一。"},
   {d:"2011",k:"背景",t:"國光石化撤案"},
@@ -720,9 +720,9 @@ PJ.push({
   title:"野生動物與遊蕩犬貓，生活在同一片土地",
   lede:"林務局委託屏科大分析全台 183 個長期監測樣點，77.6% 拍到狗（<a href=\"https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife\" target=\"_blank\" rel=\"noopener\">報導者</a>）。交疊的地方無法一一列舉，以下是研究與新聞記錄到的八個例子。",
   items:[
-   {h:"淺山｜苗栗、台中：石虎",p:"每一台拍到石虎的自動相機，也都拍到狗。台中石虎棲地 2020–2022 年，遊蕩犬出現頻率比前期增加近一倍，遊蕩貓增加超過十倍。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"]],
+   {h:"淺山｜苗栗、台中：石虎",p:"每一台拍到石虎的自動相機，也都拍到狗。台中石虎棲地 2020–2022 年，遊蕩犬出現頻率比前期增加近一倍，遊蕩貓增加超過十倍。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"]],
     img:`<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="dgr" viewBox="0 0 100 56"><path fill="#5b4a72" d="M22 24C38 18 56 18 68 21L76 12L77 2L81 9L83 3L86 11L95 15Q99 17 96 20L86 22L80 27L72 36Q60 40 48 34Q38 34 30 36Q20 34 22 24Z"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M70 32L82 42L90 44M66 34L74 46L78 52M30 32L18 42L8 44M34 34L30 46L24 52"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="4" d="M23 24Q8 18 14 4"/><circle cx="86" cy="14.5" r="1.6" fill="#ece7f2"/></symbol><symbol id="dgs" viewBox="0 0 100 56"><path fill="#5b4a72" d="M22 24C38 18 56 18 68 21L76 12L77 2L81 9L83 3L86 11L95 15Q99 17 96 20L86 22L80 27L72 36Q60 40 48 34Q38 34 30 36Q20 34 22 24Z"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M70 33L71 54M64 35L63 54M30 33L26 44L28 54M36 34L33 44L35 54"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="4" d="M23 24Q8 18 14 4"/><circle cx="86" cy="14.5" r="1.6" fill="#ece7f2"/></symbol><symbol id="dgl" viewBox="0 0 100 40"><path fill="#5b4a72" d="M18 30C30 22 56 22 68 24L76 14L77 4L81 11L83 5L86 13L95 17Q99 19 96 22L86 24L80 30L74 36H20Q14 34 18 30Z"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="5" d="M72 35L92 37M30 35L44 37"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="4" d="M19 31Q6 32 3 36"/><path d="M84 15.5q2 1.5 4 0" stroke="#ece7f2" stroke-width="1.4" fill="none"/></symbol><symbol id="ctb" viewBox="0 0 112 56"><path fill="#5b4a72" d="M20 34C30 24 52 22 64 26L72 22L73 12L78 18L82 12L84 20Q92 24 89 30L82 33L74 36Q60 42 44 38Q30 40 22 40Q16 38 20 34Z"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M74 34L86 44L90 46M68 36L74 48L78 50M28 38L20 46L30 50M36 38L32 48L42 50"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="3.5" d="M21 35Q2 34 6 18Q8 10 14 12"/><circle cx="81" cy="23" r="1.5" fill="#ece7f2"/><path d="M89 32.5L82.5 35.5L83.5 38.5L90 35.5Z" fill="#8a76a6" stroke="#5b4a72" stroke-width=".6"/><ellipse cx="96.5" cy="33.5" rx="8" ry="4.6" fill="#a594bf" stroke="#5b4a72" stroke-width=".8"/><path d="M90 33Q96 28.5 102.5 31.5Q99 35.5 91 35Z" fill="#8a76a6"/><path d="M93 32.5l4-1M94 34l4-1" stroke="#5b4a72" stroke-width=".5"/><circle cx="104.5" cy="32" r="3.3" fill="#a594bf" stroke="#5b4a72" stroke-width=".8"/><circle cx="105.4" cy="31.2" r=".7" fill="#5b4a72"/><path d="M107.5 31.4L111 32.6L107.5 33.6Z" fill="#5b4a72"/><path d="M95 38L94 41.5M98.5 38L99 41.5" stroke="#5b4a72" stroke-width=".8" stroke-linecap="round"/><g fill="#a594bf"><path d="M100 18q3-4 7-3q-3 4-7 3Z"/><path d="M91 9q2-3 5-2q-2 3-5 2Z"/></g></symbol><symbol id="pgl" viewBox="0 0 100 50"><clipPath id="pgc"><path d="M8 40Q14 30 30 24C40 10 66 8 78 22Q86 28 96 38L92 40Q84 38 78 40L70 42Q50 44 34 38Q20 40 8 40Z"/></clipPath><path fill="#8a76a6" d="M8 40Q14 30 30 24C40 10 66 8 78 22Q86 28 96 38L92 40Q84 38 78 40L70 42Q50 44 34 38Q20 40 8 40Z"/><path clip-path="url(#pgc)" fill="none" stroke="#5b4a72" stroke-width="1.1" stroke-linecap="round" d="M6 9q-4 3 0 6M12 9q-4 3 0 6M18 9q-4 3 0 6M24 9q-4 3 0 6M30 9q-4 3 0 6M36 9q-4 3 0 6M42 9q-4 3 0 6M48 9q-4 3 0 6M54 9q-4 3 0 6M60 9q-4 3 0 6M66 9q-4 3 0 6M72 9q-4 3 0 6M78 9q-4 3 0 6M9 14q-4 3 0 6M15 14q-4 3 0 6M21 14q-4 3 0 6M27 14q-4 3 0 6M33 14q-4 3 0 6M39 14q-4 3 0 6M45 14q-4 3 0 6M51 14q-4 3 0 6M57 14q-4 3 0 6M63 14q-4 3 0 6M69 14q-4 3 0 6M75 14q-4 3 0 6M81 14q-4 3 0 6M6 19q-4 3 0 6M12 19q-4 3 0 6M18 19q-4 3 0 6M24 19q-4 3 0 6M30 19q-4 3 0 6M36 19q-4 3 0 6M42 19q-4 3 0 6M48 19q-4 3 0 6M54 19q-4 3 0 6M60 19q-4 3 0 6M66 19q-4 3 0 6M72 19q-4 3 0 6M78 19q-4 3 0 6M9 24q-4 3 0 6M15 24q-4 3 0 6M21 24q-4 3 0 6M27 24q-4 3 0 6M33 24q-4 3 0 6M39 24q-4 3 0 6M45 24q-4 3 0 6M51 24q-4 3 0 6M57 24q-4 3 0 6M63 24q-4 3 0 6M69 24q-4 3 0 6M75 24q-4 3 0 6M81 24q-4 3 0 6M6 29q-4 3 0 6M12 29q-4 3 0 6M18 29q-4 3 0 6M24 29q-4 3 0 6M30 29q-4 3 0 6M36 29q-4 3 0 6M42 29q-4 3 0 6M48 29q-4 3 0 6M54 29q-4 3 0 6M60 29q-4 3 0 6M66 29q-4 3 0 6M72 29q-4 3 0 6M78 29q-4 3 0 6M9 34q-4 3 0 6M15 34q-4 3 0 6M21 34q-4 3 0 6M27 34q-4 3 0 6M33 34q-4 3 0 6M39 34q-4 3 0 6M45 34q-4 3 0 6M51 34q-4 3 0 6M57 34q-4 3 0 6M63 34q-4 3 0 6M69 34q-4 3 0 6M75 34q-4 3 0 6M81 34q-4 3 0 6M6 39q-4 3 0 6M12 39q-4 3 0 6M18 39q-4 3 0 6M24 39q-4 3 0 6M30 39q-4 3 0 6M36 39q-4 3 0 6M42 39q-4 3 0 6M48 39q-4 3 0 6M54 39q-4 3 0 6M60 39q-4 3 0 6M66 39q-4 3 0 6M72 39q-4 3 0 6M78 39q-4 3 0 6"/><path fill="#a594bf" d="M84 26Q90 31 96 38L92 40Q86 37 82 34Z"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="4" d="M76 40L80 47M44 41L42 47"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="1.6" d="M80 47L85 48M42 47L47 47.5"/><path d="M84 30.5q1.6-1.2 3 0" stroke="#5b4a72" stroke-width="1.3" fill="none"/></symbol><symbol id="pgs" viewBox="0 0 100 50"><clipPath id="pgsc"><path d="M22 27.5Q26 25 30 24C40 10 66 8 78 22Q86 28 96 38L92 40Q84 38 78 40L70 42Q50 44 34 38Q27 39.5 22 39.5L19 36L23 33L19 30Z"/></clipPath><path fill="#8a76a6" d="M22 27.5Q26 25 30 24C40 10 66 8 78 22Q86 28 96 38L92 40Q84 38 78 40L70 42Q50 44 34 38Q27 39.5 22 39.5L19 36L23 33L19 30Z"/><path clip-path="url(#pgsc)" fill="none" stroke="#5b4a72" stroke-width="1.1" stroke-linecap="round" d="M6 9q-4 3 0 6M12 9q-4 3 0 6M18 9q-4 3 0 6M24 9q-4 3 0 6M30 9q-4 3 0 6M36 9q-4 3 0 6M42 9q-4 3 0 6M48 9q-4 3 0 6M54 9q-4 3 0 6M60 9q-4 3 0 6M66 9q-4 3 0 6M72 9q-4 3 0 6M78 9q-4 3 0 6M9 14q-4 3 0 6M15 14q-4 3 0 6M21 14q-4 3 0 6M27 14q-4 3 0 6M33 14q-4 3 0 6M39 14q-4 3 0 6M45 14q-4 3 0 6M51 14q-4 3 0 6M57 14q-4 3 0 6M63 14q-4 3 0 6M69 14q-4 3 0 6M75 14q-4 3 0 6M81 14q-4 3 0 6M6 19q-4 3 0 6M12 19q-4 3 0 6M18 19q-4 3 0 6M24 19q-4 3 0 6M30 19q-4 3 0 6M36 19q-4 3 0 6M42 19q-4 3 0 6M48 19q-4 3 0 6M54 19q-4 3 0 6M60 19q-4 3 0 6M66 19q-4 3 0 6M72 19q-4 3 0 6M78 19q-4 3 0 6M9 24q-4 3 0 6M15 24q-4 3 0 6M21 24q-4 3 0 6M27 24q-4 3 0 6M33 24q-4 3 0 6M39 24q-4 3 0 6M45 24q-4 3 0 6M51 24q-4 3 0 6M57 24q-4 3 0 6M63 24q-4 3 0 6M69 24q-4 3 0 6M75 24q-4 3 0 6M81 24q-4 3 0 6M6 29q-4 3 0 6M12 29q-4 3 0 6M18 29q-4 3 0 6M24 29q-4 3 0 6M30 29q-4 3 0 6M36 29q-4 3 0 6M42 29q-4 3 0 6M48 29q-4 3 0 6M54 29q-4 3 0 6M60 29q-4 3 0 6M66 29q-4 3 0 6M72 29q-4 3 0 6M78 29q-4 3 0 6M9 34q-4 3 0 6M15 34q-4 3 0 6M21 34q-4 3 0 6M27 34q-4 3 0 6M33 34q-4 3 0 6M39 34q-4 3 0 6M45 34q-4 3 0 6M51 34q-4 3 0 6M57 34q-4 3 0 6M63 34q-4 3 0 6M69 34q-4 3 0 6M75 34q-4 3 0 6M81 34q-4 3 0 6M6 39q-4 3 0 6M12 39q-4 3 0 6M18 39q-4 3 0 6M24 39q-4 3 0 6M30 39q-4 3 0 6M36 39q-4 3 0 6M42 39q-4 3 0 6M48 39q-4 3 0 6M54 39q-4 3 0 6M60 39q-4 3 0 6M66 39q-4 3 0 6M72 39q-4 3 0 6M78 39q-4 3 0 6"/><path fill="#a594bf" d="M84 26Q90 31 96 38L92 40Q86 37 82 34Z"/><path d="M19 30L23 33L19 36L22 39.5" stroke="#d88a68" stroke-width="1.6" fill="none"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="4" d="M76 40L80 47M44 41L42 47"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="1.6" d="M80 47L85 48M42 47L47 47.5"/><path d="M84 30.5q1.6-1.2 3 0" stroke="#5b4a72" stroke-width="1.3" fill="none"/></symbol><symbol id="mjc" viewBox="0 0 100 66"><g transform="translate(0 6)"><path fill="#8a76a6" d="M24 30C34 22 58 22 70 26L76 18L80 12L83 4L86 12Q92 14 98 22L96 25L86 24L80 30L72 38Q54 42 36 40Q26 40 22 36Z"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="2" d="M84 11L85 2L83 -3M85 4L88 2"/><path fill="none" stroke="#8a76a6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M70 36L71 60M64 38L63 60M32 38L28 48L30 60M38 39L35 49L37 60M23 31L18 28"/><circle cx="88" cy="16" r="1.4" fill="#5b4a72"/></g></symbol><symbol id="lpc" viewBox="0 0 100 50"><path fill="none" stroke="#8a76a6" stroke-linecap="round" stroke-width="6" d="M20 26Q10 23 3 27"/><path fill="none" stroke="#5b4a72" stroke-width="1.6" d="M13 22.5V29M8 23V29.5"/><circle cx="3" cy="27" r="3" fill="#5b4a72"/><path fill="#8a76a6" d="M18 24C30 18 54 18 66 21L72 15Q72 9 76 10L78 12Q81 8 84 11Q90 13 92 18Q93 22 88 24L80 26L72 32Q56 36 40 32Q28 34 20 32Q14 28 18 24Z"/><path fill="none" stroke="#8a76a6" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M70 30L82 38L88 40M64 32L72 42L76 46M26 30L14 38L6 39M30 32L26 42L20 46"/><g fill="#5b4a72"><ellipse cx="30" cy="25" rx="2.4" ry="1.6"/><ellipse cx="40" cy="23" rx="2.4" ry="1.6"/><ellipse cx="50" cy="23.5" rx="2.4" ry="1.6"/><ellipse cx="59" cy="25" rx="2.2" ry="1.5"/><ellipse cx="36" cy="29" rx="2.2" ry="1.5"/><ellipse cx="47" cy="29" rx="2.2" ry="1.5"/><ellipse cx="57" cy="30" rx="2" ry="1.4"/><circle cx="86" cy="16.5" r="1.4"/></g><path d="M79 12.5L85 15M81 11L87 13.5" stroke="#fefefe" stroke-width="1" fill="none"/></symbol><symbol id="fbd" viewBox="0 0 100 40"><path fill="#8a76a6" d="M10 26Q4 18 16 17Q24 16 30 18C44 12 64 12 74 16Q82 13 88 19L97 24Q97 27 92 27L82 28L74 32Q50 34 30 30Q18 32 10 26Z"/><path fill="#fefefe" d="M77 16Q84 13 90 20L95 24L89 24Q84 20 77 20Z"/><path d="M83 17.5L86 21" stroke="#5b4a72" stroke-width="2" stroke-linecap="round"/><path d="M66 15Q74 12 79 15" stroke="#fefefe" stroke-width="2" fill="none"/><circle cx="79" cy="14" r="2.4" fill="#8a76a6"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="3.5" d="M72 30V38M64 31V38M38 30V38M31 29V37"/><path d="M12 22q4-2 8 0" stroke="#fefefe" stroke-width="1.4" fill="none"/></symbol><symbol id="hum" viewBox="0 0 40 90"><circle cx="20" cy="10" r="7" fill="#8a76a6"/><path fill="#8a76a6" d="M12 20H28L30 54H10Z"/><path fill="none" stroke="#8a76a6" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M13 23L4 14L3 6M27 23L36 14L37 6"/><path fill="none" stroke="#8a76a6" stroke-linecap="round" stroke-width="6" d="M15 52L12 86M25 52L30 86"/></symbol><symbol id="hus" viewBox="0 0 40 90"><circle cx="20" cy="10" r="7" fill="#8a76a6"/><path fill="#8a76a6" d="M12 20H28L30 54H10Z"/><path fill="none" stroke="#8a76a6" stroke-linecap="round" stroke-width="5" d="M12 23L8 48M28 23L32 48"/><path fill="none" stroke="#8a76a6" stroke-linecap="round" stroke-width="6" d="M15 52L14 86M25 52L26 86"/></symbol><symbol id="chk" viewBox="0 0 30 28"><g fill="#5b4a72"><path d="M8 14L2 3L11 9Z"/><ellipse cx="14" cy="16" rx="9" ry="7"/><path d="M17 12L22 7L25 12Z"/><circle cx="22" cy="8" r="4"/><path d="M25.5 7L29 9L25.5 10Z"/><path d="M19.5 5Q22 0 24.5 5Z"/></g><path d="M12 22V27M16 22V27" stroke="#5b4a72" stroke-width="1.5"/></symbol><symbol id="cvt" viewBox="0 0 100 40"><path fill="#5b4a72" d="M14 20C28 12 56 10 70 14L76 10Q80 5 84 9L94 16Q97 19 93 20L84 22L76 26Q56 30 30 28Q18 28 14 20Z"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="4" d="M72 24L76 34M64 26L62 34M32 26L28 34M24 24L22 34"/><path fill="none" stroke="#5b4a72" stroke-linecap="round" stroke-width="4" d="M15 21Q-2 24 2 38"/><path d="M80 9L94 17" stroke="#fefefe" stroke-width="1.6" fill="none"/><path d="M85 15q2 2 4 1" stroke="#fefefe" stroke-width="1.6" fill="none"/></symbol></defs></svg><svg viewBox="0 0 240 110" role="img" aria-label="自動相機拍到遊蕩犬追逐體型小得多的石虎"><rect width="240" height="110" fill="#ece7f2"/><rect y="88" width="240" height="22" fill="#c9bcd9"/><g fill="#a594bf"><circle cx="30" cy="40" r="26"/><circle cx="222" cy="36" r="26"/></g><rect x="26" y="50" width="8" height="40" fill="#5b4a72"/><rect x="218" y="50" width="8" height="40" fill="#5b4a72"/><path d="M46 60L210 34M46 70L210 94" stroke="#a594bf" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="33" y="58" width="13" height="14" rx="2" fill="#5b4a72"/><circle cx="41" cy="65" r="3" fill="#ece7f2"/><use href="#dgr" x="66" y="42" width="84" height="47"/><g stroke="#a594bf" stroke-width="2" stroke-linecap="round"><path d="M154 62H164M152 72H166"/></g><use href="#lpc" x="168" y="70" width="36" height="18"/></svg>`},
-   {h:"淺山｜台南龍崎、高雄內門：穿山甲",p:"泥岩惡地刺竹密布、白蟻豐足，是連續的穿山甲生活圈，也是梅花鹿、食蟹獴與白鼻心的家。屏科大 2022 年起追蹤 10 隻幼年穿山甲，6 隻死於犬攻擊。",s:[["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"]],
+   {h:"淺山｜台南龍崎、高雄內門：穿山甲",p:"泥岩惡地刺竹密布、白蟻豐足，是連續的穿山甲生活圈，也是梅花鹿、食蟹獴與白鼻心的家。屏科大 2022 年起追蹤 10 隻幼年穿山甲，6 隻死於犬攻擊。",s:[["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"]],
     img:`<svg viewBox="0 0 240 110" role="img" aria-label="泥岩惡地與刺竹林間的穿山甲"><rect width="240" height="110" fill="#ece7f2"/><path d="M0 110V62L30 40L52 60L78 34L110 64H240V110Z" fill="#c9bcd9"/><path d="M30 44L26 62M30 44L34 62M78 38L72 62M78 38L84 62M78 38V62" stroke="#a594bf" stroke-width="1.4"/><g stroke="#5b4a72" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M196 92Q192 50 180 22M202 92Q204 46 214 18M208 92Q216 56 232 34M190 92Q180 60 164 42"/></g><path d="M184 40l-6-3M188 58l-6-2M210 34l6-3M212 52l6-2M222 48l5-4" stroke="#5b4a72" stroke-width="1"/><rect y="92" width="240" height="18" fill="#a594bf"/><path d="M148 93Q155 70 162 93Z" fill="#a594bf"/><use href="#pgl" x="56" y="52" width="84" height="42"/></svg>`},
    {h:"近郊山｜高雄壽山：山羌",p:"壽山國家自然公園緊鄰市區。2021–2022 年的自動相機調查中，山羌出現指數比 2018 年少了 92.6%，推估只剩 50～63 隻；研究者認為遊蕩犬是主因。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"]],
     img:`<svg viewBox="0 0 240 110" role="img" aria-label="緊鄰高雄市區的壽山，犬群接近山羌"><rect width="240" height="110" fill="#ece7f2"/><path d="M0 110V70Q60 22 130 40Q170 50 190 70V110Z" fill="#c9bcd9"/><g fill="#a594bf"><rect x="176" y="62" width="16" height="48"/><rect x="196" y="48" width="14" height="62"/><rect x="214" y="70" width="22" height="40"/></g><g fill="#ece7f2"><rect x="200" y="54" width="6" height="6"/><rect x="200" y="66" width="6" height="6"/><rect x="180" y="68" width="6" height="6"/></g><use href="#mjc" x="100" y="36" width="58" height="38"/><use href="#dgr" x="30" y="52" width="54" height="30"/><use href="#dgr" x="6" y="66" width="46" height="26"/></svg>`},
@@ -748,30 +748,30 @@ PJ.push({
     {q:"中央研究院的「臺灣物種名錄」把犬貓列為外來入侵種了嗎？",o:["還沒有","2022 年已列入"],a:1,p:"臺灣物種名錄 2022 年 3 月正式將犬貓更新為「外來入侵種」。台師大林思民教授也指出，犬貓在科學上被定義為外來入侵種，希望納入課綱。",s:[["窩窩","https://www.threads.com/@wuo.wuo/post/DCOTjN7zPw6?hl=zh-tw"],["公視新聞","https://news.pts.org.tw/article/723507"]]},
     {q:"林務局委託屏科大分析全台 183 個長期監測樣點，有多少比例拍到狗？",o:["約四分之一","約一半","77.6%"],a:2,p:"在石虎棲地，每一台拍到石虎的自動相機也都拍到狗。林保署估計，全台仍有超過 16 萬隻犬長期遊蕩在野外。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["中央社","https://www.cna.com.tw/news/aloc/202512170176.aspx"]]},
     {q:"高雄壽山 2021–2022 年的自動相機調查中，山羌出現指數比 2018 年少了多少？",o:["約 10%","約一半","92.6%"],a:2,p:"推估壽山只剩 50～63 隻山羌，研究者認為遊蕩犬是主因，曾有 5、6 隻狗圍攻一隻山羌。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"]]},
-    {q:"屏科大 2022 年起追蹤 10 隻幼年穿山甲，有幾隻死於犬攻擊？",o:["1 隻","3 隻","6 隻"],a:2,p:"台南龍崎與高雄內門交界是連續的穿山甲生活圈。犬攻擊也會咬斷穿山甲媽媽的尾巴，讓寶寶抓不牢而滑落山坡，影響下一代。",s:[["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"],["窩窩","https://wuo-wuo.com/report/instantnews/1875-20231210news"]]},
-    {q:"交通部統計，近五年每年有多少件因撞擊動物造成人員受傷的事故？",o:["約 300 件","2,500 到 3,000 件","約 3 萬件"],a:1,p:"郵差、外送員、物流人員首當其衝。台灣機車路權促進會也參與了 3/27 記者會。",s:[["3/27 記者會","https://wildatheart.org.tw/posts/2560"]]},
+    {q:"屏科大 2022 年起追蹤 10 隻幼年穿山甲，有幾隻死於犬攻擊？",o:["1 隻","3 隻","6 隻"],a:2,p:"台南龍崎與高雄內門交界是連續的穿山甲生活圈。犬攻擊也會咬斷穿山甲媽媽的尾巴，讓寶寶抓不牢而滑落山坡，影響下一代。",s:[["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"],["窩窩","https://wuo-wuo.com/report/instantnews/1875-20231210news"]]},
+    {q:"交通部統計，近五年每年有多少件因撞擊動物造成人員受傷的事故？",o:["約 300 件","2,500 到 3,000 件","約 3 萬件"],a:1,p:"郵差、外送員、物流人員首當其衝。台灣機車路權促進會也參與了 03.27 記者會。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"]]},
     {q:"2017 年零撲殺上路後，台北市動物之家的犬隻平均停留天數變成多久？（上路前是 12 天）",o:["約 1 個月","約 100 天","1,182 天"],a:2,p:"這是 2023 年初的數字。動物出不去，收容所從中途之家變成終養站：台北市動物之家合理容量 450 隻，犬貓飼養量已超過 1,000 隻。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-public-shelters"]]},
     {q:"全台公立收容所的籠位，大約能收容多少比例的野外遊蕩犬貓？",o:["5%","30%","70%"],a:0,p:"收容量從零撲殺前的 4,936 隻擴充到 8,064 隻，也只占野外遊蕩犬貓族群的 5%。只靠收容無法解決，必須從源頭讓犬貓回到有人負責的體系。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-public-shelters"]]},
-    {q:"台中石虎棲地 2020–2022 年，遊蕩貓的出現頻率比前期增加多少？",o:["約兩成","近一倍","超過十倍"],a:2,p:"同一時期，遊蕩犬出現頻率也比前期增加近一倍。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"]]},
+    {q:"台中石虎棲地 2020–2022 年，遊蕩貓的出現頻率比前期增加多少？",o:["約兩成","近一倍","超過十倍"],a:2,p:"同一時期，遊蕩犬出現頻率也比前期增加近一倍。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"]]},
     {q:"陽明山 2012–2017 年的自動相機研究發現，在 4–7 月繁殖季，部分小型動物怎麼避開遊蕩犬？",o:["錯開遊蕩犬活動的時間","搬到更高海拔","改吃不同的食物"],a:0,p:"研究比對 9 種原生哺乳類；水鹿、山豬等大型動物則不受影響。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["Scientific Reports 2019","https://www.nature.com/articles/s41598-019-44474-y"]]},
     {q:"草鴞在夜間低空飛行捕食，牠的食物有多少是鼠類？",o:["約一成","約一半","九成以上"],a:2,p:"草鴞是友善農民的免費捕鼠工；白天則有黑翅鳶等猛禽停在田間棲架上找老鼠。",s:[["林保署","https://www.forest.gov.tw/news/0067059"],["我們的島","https://ourisland.pts.org.tw/content/12066"]]},
     {q:"台灣猛禽研究會 2010–2025 年，累積了多少筆鳳頭蒼鷹救傷紀錄？",o:["53 筆","532 筆","5,320 筆"],a:1,p:"大安森林公園等都市綠地都有鳳頭蒼鷹育雛。",s:[["窩窩","https://wuo-wuo.com/topics/widlife/2487-wildlife_in_the_city03"]]},
     {q:"台北市野鳥學會統計，傷鳥受攻擊的案例中，貓排第幾？",o:["第一","第三","第五"],a:0,p:"貓排第一、狗排第三。野柳今年也多次記錄遊蕩貓捕食過境候鳥。",s:[["公視新聞","https://news.pts.org.tw/article/837187"]]},
     {q:"白鼻心通常怎麼進到城市的民宅？",o:["沿著電線爬進去","從下水道鑽進去","躲在車上被載進去"],a:0,p:"城市裡也有野生動物：夜鷹在頂樓育雛，穿山甲循著排水道出現在市區公園。",s:[["窩窩","https://wuo-wuo.com/topics/widlife/2487-wildlife_in_the_city03"]]},
-    {q:"2013 年，台灣在哪一種野生動物身上驗出絕跡 50 年的狂犬病毒？",o:["白鼻心","鼬獾","石虎"],a:1,p:"遊蕩犬與野生動物共域，咬傷事件可能讓病毒傳到犬隻、再傳到人。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["4/8 聲明","https://wildatheart.org.tw/posts/2563"]]},
-    {q:"石虎遭遊蕩犬攻擊後，通常會被吃掉嗎？",o:["會，是為了覓食","不會，屬於追逐、玩弄的非取食性攻擊"],a:1,p:"犬群也常成群圍攻：壽山曾有 5、6 隻狗圍攻一隻山羌。",s:[["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"],["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"]]},
+    {q:"2013 年，台灣在哪一種野生動物身上驗出絕跡 50 年的狂犬病毒？",o:["白鼻心","鼬獾","石虎"],a:1,p:"遊蕩犬與野生動物共域，咬傷事件可能讓病毒傳到犬隻、再傳到人。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["04.08 聲明","https://wildatheart.org.tw/posts/2563"]]},
+    {q:"石虎遭遊蕩犬攻擊後，通常會被吃掉嗎？",o:["會，是為了覓食","不會，屬於追逐、玩弄的非取食性攻擊"],a:1,p:"犬群也常成群圍攻：壽山曾有 5、6 隻狗圍攻一隻山羌。",s:[["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"],["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"]]},
     {q:"研究者指出，穿山甲斷尾的主因是什麼？",o:["車禍","犬攻擊","捕獸夾"],a:1,p:"一隻穿山甲媽媽的尾巴曾被遊蕩犬咬掉一截，產後寶寶抓不牢她的尾巴，滑落山坡。",s:[["窩窩","https://wuo-wuo.com/report/instantnews/1875-20231210news"]]},
-    {q:"苗栗銅鑼一處放牧雞場，8 隻遊蕩犬從圍欄破口闖入，200 隻蛋雞被咬死多少隻？",o:["20 隻","80 隻","160 隻"],a:2,p:"台南龍崎與高雄內門交界也有大量養雞戶長期飽受犬害。",s:[["自由時報","https://news.ltn.com.tw/news/life/breakingnews/4430964"],["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"]]},
-    {q:"嘉義竹崎內埔村因長期餵食形成犬群，多次追車、咬人。餵食者被依法認定為飼主，裁罰多少？",o:["6 千元","8 萬 6 千元","30 萬元"],a:1,p:"長期餵食並形成管理事實者，應視為實質飼主、負起責任。",s:[["3/27 記者會","https://wildatheart.org.tw/posts/2560"]]},
-    {q:"災害現場隨意丟棄的飼料，可能造成什麼問題？",o:["吸引搜救犬偏離任務","讓災民沒有食物","阻塞排水溝"],a:0,p:"搜救犬被飼料吸引，會耽誤黃金救援時間。",s:[["3/27 記者會","https://wildatheart.org.tw/posts/2560"]]},
-    {q:"零撲殺上路後，2024 年收容所的安樂死執行率大約是多少？",o:["約 1%","約 10%","約 30%"],a:0,p:"收容所因此成了變相的終養場。我們主張安樂死回歸獸醫專業評估，讓收容所恢復中繼與送養的功能。",s:[["3/10 新聞稿","https://wildatheart.org.tw/posts/2555"],["聯合聲明","https://wildatheart.org.tw/posts/2500"]]},
+    {q:"苗栗銅鑼一處放牧雞場，8 隻遊蕩犬從圍欄破口闖入，200 隻蛋雞被咬死多少隻？",o:["20 隻","80 隻","160 隻"],a:2,p:"台南龍崎與高雄內門交界也有大量養雞戶長期飽受犬害。",s:[["自由時報","https://news.ltn.com.tw/news/life/breakingnews/4430964"],["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"]]},
+    {q:"嘉義竹崎內埔村因長期餵食形成犬群，多次追車、咬人。餵食者被依法認定為飼主，裁罰多少？",o:["6 千元","8 萬 6 千元","30 萬元"],a:1,p:"長期餵食並形成管理事實者，應視為實質飼主、負起責任。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"]]},
+    {q:"災害現場隨意丟棄的飼料，可能造成什麼問題？",o:["吸引搜救犬偏離任務","讓災民沒有食物","阻塞排水溝"],a:0,p:"搜救犬被飼料吸引，會耽誤黃金救援時間。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"]]},
+    {q:"零撲殺上路後，2024 年收容所的安樂死執行率大約是多少？",o:["約 1%","約 10%","約 30%"],a:0,p:"收容所因此成了變相的終養場。我們主張安樂死回歸獸醫專業評估，讓收容所恢復中繼與送養的功能。",s:[["03.10 新聞稿","https://wildatheart.org.tw/posts/2555"],["聯合聲明","https://wildatheart.org.tw/posts/2500"]]},
     {q:"台北市動物之家的合理容量是 450 隻，2023 年初的犬貓飼養量是多少？",o:["約 500 隻","超過 1,000 隻","超過 3,000 隻"],a:1,p:"動物出不去，收容所從中途之家變成終養站。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-public-shelters"]]},
-    {q:"生態熱區提倡的「TN 但不 R」是什麼意思？",o:["捕捉、絕育後放回原地","捕捉、絕育後不放回原地","只餵食、不捕捉"],a:1,p:"避免犬隻繼續在棲地活動。台南市的政策疑似只劃到牛埔里，但野生動物活動不認行政邊界。",s:[["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"]]},
-    {q:"台灣石虎保育協會把遊蕩犬比喻成什麼？",o:["移動式捕獸夾","森林清道夫","野外守門員"],a:0,p:"遊蕩犬會自行移動、追逐野生動物，風險不亞於陷阱。",s:[["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"]]},
-    {q:"國際同伴動物管理聯盟（ICAM）的「責任餵食」最低標準，哪一項不包括在內？",o:["不在生態敏感區餵食","不在易衝突地點餵食","動物不必絕育"],a:2,p:"ICAM 的最低標準要求動物須全數絕育。",s:[["3/27 記者會","https://wildatheart.org.tw/posts/2560"]]},
-    {q:"哪一個國家的動物保護法規定，管理遊蕩動物的個人或團體負有「準飼主責任」？",o:["日本","保加利亞","澳洲"],a:1,p:"管理遊蕩動物的人，對其管理的動物負有準飼主責任。",s:[["3/27 記者會","https://wildatheart.org.tw/posts/2560"]]},
-    {q:"「One Health」的概念是什麼？",o:["人類、家畜、野生動植物與生態系統的健康是一體的","只要照顧好人類健康","寵物醫療保險制度"],a:0,p:"遊蕩犬貓與野生動物共域，會造成防疫缺口。",s:[["3/10 新聞稿","https://wildatheart.org.tw/posts/2555"],["4/8 聲明","https://wildatheart.org.tw/posts/2563"]]},
-    {q:"108 課綱的外來入侵種教學舉例，目前有哪些？",o:["小花蔓澤蘭、福壽螺","家犬、家貓","石虎、穿山甲"],a:0,p:"臺灣物種名錄 2022 年已將犬貓列為外來入侵種，我們建議課綱也把犬貓列入教學舉例。",s:[["窩窩","https://www.threads.com/@wuo.wuo/post/DCOTjN7zPw6?hl=zh-tw"],["3/10 新聞稿","https://wildatheart.org.tw/posts/2555"]]}
+    {q:"生態熱區提倡的「TN 但不 R」是什麼意思？",o:["捕捉、絕育後放回原地","捕捉、絕育後不放回原地","只餵食、不捕捉"],a:1,p:"避免犬隻繼續在棲地活動。台南市的政策疑似只劃到牛埔里，但野生動物活動不認行政邊界。",s:[["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"]]},
+    {q:"台灣石虎保育協會把遊蕩犬比喻成什麼？",o:["移動式捕獸夾","森林清道夫","野外守門員"],a:0,p:"遊蕩犬會自行移動、追逐野生動物，風險不亞於陷阱。",s:[["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"]]},
+    {q:"國際同伴動物管理聯盟（ICAM）的「責任餵食」最低標準，哪一項不包括在內？",o:["不在生態敏感區餵食","不在易衝突地點餵食","動物不必絕育"],a:2,p:"ICAM 的最低標準要求動物須全數絕育。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"]]},
+    {q:"哪一個國家的動物保護法規定，管理遊蕩動物的個人或團體負有「準飼主責任」？",o:["日本","保加利亞","澳洲"],a:1,p:"管理遊蕩動物的人，對其管理的動物負有準飼主責任。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"]]},
+    {q:"「One Health」的概念是什麼？",o:["人類、家畜、野生動植物與生態系統的健康是一體的","只要照顧好人類健康","寵物醫療保險制度"],a:0,p:"遊蕩犬貓與野生動物共域，會造成防疫缺口。",s:[["03.10 新聞稿","https://wildatheart.org.tw/posts/2555"],["04.08 聲明","https://wildatheart.org.tw/posts/2563"]]},
+    {q:"108 課綱的外來入侵種教學舉例，目前有哪些？",o:["小花蔓澤蘭、福壽螺","家犬、家貓","石虎、穿山甲"],a:0,p:"臺灣物種名錄 2022 年已將犬貓列為外來入侵種，我們建議課綱也把犬貓列入教學舉例。",s:[["窩窩","https://www.threads.com/@wuo.wuo/post/DCOTjN7zPw6?hl=zh-tw"],["03.10 新聞稿","https://wildatheart.org.tw/posts/2555"]]}
    ]},
   {id:"invasive",kicker:"科學怎麼說",title:"犬貓是外來入侵種",layout:"ev",
    lede:"家犬、家貓是人類馴化的動物，牠們的家在人身邊，不在野外。這不是價值判斷，而是國際與台灣學界的共識。",
@@ -783,23 +783,23 @@ PJ.push({
     {g:"台灣",n:"16萬+",u:"隻犬",h:"學者與官方的看法",p:"台師大林思民教授指出，犬貓在科學上被定義為外來入侵種，希望納入課綱。林保署則指出，全台仍有超過 16 萬隻犬長期遊蕩在野外，成為生態破口。",s:[["公視新聞","https://news.pts.org.tw/article/723507"],["中央社","https://www.cna.com.tw/news/aloc/202512170176.aspx"]]}
    ]},
   {id:"harm",kicker:"為什麼不能放著不管",title:"遊蕩，對牠們和我們都不好",
-   lede:"放養也好、在外繁殖也好，讓犬貓遊蕩都不符合動物福利。3/27 記者會列出遊蕩犬貓踩過的幾條「血淚紅線」：",
+   lede:"放養也好、在外繁殖也好，讓犬貓遊蕩都不符合動物福利。03.27 記者會列出遊蕩犬貓踩過的幾條「血淚紅線」：",
    items:[
-    {h:"生態紅線",p:"犬群常成群圍攻：壽山曾有 5、6 隻狗圍攻一隻山羌。石虎遭攻擊後並未被取食，屬於追逐、玩弄的非取食性攻擊。",s:[["3/27 記者會","https://wildatheart.org.tw/posts/2560"],["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"],["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"]],
+    {h:"生態紅線",p:"犬群常成群圍攻：壽山曾有 5、6 隻狗圍攻一隻山羌。石虎遭攻擊後並未被取食，屬於追逐、玩弄的非取食性攻擊。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"],["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"],["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="遊蕩犬群追逐石虎"><rect width="240" height="110" fill="#ece7f2"/><rect y="88" width="240" height="22" fill="#c9bcd9"/><use href="#dgr" x="4" y="50" width="64" height="36"/><use href="#dgr" x="60" y="40" width="70" height="39"/><g stroke="#a594bf" stroke-width="2" stroke-linecap="round"><path d="M136 56H146M134 66H148"/></g><use href="#lpc" x="152" y="52" width="72" height="36"/></svg>`},
     {h:"育幼也受影響",p:"一隻穿山甲媽媽的尾巴曾被遊蕩犬咬掉一截。產後寶寶想抓住媽媽的尾巴外出，卻抓不牢、滑落山坡。研究者指出，穿山甲斷尾的主因就是犬攻擊；受影響的不只一隻動物，還有牠的下一代。",s:[["窩窩","https://wuo-wuo.com/report/instantnews/1875-20231210news"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="斷尾的穿山甲媽媽與滑落山坡的寶寶"><rect width="240" height="110" fill="#ece7f2"/><path d="M0 110V52L240 96V110Z" fill="#c9bcd9"/><g transform="translate(150 0) scale(-1 1)"><g transform="rotate(-10 42 55)"><use href="#pgs" x="0" y="32" width="84" height="42"/></g></g><path d="M134 72Q160 68 178 80" stroke="#a594bf" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/><g transform="rotate(130 194 80)"><use href="#pgl" x="178" y="72" width="32" height="16"/></g><path d="M206 66q6 2 8 8M212 62q8 3 10 12" stroke="#5b4a72" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`},
-    {h:"防疫紅線",p:"2013 年在鼬獾身上驗出絕跡 50 年的狂犬病毒。遊蕩犬與野生動物共域，咬傷事件可能讓病毒傳到犬隻、再傳到人。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["4/8 聲明","https://wildatheart.org.tw/posts/2563"]],
+    {h:"防疫紅線",p:"2013 年在鼬獾身上驗出絕跡 50 年的狂犬病毒。遊蕩犬與野生動物共域，咬傷事件可能讓病毒傳到犬隻、再傳到人。",s:[["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["04.08 聲明","https://wildatheart.org.tw/posts/2563"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="狂犬病可能從鼬獾經由遊蕩犬傳到人"><rect width="240" height="110" fill="#ece7f2"/><g fill="#c9bcd9"><circle cx="40" cy="48" r="28"/><circle cx="120" cy="48" r="28"/><circle cx="200" cy="48" r="28"/></g><use href="#fbd" x="15" y="37" width="50" height="20"/><use href="#dgs" x="97" y="34" width="46" height="26"/><use href="#hus" x="191" y="27" width="18" height="40"/><g stroke="#5b4a72" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M70 48H90M84 42L92 48L84 54M150 48H170M164 42L172 48L164 54"/></g><g font-size="11" fill="#5b4a72" text-anchor="middle"><text x="40" y="96">鼬獾</text><text x="120" y="96">遊蕩犬</text><text x="200" y="96">人</text></g></svg>`},
-    {h:"道路交通安全紅線",p:"交通部統計，近五年每年有 2,500 到 3,000 件因撞擊動物造成人員受傷的事故。郵差、外送員、物流人員首當其衝。",s:[["3/27 記者會（台灣機車路權促進會）","https://wildatheart.org.tw/posts/2560"]],
+    {h:"道路交通安全紅線",p:"交通部統計，近五年每年有 2,500 到 3,000 件因撞擊動物造成人員受傷的事故。郵差、外送員、物流人員首當其衝。",s:[["03.27 記者會（台灣機車路權促進會）","https://wildatheart.org.tw/posts/2560"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="遊蕩犬追逐機車騎士"><rect width="240" height="110" fill="#ece7f2"/><rect y="80" width="240" height="30" fill="#c9bcd9"/><path d="M0 98H240" stroke="#fefefe" stroke-width="3" stroke-dasharray="14 10"/><g transform="translate(140 30)"><path d="M28 28L34 6" stroke="#8a76a6" stroke-width="10" stroke-linecap="round"/><circle cx="36" cy="-3" r="7" fill="#8a76a6"/><path d="M29 -4Q30 -12 37 -11Q44 -10 43 -2Z" fill="#5b4a72"/><path d="M34 8L64 13" stroke="#8a76a6" stroke-width="4.5" stroke-linecap="round"/><path d="M4 46Q4 30 22 30H42Q46 30 48 40H62L68 14H74L72 20L80 46Q70 52 60 48H22Q8 52 4 46Z" fill="#5b4a72"/><path d="M30 28L50 32L56 44" stroke="#8a76a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M62 12H76" stroke="#5b4a72" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="50" r="9" fill="#5b4a72"/><circle cx="72" cy="50" r="9" fill="#5b4a72"/><circle cx="14" cy="50" r="3" fill="#c9bcd9"/><circle cx="72" cy="50" r="3" fill="#c9bcd9"/></g><use href="#dgr" x="28" y="42" width="80" height="45"/><g stroke="#a594bf" stroke-width="2" stroke-linecap="round"><path d="M114 56H128M112 66H130"/></g></svg>`},
-    {h:"追咬行人",p:"嘉義竹崎內埔村因長期餵食形成犬群，多次發生追車、咬人、行人跌倒，餵食者被依法認定為飼主並裁罰 8 萬 6 千元。彰化也有 7 旬婦人騎腳踏車遭 3 隻犬攻擊。",s:[["3/27 記者會","https://wildatheart.org.tw/posts/2560"]],
+    {h:"追咬行人",p:"嘉義竹崎內埔村因長期餵食形成犬群，多次發生追車、咬人、行人跌倒，餵食者被依法認定為飼主並裁罰 8 萬 6 千元。彰化也有 7 旬婦人騎腳踏車遭 3 隻犬攻擊。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="遊蕩犬群追咬行人"><rect width="240" height="110" fill="#ece7f2"/><rect y="86" width="240" height="24" fill="#c9bcd9"/><use href="#hum" x="104" y="4" width="36" height="81"/><use href="#dgs" x="2" y="62" width="42" height="24"/><use href="#dgs" x="50" y="55" width="64" height="36"/><path d="M111 63l3 3-3 3" stroke="#fefefe" stroke-width="1.6" fill="none" stroke-linecap="round"/><g transform="translate(240 0) scale(-1 1)"><use href="#dgr" x="8" y="50" width="66" height="37"/></g><g stroke="#5b4a72" stroke-width="2" stroke-linecap="round"><path d="M98 10l-6-4M146 10l6-4M96 20h-7M148 20h7"/></g></svg>`},
-    {h:"災害搜救紅線",p:"災害現場隨意丟棄的飼料，曾吸引搜救犬偏離任務，耽誤黃金救援時間。",s:[["3/27 記者會","https://wildatheart.org.tw/posts/2560"]],
+    {h:"災害搜救紅線",p:"災害現場隨意丟棄的飼料，曾吸引搜救犬偏離任務，耽誤黃金救援時間。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="搜救犬被地上的飼料吸引"><rect width="240" height="110" fill="#ece7f2"/><path d="M0 110V80L40 64L70 78L110 60L150 82L190 66L240 80V110Z" fill="#c9bcd9"/><use href="#dgs" x="56" y="40" width="72" height="40"/><rect x="80" y="54" width="22" height="9" rx="2" fill="#a594bf"/><path d="M91 55.5V61.5M88 58.5H94" stroke="#fefefe" stroke-width="1.6"/><g fill="#5b4a72"><circle cx="150" cy="80" r="2.6"/><circle cx="157" cy="82" r="2.6"/><circle cx="153" cy="76" r="2.6"/><circle cx="162" cy="78" r="2.6"/></g><path d="M150 72Q144 68 146 62Q148 56 140 54M160 72Q156 64 150 62Q140 58 134 52" stroke="#a594bf" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/></svg>`},
-    {h:"農漁畜牧的損失",p:"犬群常圍獵：苗栗銅鑼一處放牧雞場，8 隻遊蕩犬從圍欄破口闖入，200 隻蛋雞被咬死 160 隻。台南龍崎與高雄內門交界也有大量養雞戶長期飽受犬害。",s:[["自由時報","https://news.ltn.com.tw/news/life/breakingnews/4430964"],["6/25 新聞稿","https://wildatheart.org.tw/posts/2599"],["3/27 記者會","https://wildatheart.org.tw/posts/2560"]],
+    {h:"農漁畜牧的損失",p:"犬群常圍獵：苗栗銅鑼一處放牧雞場，8 隻遊蕩犬從圍欄破口闖入，200 隻蛋雞被咬死 160 隻。台南龍崎與高雄內門交界也有大量養雞戶長期飽受犬害。",s:[["自由時報","https://news.ltn.com.tw/news/life/breakingnews/4430964"],["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"],["03.27 記者會","https://wildatheart.org.tw/posts/2560"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="犬群圍住雞舍"><rect width="240" height="110" fill="#ece7f2"/><rect y="88" width="240" height="22" fill="#c9bcd9"/><g fill="#a594bf"><rect x="84" y="44" width="76" height="46"/><path d="M76 46L122 20L168 46Z"/></g><use href="#chk" x="92" y="64" width="24" height="22"/><use href="#chk" x="126" y="62" width="27" height="25"/><g stroke="#ece7f2" stroke-width="2"><path d="M94 54V88M106 54V88M118 54V88M130 54V88M142 54V88M154 54V88"/></g><use href="#dgs" x="-4" y="56" width="56" height="31"/><use href="#dgs" x="44" y="66" width="40" height="22"/><g transform="translate(240 0) scale(-1 1)"><use href="#dgr" x="4" y="50" width="66" height="37"/></g></svg>`},
-    {h:"犬貓自己的福利",p:"遊蕩的犬貓在外面對老病、車禍重傷，沒有人負責。嘉義一隻被遺棄在山區的牛頭㹴，被車撞癱坐在路邊。收容所也因零撲殺成了變相的終養場。",s:[["中央社","https://www.cna.com.tw/news/aloc/202411060298.aspx"],["3/10 新聞稿","https://wildatheart.org.tw/posts/2555"]],
+    {h:"犬貓自己的福利",p:"遊蕩的犬貓在外面對老病、車禍重傷，沒有人負責。嘉義一隻被遺棄在山區的牛頭㹴，被車撞癱坐在路邊。收容所也因零撲殺成了變相的終養場。",s:[["中央社","https://www.cna.com.tw/news/aloc/202411060298.aspx"],["03.10 新聞稿","https://wildatheart.org.tw/posts/2555"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="路邊受傷的犬隻"><rect width="240" height="110" fill="#ece7f2"/><rect y="78" width="240" height="32" fill="#c9bcd9"/><path d="M0 96H240" stroke="#fefefe" stroke-width="3" stroke-dasharray="14 10"/><use href="#dgl" x="76" y="48" width="84" height="34"/><path d="M178 40v-12M172 34h12" stroke="#a594bf" stroke-width="4"/></svg>`}
    ]}
  ],
@@ -807,7 +807,7 @@ PJ.push({
  casesTitle:"從源頭管理，而不是末端救傷",
 
  cases:[
-  {id:"hot",n:"生態熱區治理",now:"6/25 與保育、研究團體共同提出三項政策建議",
+  {id:"hot",n:"生態熱區治理",now:"06.25 與保育、研究團體共同提出三項政策建議",
    p:"龍崎與內門交界的泥岩惡地是連續的穿山甲生活圈，但台南市的「TN 但不 R」政策疑似只劃到牛埔里。野生動物活動不認行政邊界。",
    asks:[
     "生態熱區管理措施法制化：熱區內禁餵、捕捉不回置、取締放養。",
@@ -819,9 +819,9 @@ PJ.push({
     ["TN 但不 R","捕捉、絕育後不回放原地，避免犬隻繼續在棲地活動。",TI.tnr],
     ["移動式捕獸夾","台灣石虎保育協會的比喻：遊蕩犬會自行移動、追逐野生動物，風險不亞於陷阱。",TI.trap]
    ],
-   src:[["6/25 新聞稿","2599"]]},
-  {id:"feed",n:"餵食就要負責",now:"3/27 要求農業部正面回應",
-   p:"3/27 有餵食團體到農業部前抗議，主張「餵食不應視為飼主」。我們認為這會讓風險轉嫁給用路人、納稅人和野生動物。",
+   src:[["06.25 新聞稿","2599"]]},
+  {id:"feed",n:"餵食就要負責",now:"03.27 要求農業部正面回應",
+   p:"03.27 有餵食團體到農業部前抗議，主張「餵食不應視為飼主」。我們認為這會讓風險轉嫁給用路人、納稅人和野生動物。",
    asks:[
     "長期餵食並形成管理事實者，應視為實質飼主、負起責任。",
     "若否認餵食者責任，未來事故發生時由農業部承擔補償責任。",
@@ -832,8 +832,8 @@ PJ.push({
     ["責任餵食","國際上常被引用的最低標準（ICAM 指引）：不在生態敏感區、不在易衝突地點餵食，動物須全數絕育。這只是餵食者的責任底線，不代表符合就能免責；餵食者仍是飼主，須為動物造成的傷害負責。",TI.feedok],
     ["準飼主責任","保加利亞動物保護法規定，管理遊蕩動物的個人或團體，對其管理的動物負有準飼主責任。",TI.quasi]
    ],
-   src:[["3/27 記者會","2560"]]},
-  {id:"shelter",n:"收容制度正常化",now:"2025/9/22 發起「反對毀林建收容」聯合聲明",
+   src:[["03.27 記者會","2560"]]},
+  {id:"shelter",n:"收容制度正常化",now:"2025.09.22 發起「反對毀林建收容」聯合聲明",
    p:"零撲殺後，2024 年收容所安樂死執行率只有約 1%，收容所成了變相的終養場。政府又傳出要在林地蓋遊蕩犬收容所，用森林去解決收容空間不足。",
    asks:[
     "安樂死回歸獸醫專業評估，讓收容所恢復中繼與送養的功能。",
@@ -844,9 +844,9 @@ PJ.push({
     ["人道處理","對重病、傷殘或高攻擊風險的動物，由獸醫評估後執行安樂死。",TI.vet],
     ["邊緣效應","設施切進森林後，邊緣地帶的外來種入侵、人為干擾與疾病傳播都會增加。",TI.edge]
    ],
-   src:[["聯合聲明","2500"],["3/10 新聞稿","2555"]]},
-  {id:"edu",n:"讓議題被公開討論",now:"3/10 在全國 NGOs 環境會議場外召開記者會",
-   p:"蠻野今年在全國 NGOs 環境會議提出三項建言。動保組由關懷生命協會與動物保護行政監督聯盟（動督盟）主責，1/16 初審時兩案被否決、一案修正後再議，都沒有進入大會。平台 4/7 的集體聲明則表示結果是「未形成共識」，而非拒絕討論。",
+   src:[["聯合聲明","2500"],["03.10 新聞稿","2555"]]},
+  {id:"edu",n:"讓議題被公開討論",now:"03.10 在全國 NGOs 環境會議場外召開記者會",
+   p:"蠻野今年在全國 NGOs 環境會議提出三項建言。動保組由關懷生命協會與動物保護行政監督聯盟（動督盟）主責，01.16 初審時兩案被否決、一案修正後再議，都沒有進入大會。平台 04.07 的集體聲明則表示結果是「未形成共識」，而非拒絕討論。",
    asks:[
     "108 課綱將犬貓列入外來入侵種的教學舉例。",
     "環境會議建立公開的提案審查原則與否決理由。",
@@ -857,7 +857,7 @@ PJ.push({
     ["One Health","人類、家畜、野生動植物與生態系統的健康是一體的。遊蕩犬貓與野生動物共域，會造成防疫缺口。",TI.onehealth],
     ["共識決","需要充分溝通、讓各方意見被考量的決策方式。若初審就賦予各團體否決權，「共識」會從討論結果變成前提條件。",TI.consensus]
    ],
-   src:[["3/10 新聞稿","2555"],["4/8 聲明","2563"]]}
+   src:[["03.10 新聞稿","2555"],["04.08 聲明","2563"]]}
  ],
  extraSrc:"IUCN、Nature Communications、Biological Conservation、Scientific Reports、林業及自然保育署、台灣機車路權促進會、窩窩、報導者、公視新聞、公視我們的島、環境資訊中心、中央社、自由時報",
  cta:"讓保育與動物福利一起往前",
@@ -865,11 +865,11 @@ PJ.push({
   {d:"2023",c:"edu",k:"背景",t:"第 20 屆全國 NGOs 環境會議：蠻野的三項遊蕩動物建言獲列管",p:"成立族群管理討論平台、建立收容所人道處理標準、盤點生態熱區。2024 年議題重整時未再列管。",pr:"2563",prl:"見聲明"},
   {d:"2025/09/22",c:"shelter",k:"新聞稿・聲明",big:1,t:"「反對毀林建收容」聯合聲明",p:"共同聲明：台灣石虎保育協會、台灣蠻野心足生態協會、臺灣蜻蜓學會、宜蘭縣環境保護聯盟、為野生動物而走行動聯盟、彰化縣野鳥學會、挺挺動物應援團、臺灣爬行類動物保育協會、臺灣野灣野生動物保育協會、台灣野生動物救傷與保育學會、高雄市馬頭山自然人文協會。",pr:"2500",prl:"聯合聲明"},
   {d:"2025/12/23",c:"edu",k:"審查",t:"在 NGOs 環境會議動物保護組提出三項建言",p:"課綱列犬貓為外來入侵種、收容所依評估執行安樂死、禁止遊蕩犬貓餵食。",pr:"2563",prl:"見聲明"},
-  {d:"2026/01/16",c:"edu",k:"審查",t:"動保組初審：兩案否決、一案修正後再議",p:"2/9 關懷生命協會提出禁餵案的修正版本，2/13 蠻野回覆無法接受；2/11 動督盟理事長來信通知另兩案否決；2/24 關懷生命協會回覆禁餵案未取得共識。",pr:"2563",prl:"見聲明"},
+  {d:"2026/01/16",c:"edu",k:"審查",t:"動保組初審：兩案否決、一案修正後再議",p:"02.09 關懷生命協會提出禁餵案的修正版本，02.13 蠻野回覆無法接受；02.11 動督盟理事長來信通知另兩案否決；02.24 關懷生命協會回覆禁餵案未取得共識。",pr:"2563",prl:"見聲明"},
   {d:"2026/03/10",c:"edu",k:"記者會",big:1,t:"生態風險不能說？遊蕩動物議題遭拒於環境會議之外",p:"聲明團體：台灣蠻野心足生態協會、為野生動物而走行動聯盟、台灣石虎保育協會、台南社大環境小組、台灣猛禽研究會、臺灣蜻蜓學會、挺挺動物應援團、臺灣爬行動物保育協會、臺灣野灣野生動物保育協會、台灣野生動物救傷與保育學會。",pr:"2555"},
   {d:"2026/03/27",c:"feed",k:"記者會",big:1,t:"反對「餵食免責論」　農業部應說清楚誰負責",p:"與為野生動物而走行動聯盟、台灣機車路權促進會、台灣安全駕駛監督聯盟共同召開。",pr:"2560"},
   {d:"2026/04/07",c:"edu",k:"背景",t:"全國 NGOs 環境會議平台發布集體聲明",p:"平台表示蠻野提案的結果是「未形成共識」，而非「拒絕討論」或「排除議題」。",pr:"2563",prl:"見聲明"},
-  {d:"2026/04/08",c:"edu",k:"新聞稿・聲明",t:"針對 3 月 10 日全國 NGOs 環境會議外記者會聲明",p:"說明事前溝通的經過，並指出「未形成共識」的說法是 3/12 臨時會議才訂定，此前的審查規範只有通過、修正後通過與不通過。",pr:"2563",prl:"聲明"},
+  {d:"2026/04/08",c:"edu",k:"新聞稿・聲明",t:"針對 3 月 10 日全國 NGOs 環境會議外記者會聲明",p:"說明事前溝通的經過，並指出「未形成共識」的說法是 03.12 臨時會議才訂定，此前的審查規範只有通過、修正後通過與不通過。",pr:"2563",prl:"聲明"},
   {d:"2026/06/25",c:"hot",k:"記者會",big:1,t:"小穿山甲過半數來不及長大 遭遊蕩犬殺！",p:"屏科大追蹤的幼年穿山甲「花生」與「阿喬」同一天被發現死亡。出席：為野生動物而走行動聯盟、屏東科技大學野生動物保育研究所、台灣石虎保育協會、台灣蠻野心足生態協會、野灣野生動物保育協會。",pr:"2599"}
  ]
 });

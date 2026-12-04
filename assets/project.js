@@ -131,7 +131,7 @@ ${P.asks?`
   let yr='';
   $('#tl').innerHTML=P.tl.map(x=>{
     const y=x.d.slice(0,4),head=y!==yr?`<li class="yr">${y}</li>`:'';yr=y;
-    const md=x.dl||(x.d.length===10?x.d.slice(5).replace('/',' / '):x.d.length===7?(+x.d.slice(5))+' 月':'');
+    const md=x.dl||(x.d.length===10?x.d.slice(5).replace('/','.'):x.d.length===7?(+x.d.slice(5))+' 月':'');
     const m=x.d.slice(0,7).replace('/','-');
     return head+`<li class="node${x.big?' big':''}" data-k="${x.k}" data-c="${x.c||''}" data-big="${x.big?1:0}">
       <div class="meta"><b>${md||y}</b><span class="k">${x.k}</span>${x.c&&CN[x.c]?`<span class="cc">${CN[x.c]}</span>`:''}</div>

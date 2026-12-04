@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we did | Taiwan Wild at Heart Legal Defense Association</title>
+<link rel="stylesheet" href="../assets/project.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body data-home>
+<header class="hero wk-hero" id="top"><div class="wrap">
+  <nav class="topnav"><a class="home" href="en.html">← Home</a></nav>
+  <p class="say" data-rng></p>
+  <h1>What we did this year</h1>
+  <p class="mis">Every press conference, court hearing and review comment, organised by type and month. Items come from our activity records.</p>
+  <div class="outl" id="wjump"></div>
+</div></header>
+<main class="wrap">
+  <div id="kinds"></div>
+  <p class="src">Source: our 2026 activity records. Only public actions are listed; internal meetings are not included.</p>
+</main>
+<script src="../assets/stats.js"></script>
+<script src="tr.js"></script>
+<script src="work.js"></script>
+<script>(()=>{const W=window.WORK;document.getElementById('wjump').innerHTML=W.all.map(x=>`<a href="#${x.id}">${(document.documentElement.lang==='en'?x.en:x.zh)[1]}</a>`).join('')})();</script>
+<script>window.FTOC=[["#top","Top"],["#press","Press conferences"],["#legal","Legal actions"],["#review","Reviews"],["#events","Talks & events"]];</script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

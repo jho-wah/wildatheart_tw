@@ -39,7 +39,7 @@ M.focus.widget=function(el){
     el.querySelectorAll('.wg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
     note.innerHTML=L?'交通部用一條 <b>6.7 公里</b>的虛線，從北防波堤的堤頭拉到南填方區西側的既設防波堤，線內的海就成了「既有防波堤堤線以內」，南填方區因此被認定<b>免環評</b>。':
       '南填方區外側是沒有防波堤遮蔽的開放海域，冬季風浪大時工程還得停工，這裡也是台灣白海豚經常出沒的熱點。';
-    cap.innerHTML='依交通部 2026 年 6 月函覆環境部之研析說明圖描繪，位置與方位同原圖（上方為海）；白海豚為示意。原圖見 <a href="https://wildatheart.org.tw/posts/2607" target="_blank" rel="noopener">7/14 新聞稿圖二</a>。';};
+    cap.innerHTML='依交通部 2026 年 6 月函覆環境部之研析說明圖描繪，位置與方位同原圖（上方為海）；白海豚為示意。原圖見 <a href="https://wildatheart.org.tw/posts/2607" target="_blank" rel="noopener">07.14 新聞稿圖二</a>。';};
   el.querySelectorAll('.wg-tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));
   show('real');
 };

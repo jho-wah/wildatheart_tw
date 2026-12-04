@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蠻野心足 影響力月報 2026年10月</title>
 <style>
+html{font-variant-numeric:tabular-nums lining-nums}
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap");
 :root{
   --salt:#fefefe; --paper:#f8f1e9; --ink:#572e10; --ink2:#7a4a28; --muted:#8c7666;
@@ -283,8 +284,8 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     </div>
     <div class="steps" id="steps">
       <div class="step"><div class="d">2024</div><h3>一階環評，一路快速通關</h3><p>燃氣二期只開了一次專案小組、一次環評大會就通過一階環評，免進二階。地方居民委由環境權保障基金會與蠻野的專職律師提起行政訴訟。</p></div>
-      <div class="step"><div class="d">2026 / 03 – 08</div><h3>開庭、言詞辯論</h3><p>我們在法庭上指出：環評大會沒有表決也沒有共識決，主席就逕行通過；台電用較寬鬆的空品標準送審，也沒有評估營運期間的空污。</p></div>
-      <div class="step"><div class="d">2026 / 10 / 08</div><h3>地方居民成功撤銷全球最大火力發電廠環評許可</h3><p>臺北高等行政法院判決撤銷中火燃氣二期的環評結論。<a class="pr" href="https://wildatheart.org.tw/posts/2626" target="_blank" rel="noopener">新聞稿 ↗</a></p></div>
+      <div class="step"><div class="d">2026.03–08</div><h3>開庭、言詞辯論</h3><p>我們在法庭上指出：環評大會沒有表決也沒有共識決，主席就逕行通過；台電用較寬鬆的空品標準送審，也沒有評估營運期間的空污。</p></div>
+      <div class="step"><div class="d">2026.10.08</div><h3>地方居民成功撤銷全球最大火力發電廠環評許可</h3><p>臺北高等行政法院判決撤銷中火燃氣二期的環評結論。<a class="pr" href="https://wildatheart.org.tw/posts/2626" target="_blank" rel="noopener">新聞稿 ↗</a></p></div>
       <div class="step"><div class="d">我們的呼籲</div><h3>環境部、台電應放棄上訴，直接進入二階環評</h3><p>二期裝置容量降到 2,600MW；燃煤備用機組訂出啟動標準，燃煤與燃氣機組都要有落日計畫；甲烷逸漏要納入溫室氣體評估，並依最新空品標準評估營運期間空污。<a class="pr" href="https://wildatheart.org.tw/posts/2626" target="_blank" rel="noopener">新聞稿 ↗</a></p></div>
       <div class="step"><div class="d">接下來</div><h3>你可以做的事</h3><p>分享這一頁，讓更多台中人知道這場勝訴。後續上訴與二階環評進度，我們會在粉專持續更新。</p></div>
     </div>
@@ -417,7 +418,7 @@ const EV=[
  {d:"11/30",w:"一",t:"2026 第 8 屆台灣漁民福祉與白海豚復育國際研討會",tag:"研討會",pj:"dolphin",p:"11/30 台北場對外開放；其他場次可看臉書直播與 YouTube 影片。",u:[["臉書直播","https://www.facebook.com/matzufish/posts/%E9%96%8B%E5%A7%8B%E5%95%A62026%E7%AC%AC8%E5%B1%86%E5%8F%B0%E7%81%A3%E6%BC%81%E6%B0%91%E7%A6%8F%E7%A5%89%E8%88%87%E7%99%BD%E6%B5%B7%E8%B1%9A%E5%BE%A9%E8%82%B2%E5%9C%8B%E9%9A%9B%E7%A0%94%E8%A8%8E%E6%9C%83%E6%9A%A8%E5%B7%A5%E4%BD%9C%E5%9D%8A%E6%AD%A1%E8%BF%8E%E6%9F%A5%E7%9C%8B%E7%9B%B4%E6%92%AD%E5%96%94%E4%B8%80%E8%B5%B7%E9%97%9C%E6%B3%A8%E5%8F%B0%E7%81%A3%E7%99%BD%E6%B5%B7%E8%B1%9A%EF%B8%8F/1460871519508018/"],["蠻野 YouTube 頻道","https://m.youtube.com/channel/UC8DZjf31NPaAsptDGR9ZDrg/videos"]]}
 ];
 const evpr=x=>x.pr?(/^http/.test(x.pr)?`<a class="pr" href="${x.pr}" target="_blank" rel="noopener">${x.prt||'報導'} ↗</a>`:prl(x.pr)):'';
-document.getElementById('cal').innerHTML=EV.map(x=>`<div class="ev"><div class="day">${x.d}<small>週${x.w}</small></div><div><h4>${x.t}${x.tag?`<span class="tag">${x.tag}</span>`:''}</h4><p>${x.p}${evpr(x)}${pjl(x.pj)}</p>${x.u?`<p class="evl">${x.u.map(([l,h])=>`<a href="${h}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</p>`:""}</div></div>`).join('');
+document.getElementById('cal').innerHTML=EV.map(x=>`<div class="ev"><div class="day">${x.d.split("/").map(v=>v.padStart(2,"0")).join(".")}<small>週${x.w}</small></div><div><h4>${x.t}${x.tag?`<span class="tag">${x.tag}</span>`:''}</h4><p>${x.p}${evpr(x)}${pjl(x.pj)}</p>${x.u?`<p class="evl">${x.u.map(([l,h])=>`<a href="${h}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</p>`:""}</div></div>`).join('');
 
 /* ---------- 分享 ---------- */
 document.getElementById('shareBtn').onclick=async e=>{e.preventDefault();const u=location.href;if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(_){}}else{await navigator.clipboard.writeText(u);alert('已複製連結')}};

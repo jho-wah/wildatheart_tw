@@ -1,8 +1,8 @@
 /* 官網首頁：每月活動月曆、新聞稿滑動、成果時間軸、跑馬燈。中英文版共用，依 <html lang> 切換文字 */
 const EN=/^en/.test(document.documentElement.lang);
-/* 每月活動：中文版＝月報統計（1–11 月）＋ events.js；英文版只用 events.js 的英文欄位 */
+/* 每月活動：月報統計（1–11 月）＋ events.js；英文版的統計項目用 tr.js 翻譯，events.js 只取有 en 欄位的 */
 (()=>{
-  const clean=s=>s.replace(/^\+/,'').replace(/^(?:[A-Za-z]+|[一-龥]{2,5})(?:\.(?:[A-Za-z]+|[一-龥]{2,5}))+\s*/,'').replace(/^(?:[A-Z]{2,3}|ALL)\s+/,'').replace(/^[A-Z]{2}(?=[「《])/,'').replace(/（[^）]*旁聽）/g,'').replace(/^(?:美惠|稔毅|醒之|憲政|月英|紋全|家茂|楠傑|可欣|瑞珠|湛博|秉亨|愛龍)\s+/,'');
+  const clean=s=>s.replace(/^\+/,'').replace(/^(?:[A-Za-z]+|[一-龥]{2,5})(?:\.(?:[A-Za-z]+|[一-龥]{2,5}))+\s*/,'').replace(/^(?:[A-Z]{2,3}|ALL)\s+/,'').replace(/^[A-Z]{2}(?=[「《])/,'').replace(/（[^）]*旁聽）/g,'').replace(/(準備程序)[0-9]+(?:-[^（]*)?/,"$1").replace(/^(?:美惠|稔毅|醒之|憲政|月英|紋全|家茂|楠傑|可欣|瑞珠|湛博|秉亨|愛龍)\s+/,'').replace(/(\d{1,2})\/(\d{1,2})/g,(_,a,b)=>a.padStart(2,'0')+'.'+b.padStart(2,'0')).replace(/(\d{2}\.\d{2})-(?=\d{2}\.)/g,'$1–').replace(/(\d{2}\.\d{2})-(\d{1,2})(?![\d.])/g,(_,a,b)=>a+'–'+b.padStart(2,'0'));
   const NXSKIP=/名間|焚化爐|漁電|國土功能分區|高鐵|廢清法|褒忠|馬太鞍|西海岸破壞|枋山|大發石礦|社子島|空污法|大林蒲|下海墘|興達|濁水溪|中火開庭|三接.*開庭|四接.*開庭|台泥案件-空污許可|七接|世豐|亞泥|污染管制|ESG活動with環資/;
   const PICK=[
     [2,s=>!/支援$/.test(s),()=>"記者會"],
@@ -19,10 +19,10 @@ const EN=/^en/.test(document.documentElement.lang);
   const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   const today=ymd(new Date());
   const SEV=[];
-  if(!EN&&typeof D!=="undefined")PICK.forEach(([r,ok,kf])=>Object.entries(D[r]||{}).forEach(([mo,arr])=>arr.forEach(s=>{
+  if(typeof D!=="undefined")PICK.forEach(([r,ok,kf])=>Object.entries(D[r]||{}).forEach(([mo,arr])=>arr.forEach(s=>{
     const[md,t]=s.replace(/^\+/,"").split("|");if(!t||!ok(t)||NXSKIP.test(t))return;
-    const[a,b]=md.split("/").map(Number);const h=clean(t).replace(/^鹿港(場館)?\s+/,"").replace(/^講座：/,"蠻野講座：");
-    SEV.push({d:`2026-${pad(a)}-${pad(b)}`,k:kf(t),h,u:`../2026-${pad(+mo)}.html`,ul:"看月報"});
+    const[a,b]=md.split("/").map(Number);const R=s.replace(/^\+/,""),h=EN?((window.TR||{})[R]||clean(t)):clean(t).replace(/^鹿港(場館)?\s+/,"").replace(/^講座：/,"蠻野講座：");
+    SEV.push({d:`2026-${pad(a)}-${pad(b)}`,k:kf(t),h,u:`../2026-${pad(+mo)}.html`,ul:EN?"Monthly report (in Chinese)":"看月報"});
   })));
   const OWN=(window.EVENTS||[]).filter(x=>!EN||x.en).map(x=>EN?Object.assign({},x,{h:x.en[0],p:x.en[1]}):x);
   const ALL=SEV.concat(OWN);
@@ -49,7 +49,7 @@ const EN=/^en/.test(document.documentElement.lang);
   }
   const edge=()=>wrap.classList.toggle("end",list.scrollTop+list.clientHeight>=list.scrollHeight-2);
   const fit=()=>edge();
-  const md=d=>EN?`${MO[d.getMonth()]} ${d.getDate()}`:`${d.getMonth()+1}/${d.getDate()}`;
+  const md=d=>EN?`${MO[d.getMonth()]} ${pad(d.getDate())}`:`${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
   async function draw(){
     const key=`${y}-${pad(m)}`;
     const ev=await load(y,m);
@@ -66,7 +66,7 @@ const EN=/^en/.test(document.documentElement.lang);
     grid.innerHTML=h;
     list.innerHTML=ev.length?ev.map(x=>{
       const d=new Date(x.d+"T12:00:00"),e=x.e&&new Date(x.e+"T12:00:00");
-      const dt=EN?`${md(d)}${e?`–${e.getMonth()!==d.getMonth()?md(e):e.getDate()}`:""}`:`${md(d)}${e?`–${e.getMonth()!==d.getMonth()?md(e):e.getDate()}`:""}`;
+      const dt=EN?`${md(d)}${e?`–${e.getMonth()!==d.getMonth()?md(e):pad(e.getDate())}`:""}`:`${md(d)}${e?`–${e.getMonth()!==d.getMonth()?md(e):pad(e.getDate())}`:""}`;
       const sub=EN?`${WD[d.getDay()]}${e?`–${WD[e.getDay()]}`:""}${x.t?` ${x.t}`:""}`:`週${WD[d.getDay()]}${e?`至週${WD[e.getDay()]}`:""}${x.t?` ${x.t}`:""}`;
       const past=(x.e||x.d)<today;
       const lk=x.ul?`<a class="lk" href="${x.u}">${x.ul}</a>`:x.u&&!past?`<a class="lk" href="${x.u}" target="_blank" rel="noopener">${/forms\.gle|報名/.test(x.u+x.h)?L.sign:L.info}</a>`:"";
@@ -130,3 +130,23 @@ const EN=/^en/.test(document.documentElement.lang);
 (()=>{const t=document.querySelector(".tk-track");if(t){const c=t.cloneNode(true);c.setAttribute("aria-hidden","true");c.querySelectorAll("a").forEach(a=>a.tabIndex=-1);t.parentNode.appendChild(c)}})();
 /* 手機點按時也顯示按壓色 */
 document.addEventListener("touchstart",()=>{},{passive:true});
+
+/* 議題與行動：每類最多顯示四筆，其餘捲動 */
+(()=>{const us=[...document.querySelectorAll('.cat ul')];if(!us.length)return;
+ const f=()=>us.forEach(u=>{const l=u.children;u.style.maxHeight='';u.classList.remove('scr');
+  if(l.length>4){u.style.maxHeight=(l[3].offsetTop+l[3].offsetHeight)+'px';u.classList.add('scr')}});
+ f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();
+
+/* 案件名稱過長：單行、可左右滑動，右緣淡出 */
+(()=>{const ns=[...document.querySelectorAll('.cat .nm')];
+ const f=n=>{const s=n.firstElementChild;n.classList.toggle('of',s.scrollWidth-s.clientWidth-s.scrollLeft>2)};
+ const all=()=>ns.forEach(f);
+ ns.forEach(n=>n.firstElementChild.addEventListener('scroll',()=>f(n),{passive:true}));
+ all();addEventListener('resize',all);document.fonts&&document.fonts.ready.then(all)})();
+
+/* 成果數字：依統計資料自動計算，與 work.html 一致 */
+(()=>{const W=window.WORK;if(!W)return;
+ W.all.forEach(x=>{const b=document.querySelector(`.nums [data-k="${x.id}"] b`);if(b)b.textContent=x.it.length});
+ const k=document.querySelector('#impact .kicker');const EN=/^en/.test(document.documentElement.lang);
+ const ME=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+ if(k)k.textContent=EN?`January–${ME[W.last]} 2026`:`2026 年 1 月至 ${W.last} 月`})();
