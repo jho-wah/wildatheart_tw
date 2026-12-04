@@ -40,7 +40,7 @@
   const mq=window.matchMedia('(max-width:820px)'),FADE=140;
   let raf=0;
   const upd=()=>{raf=0;
-    if(!mq.matches){st.style.opacity='';st.style.pointerEvents='';return;}
+    if(!mq.matches||st.offsetHeight>innerHeight*.58||getComputedStyle(st).position!=='sticky'){st.style.opacity='';st.style.pointerEvents='';return;}
     const r=st.getBoundingClientRect(),sr=steps.getBoundingClientRect();
     /* 文字區頂端超過圖片底部多少，就淡掉多少；文字區整個捲過圖片後再讓圖回來 */
     const over=r.bottom-sr.top, past=sr.bottom-r.top;
@@ -162,7 +162,7 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
   ];
   const EN=/^en/.test(document.documentElement.lang);
   // 新官網首頁（Logo 連結）；舊官網放在頁尾
-  const HOME="https://jho-wah.github.io/wildatheart_tw/home/"+(EN?"en.html":""),OLD="https://www.wildatheart.org.tw/";
+  const HOME=`${base}home/`+(EN?"en.html":""),OLD="https://www.wildatheart.org.tw/";
   const ORG=EN?'Taiwan Wild at Heart Legal Defense Association':'台灣蠻野心足生態協會';
   const W=EN?{sup:'Support Us',ct:'Contact Us',tel:'Phone',fax:'Fax',mail:'Email',adr:'Address',addr:'9F, No. 63, Sec. 1, Hangzhou S. Rd., Zhongzheng Dist., Taipei 100022, Taiwan',fl:'Follow Us',badge:'1% for the Planet Member',cp:'© Copyright 2026 Taiwan Wild at Heart Legal Defense Association. All rights reserved.'}:{sup:'支持蠻野',ct:'聯絡我們',tel:'電話',fax:'傳真',mail:'電子郵件',adr:'地址',addr:'100022 台北市中正區杭州南路一段63號9樓',fl:'追蹤我們',badge:'1% for the Planet 會員',cp:'© Copyright 2026 台灣蠻野心足生態協會 版權所有'};
   // 頁首 Logo
@@ -187,4 +187,55 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
   <div class="cp">${W.cp}</div>`;
   document.body.appendChild(ft);
   const sr=document.createElement('style');sr.textContent='.site-ft .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';document.head.appendChild(sr);
+})();
+
+/* 數字框大字與小字依實際繪製字符下緣對齊（相容 Songti TC 與 Noto Serif TC） */
+(function(){
+  try{
+    const clean=t=>t.replace(/[,、/<>≈+]+/g,'').trim()||t.trim();
+    const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+    if(!ctx)return;
+    const cache=new Map();
+    const inkBottom=(txt,wt,sz,fam)=>{
+      const k=`${wt}|${sz}|${fam}|${txt}`;
+      if(cache.has(k))return cache.get(k);
+      const S=2,FS=sz*S,W=Math.max(40,Math.ceil(txt.length*FS*1.35+FS)),H=Math.ceil(FS*2.1),base=Math.round(FS*1.35);
+      c.width=W;c.height=H;ctx.clearRect(0,0,W,H);
+      ctx.fillStyle='#000';ctx.font=`${wt} ${FS}px ${fam}`;ctx.textBaseline='alphabetic';
+      ctx.fillText(txt,Math.round(FS*.3),base);
+      const d=ctx.getImageData(0,0,W,H).data;
+      let maxY=-1;
+      for(let y=H-1;y>=0;y--){
+        const row=y*W*4;
+        for(let x=0;x<W;x++){if(d[row+x*4+3]>=48){maxY=y;break;}}
+        if(maxY>=0)break;
+      }
+      const res=maxY>=0?(maxY-base)/S:0;
+      cache.set(k,res);
+      return res;
+    };
+    const run=()=>{
+      document.querySelectorAll('.fact b, .stat b, .card b, .big-n').forEach(b=>{
+        if(b.closest('.pie-i'))return;
+        const smalls=[...b.querySelectorAll('small')].filter(s=>s.textContent.trim());
+        if(!smalls.length)return;
+        let main='';
+        b.childNodes.forEach(nd=>{if(nd.nodeType===3)main+=nd.textContent;else if(nd.nodeName!=='SMALL')main+=nd.textContent});
+        main=clean(main);if(!main)return;
+        const bs=getComputedStyle(b),botN=inkBottom(main,bs.fontWeight,parseFloat(bs.fontSize),bs.fontFamily);
+        smalls.forEach(s=>{
+          const st=clean(s.textContent);if(!st)return;
+          const ss=getComputedStyle(s),botU=inkBottom(st,ss.fontWeight,parseFloat(ss.fontSize),ss.fontFamily);
+          s.style.position='relative';
+          s.style.top=(botN-botU).toFixed(2)+'px';
+        });
+      });
+    };
+    run();
+    if(document.fonts&&document.fonts.ready){
+      document.fonts.ready.then(()=>{cache.clear();run()});
+      if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>{cache.clear();run()});
+    }
+    addEventListener('resize',run,{passive:true});
+  }catch(_){}
 })();

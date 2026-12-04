@@ -107,7 +107,7 @@ document.body.innerHTML=`
   <p class="lede">${F.lede}</p>
   ${F.proj?`<a class="projbtn" href="projects/${F.proj}.html">看「${PJ.find(p=>p.id===F.proj).title}」完整時間軸 →</a>`:''}
   <div class="story">
-    <div class="sticky">${F.widget?`<div class="wg" id="wg"></div>`:''}<div class="statbox${F.widget?' row':''}">${F.stats.map(s=>`<div class="stat"><b>${s.n}<small${UC(s.n,s.u)}>${s.u||''}</small></b><span>${s.l}</span></div>`).join('')}</div>${F.cap?`<div class="caption">${F.cap}</div>`:''}</div>
+    <div class="sticky">${F.widget?`<div class="wg" id="wg"></div>`:''}<div class="statbox${F.widget?' row':''}">${F.stats.map(s=>s.pie?`<div class="stat stat-pie"><div class="pies" role="img" aria-label="${s.pie.map(p=>p.t).join(' → ')}">${s.pie.map((p,i)=>`${i?'<span class="pie-arr" aria-hidden="true">→</span>':''}<div class="pie-i"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#efe4d7"/><circle cx="16" cy="16" r="8" fill="none" stroke="${i?'var(--thp)':'var(--th)'}" stroke-width="16" stroke-dasharray="${p.v} 100" pathLength="100" transform="rotate(-90 16 16)"/></svg><b>${p.t}</b></div>`).join('')}</div><span>${s.l}</span></div>`:`<div class="stat"><b>${s.n}<small${UC(s.n,s.u)}>${s.u||''}</small></b><span>${s.l}</span></div>`).join('')}</div>${F.cap?`<div class="caption">${F.cap}</div>`:''}</div>
     <div class="steps">${F.steps.map(s=>`<div class="step"><div class="d">${FD(s.d)}</div><h3>${s.h}${prl(s.pr,s.prl)}</h3>${s.p?`<p>${s.p}</p>`:''}</div>`).join('')}</div>
   </div>
 </section>

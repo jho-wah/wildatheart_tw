@@ -1,0 +1,6 @@
+{
+  "name": "台灣蠻野心足生態協會｜影響力月報與議題專案",
+  "description": "台灣蠻野心足生態協會的影響力月報、議題專案與官網首頁樣稿。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

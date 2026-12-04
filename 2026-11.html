@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蠻野心足 影響力月報 2026年11月</title>
 <style>
-html{font-variant-numeric:tabular-nums lining-nums}
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap");
+html{font-variant-numeric:tabular-nums lining-nums}
 :root{
   --salt:#fefefe; --paper:#f8f1e9; --ink:#572e10; --ink2:#7a4a28; --muted:#8c7666;
   --coral:#a26736; --coral-soft:#f0e2d3; --silt:#8a6f4e; --kelp:#572e10; --line:#e8dccd;
@@ -36,10 +36,10 @@ h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);margin:6px 0 10px;l
 
 /* number cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:22px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s;position:relative}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(87,46,16,.08)}
-.card b{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink);display:block}
-.card span{font-size:13px;color:var(--muted)}
+.card b{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink);display:block;text-box:trim-both cap alphabetic}
+.card span{font-size:13px;color:var(--muted);margin-top:auto;padding-top:8px;line-height:1.45;text-box:trim-end text}
 .card i{position:absolute;right:14px;top:14px;font-style:normal;color:var(--coral);font-size:18px;transition:transform .2s}
 .card.open i{transform:rotate(45deg)}
 .card.big{grid-column:span 2;background:var(--coral);border-color:var(--coral);color:#fff}
@@ -54,8 +54,8 @@ h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);margin:6px 0 10px;l
 /* focus story */
 .focus{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:20px}
-@media(max-width:820px){.story{grid-template-columns:1fr}}
 .sticky{position:sticky;top:20px;align-self:start}
+@media(max-width:820px){.story{grid-template-columns:1fr}.sticky{position:static}}
 .coralbox{background:linear-gradient(#d3e3ec,#6196b5 70%,#224c6a);border-radius:18px;overflow:hidden;position:relative;height:clamp(260px,42vh,380px)}
 .coralbox svg{width:100%;height:100%;display:block}
 .slider{margin-top:12px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink2)}
@@ -203,7 +203,7 @@ h1,h2,h3,h4,b,strong{color:var(--ink)}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .card{padding:14px 14px 12px}
   .card b{font-size:36px}
-  .card span{font-size:12.5px;line-height:1.45;display:block;margin-top:4px}
+  .card span{font-size:12.5px;line-height:1.45;display:block;margin-top:auto;padding-top:4px}
   .card i{right:12px;top:10px}
   .card.big{grid-column:1/-1}
 }
@@ -339,7 +339,7 @@ const pjl=p=>{if(!p)return '';const[i,h]=p.split("!");return `<a class="pj" href
 const NUM=[
  {n:8,label:"場記者會",big:true,items:["11/6 台灣西海岸破壞記者會@dolphin","11/10 請經濟部吃淤泥大餐#2630@reef","11/11 別讓核電謠言誤導公投！反對核電重啟 投下不同意票#2632@nuclear","11/18 台泥和平廠代燒垃圾案 更一審開庭記者會#2633@tcc-hoping","11/20 大台北五百萬人的水源區 將受核四大氣擴散輻射汙染#2634@nuclear","11/23 大潭藻礁淤泥堆積 要求政府面對生態危機#2635@reef","11/26 台灣要核災風險，還是非核家園？#2636@nuclear","12/4 第八屆白海豚保育國際研討會：國際顧問團保育建言記者會#https://www.cna.com.tw/news/aipl/202612040099.aspx@dolphin"]},
  {n:7,label:"趟發放漁民獎勵金",items:["安平","麗水","鹿港、福興","梧棲","台西","雲林（張峻嘉）","台中港、梧棲"]},
- {n:12,label:"場公開活動、擺攤",items:["MATURE Taiwan 展（攤位短講、海洋保育演講）","生態博覽會市集（大安森林公園）","澳花議題走讀日@tcc-hoping!walk","台語片70年紀念影展","梧棲三井宣導白海豚","去成長講座第一場","福興國中園遊會擺攤","陳志東台語演講：台灣水果地圖","海保署補助案成果發表","海洋保育面面觀暨海貢獎@dolphin","鹿港反杜邦40年記錄片展","台灣白海豚國際研討會@dolphin"]},
+ {n:12,label:"場公開活動、擺攤",items:["MATURE Taiwan 展（攤位短講、海洋保育演講）","生態博覽會市集（大安森林公園）","澳花議題走讀日@aohua-walk!walk-11","台語片70年紀念影展","梧棲三井宣導白海豚","去成長講座第一場","福興國中園遊會擺攤","陳志東台語演講：台灣水果地圖","海保署補助案成果發表","海洋保育面面觀暨海貢獎@dolphin","鹿港反杜邦40年記錄片展","台灣白海豚國際研討會@dolphin"]},
  {n:1,label:"次開庭",items:["台泥－德卡倫案更一審準備程序@tcc-hoping"]},
  {n:2,label:"次媒體採訪",items:["窩窩採訪（台中港）@dolphin","政大 podcast：台泥諮商同意議題@tcc-hoping"]}
 ];

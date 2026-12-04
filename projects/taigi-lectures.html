@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蠻野台語講堂：台灣環境與食材 系列講座｜蠻野心足</title>
+<link rel="stylesheet" href="../assets/project.css">
+<style>
+.tl-ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.tl-c{background:color-mix(in srgb,var(--thp) 18%,#fefefe);border:1px solid color-mix(in srgb,var(--thp) 50%,#fefefe);border-radius:14px;padding:16px 18px}
+.tl-c h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;color:var(--th)}
+.tl-c p{margin:0;font-size:14px;line-height:1.75;color:var(--text)}
+.tl-list{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.tl-item{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.tl-d{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--th);line-height:1.2}
+.tl-d small{display:block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted);margin-top:3px}
+.tl-item h3{margin:0 0 4px;font-family:var(--serif);font-size:18px;color:var(--th);line-height:1.35}
+.tl-item p{margin:0;font-size:14px;line-height:1.7;color:var(--text)}
+.tl-item .tl-lk{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--th);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--th) 40%,transparent)}
+.tl-item .tl-lk:hover{border-color:var(--th)}
+.tl-themes{display:grid;gap:18px;margin-top:16px}
+.tl-card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start;background:color-mix(in srgb,var(--thp) 14%,#fefefe);border:1px solid color-mix(in srgb,var(--thp) 55%,#fefefe);border-radius:18px;padding:18px 20px}
+.tl-ill{background:color-mix(in srgb,var(--thp) 22%,#fefefe);border:1px solid color-mix(in srgb,var(--thp) 45%,#fefefe);border-radius:12px;overflow:hidden}
+.tl-ill svg{display:block;width:100%;height:auto}
+.tl-card .tl-k{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--th);opacity:.85}
+.tl-card h3{margin:4px 0 8px;font-family:var(--serif);font-size:22px;line-height:1.3;color:var(--th)}
+.tl-card p{margin:0 0 10px;font-size:14.2px;line-height:1.75;color:var(--text)}
+.tl-card p:last-child{margin-bottom:0}
+.tl-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0 4px}
+.tl-num{background:#fefefe;border:1px solid color-mix(in srgb,var(--thp) 45%,#fefefe);border-radius:10px;padding:9px 12px}
+.tl-num b{display:block;font-family:var(--serif);font-size:18px;color:var(--th);line-height:1.2}
+.tl-num span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.tl-refs{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.tl-refs li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.65}
+.tl-refs a{color:var(--th);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--th) 40%,transparent)}
+.tl-refs a:hover{border-color:var(--th)}
+.tl-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.tl-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}.tl-item{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body class="th-degrowth">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">
+      <a href="../home/index.html">← 蠻野首頁</a>
+      <a href="../index.html">月報與議題專案總覽</a>
+      <a href="aohua-walk.html">澳花議題走讀</a>
+      <a href="../2026-04.html">2026.04 月報</a>
+      <a href="../2026-05.html">2026.05 月報</a>
+      <a href="../2026-07.html">2026.07 月報</a>
+      <a href="../2026-11.html">2026.11 月報</a>
+    </div>
+    <span class="thchip">環境教育 ・ 蠻野台語講堂</span>
+    <div class="issue">台灣蠻野心足生態協會 ・ 台灣環境與食材 系列講座</div>
+    <h1>蠻野台語講堂：<br><em>台灣環境與食材</em></h1>
+    <p>講到美食，大家常先想到廚師與餐廳；然而好料理仰賴好食材，好食材除了農民與漁民的技術與汗水，更需要健康的環境。蠻野台語講堂邀請獨立記者陳志東以台語開講，從蜂蜜、海鮮、蚵仔、鮮乳與水果談起，在餐桌與料理之間看見森林、水源、海岸與產業鏈的真實現場。</p>
+    <nav class="hnav">
+      <a href="#overview">系列緣起</a>
+      <a href="#sessions">2026 講座場次</a>
+      <a href="#themes">主題與環境脈絡</a>
+      <a href="#references">公開參考資料</a>
+      <a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">支持蠻野</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="facts">
+    <div class="fact"><b>5<small class="cj">場</small></b><span>2026 年蠻野台語講堂場次（04.11 至 11.14）</span></div>
+    <div class="fact"><b>3,121<small class="cj">種</small></b><span>台灣有記錄魚種，約佔全球 33,100 種的一成（漁業署 2023 年報）</span></div>
+    <div class="fact"><b>900<small class="cj">億元</small></b><span>台灣漁業總年產值，涵蓋遠洋、近海、沿岸與養殖</span></div>
+    <div class="fact"><b>100%<small class="cj">台語</small></b><span>以母語敘說土地風土與農漁村故事，連結三餐與環境</span></div>
+  </div>
+
+  <section id="overview" data-nav="系列緣起">
+    <div class="kicker">系列緣起</div>
+    <h2>餐桌背後的森林、海域與土地</h2>
+    <p class="lede">森林的剷除、農藥的濫用、空氣與水源的污染、光電從農地與魚塭爭地、風機的低頻噪音——這些環境變遷我們以為很遠，實際上早已默默走進每日的三餐。</p>
+    <div class="tl-ctx">
+      <div class="tl-c">
+        <h3>好食材需要好環境</h3>
+        <p>從日常食用的蜂蜜、鮮乳、水果、海鮮、蚵仔、烏魚、虱目魚到鰻魚，每一種物產的滋味背後，都仰賴乾淨的蜜源林帶、穩定海流、潔淨潮間帶與未受污染的農牧水土。</p>
+      </div>
+      <div class="tl-c">
+        <h3>看見完整的產業鏈</h3>
+        <p>除了辨識產地風味與料理眉角，蠻野台語講堂也把視角帶回漁港、蚵棚、蜂場與牧場，解析產銷、進口競爭、光電競合與資源利用如何重塑農漁民的生計。</p>
+      </div>
+      <div class="tl-c">
+        <h3>用母語講在地的故事</h3>
+        <p>由長期走訪台灣菜市場與產地的獨立記者陳志東主講，以台語生動分享各地風土人情與生態冷知識，讓環境教育自然走入日常生活的對話。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sessions" data-nav="2026 講座場次">
+    <div class="kicker">2026 講座場次</div>
+    <h2>這一年，蠻野台語講堂談了什麼</h2>
+    <p class="lede">從春末花開到冬初海風，2026 年共舉辦五場「蠻野台語講堂」，依時令與產地議題展開對話。</p>
+    <ol class="tl-list">
+      <li class="tl-item">
+        <div class="tl-d">04.11<small>第 1 場</small></div>
+        <div>
+          <h3>台灣蜂味人間蜜境</h3>
+          <p>單一蜜源的蜂蜜需要大面積同種花樹與無藥無毒的環境；蜜蜂既是重要的農作授粉者，也是檢視環境健康的活指標。</p>
+          <a class="tl-lk" href="../2026-04.html">見 2026.04 月報 →</a>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-d">05.16<small>第 2 場</small></div>
+        <div>
+          <h3>筷子裡的台灣海鮮地圖</h3>
+          <p>從東部黑潮、台灣海峽到北方三島與西部養殖帶，循著海流、地形與季節，認識台灣豐富的魚類與海洋文化。</p>
+          <a class="tl-lk" href="../2026-05.html">見 2026.05 月報 →</a>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-d">07.19<small>第 3 場</small></div>
+        <div>
+          <h3>台灣蚵仔與西海岸</h3>
+          <p>蚵仔會把周邊海域的滋味吸進肉裡；海岸破壞與污染讓許多潮間帶養不出蚵仔，是最直接反映海岸環境的日常食材。</p>
+          <a class="tl-lk" href="../2026-07.html">見 2026.07 月報 →</a>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-d">09.12<small>第 4 場</small></div>
+        <div>
+          <h3>台灣環境與食材：酪農與飲食裡的為什麼</h3>
+          <p>從國產鮮乳、牧場困境到餐桌上看似理所當然的食材身世，拆解飲食背後的土地壓力、氣候條件與農業轉型。</p>
+          <a class="tl-lk" href="../2026-09.html">見 2026.09 月報 →</a>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-d">11.14<small>第 5 場</small></div>
+        <div>
+          <h3>台灣水果地圖</h3>
+          <p>用台語走一趟台灣各地果園，從百香果吊網採收等耕作智慧，認識水果風味和土地、氣候與環境的緊密關聯。</p>
+          <a class="tl-lk" href="../2026-11.html">見 2026.11 月報 →</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="themes" data-nav="主題與環境脈絡">
+    <div class="kicker">主題與環境脈絡</div>
+    <h2>從餐桌看見的五大環境現場</h2>
+    <p class="lede">以下依蠻野台語講堂核心講題整理各類食材的風土來源、產業樣貌與面對的環境挑戰。</p>
+
+    <div class="tl-themes">
+      <article class="tl-card">
+        <div class="tl-ill">
+          <svg viewBox="0 0 240 130" role="img" aria-label="台灣東西南北海域海流、洄游魚類與北方三島近海漁場插畫">
+            <rect width="240" height="130" fill="#e8f1ee"/>
+            <path d="M0 44Q60 28 120 42T240 36V130H0Z" fill="#c2dad2"/>
+            <path d="M0 68Q65 56 130 70T240 64V130H0Z" fill="#a6c6bb" opacity=".75"/>
+            <path d="M0 94Q80 82 160 96T240 90V130H0Z" fill="#648f82" opacity=".5"/>
+            <path d="M22 36l10-12 10 12Z" fill="#648f82"/>
+            <path d="M38 36l8-9 8 9Z" fill="#2f5d52" opacity=".75"/>
+            <path d="M52 36l7-8 7 8Z" fill="#648f82"/>
+            <path d="M16 54q55-12 110 4t96-4" fill="none" stroke="#fefefe" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <g transform="translate(128,44)" fill="#2f5d52">
+              <path d="M0 10C12 1 32 0 46 8L56 2L53 10L56 18L46 12C32 20 12 19 0 10Z"/>
+              <path d="M20 4L14 -5L28 3Z" fill="#648f82"/>
+              <circle cx="11" cy="8.5" r="1.5" fill="#fefefe"/>
+            </g>
+            <g transform="translate(46,74)" fill="#2f5d52">
+              <path d="M0 8C9 1 24 1 36 7L44 2L41 8L44 14L36 9C24 15 9 15 0 8Z"/>
+              <circle cx="9" cy="7" r="1.2" fill="#fefefe"/>
+            </g>
+            <g transform="translate(132,98)">
+              <ellipse cx="14" cy="10" rx="12" ry="7" fill="#d88a68" opacity=".85"/>
+              <path d="M26 10l9-5v10Z" fill="#d88a68" opacity=".85"/>
+              <circle cx="8" cy="8.5" r="1.2" fill="#2f5d52"/>
+            </g>
+            <g fill="#2f5d52" opacity=".6">
+              <path d="M180 126c4-10 12-10 16 0Z"/><path d="M196 126c3-14 11-14 14 0Z"/><path d="M210 126c4-9 10-9 14 0Z"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="tl-k">講題一 ・ 海洋與水產</span>
+          <h3>台灣海鮮地圖</h3>
+          <p>台灣海域就如陸地地形一樣多變，因而孕育出多樣的魚類與飲食文化。東部有號稱「海洋高速公路」的黑潮流經，帶來飛魚、鰹魚、旗魚與鬼頭刀等洄游魚類；西部台灣海峽的泥沙底層營造了午仔、赤鯮、烏魚與土魠覓食繁殖的棲地；南部珊瑚礁吸引石斑與鸚哥魚定居；北部彭佳嶼、花瓶嶼、棉花嶼等北方三島周邊同時交會黑潮、沿岸流、大陸棚與珊瑚礁，成為台灣最大的近海漁場，產出鯖魚、鎖管、紅甘、竹筴魚與螃蟹。</p>
+          <p>在養殖方面，宜蘭因淡水充沛成為香魚養殖重鎮，台東以純淨太平洋海水養殖白蝦，高屏因氣候溫暖成為石斑與烏魚苗的重要育苗地；彰化、雲林、嘉義到台南一帶，則是虱目魚、烏魚、鱸魚、文蛤、鰻魚、台灣鯛與蚵仔的核心養殖基地。</p>
+          <div class="tl-nums">
+            <div class="tl-num"><b>3,121 種</b><span>台灣有記錄魚種（佔全球 33,100 種約一成）</span></div>
+            <div class="tl-num"><b>約 900 億元</b><span>台灣漁業總年產值（2023 年報）</span></div>
+            <div class="tl-num"><b>遠洋 341 億／內陸養殖 312 億</b><span>近海 130 億・海面養殖 64 億・沿岸 46 億</span></div>
+          </div>
+          <p class="tl-note">註：遠洋漁業產值以大目鮪（約 72 億元）、鰹魚（68 億元）為首；近海漁業產值以鯖魚（37 億元）、鎖管（13 億元）最高（漁業署 2023 年漁業統計年報）。</p>
+        </div>
+      </article>
+
+      <article class="tl-card">
+        <div class="tl-ill">
+          <svg viewBox="0 0 240 130" role="img" aria-label="單一蜜源森林、蜂巢六角結構與採蜜蜜蜂插畫">
+            <rect width="240" height="130" fill="#e8f1ee"/>
+            <path d="M0 130V94Q55 68 115 88T240 80V130Z" fill="#c2dad2"/>
+            <g fill="#648f82" opacity=".6">
+              <circle cx="32" cy="90" r="20"/><circle cx="58" cy="96" r="16"/><circle cx="204" cy="84" r="22"/>
+            </g>
+            <g stroke="#2f5d52" stroke-width="1.4" fill="#c2a952" opacity=".88">
+              <polygon points="94,30 108,22 122,30 122,46 108,54 94,46"/>
+              <polygon points="122,30 136,22 150,30 150,46 136,54 122,46" fill="#e3c46b"/>
+              <polygon points="108,54 122,46 136,54 136,70 122,78 108,70"/>
+              <polygon points="80,54 94,46 108,54 108,70 94,78 80,70" fill="#a6c6bb"/>
+              <polygon points="136,54 150,46 164,54 164,70 150,78 136,70" fill="#a6c6bb"/>
+            </g>
+            <g transform="translate(158,34)">
+              <ellipse cx="14" cy="14" rx="11" ry="7" fill="#2f5d52"/>
+              <ellipse cx="10" cy="6" rx="7" ry="4.5" fill="#fefefe" stroke="#2f5d52" stroke-width="1.2"/>
+              <ellipse cx="17" cy="7" rx="5.5" ry="3.8" fill="#fefefe" stroke="#2f5d52" stroke-width="1.2"/>
+              <path d="M11 8v12M16 8.5v11" stroke="#c2a952" stroke-width="2"/>
+              <circle cx="23" cy="13" r="1.2" fill="#fefefe"/>
+            </g>
+            <g transform="translate(54,84)">
+              <path d="M0 24C4 12 12 6 22 4" fill="none" stroke="#2f5d52" stroke-width="1.6"/>
+              <circle cx="23" cy="4" r="5" fill="#fefefe" stroke="#2f5d52" stroke-width="1.2"/>
+              <circle cx="23" cy="4" r="2" fill="#c2a952"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="tl-k">講題二 ・ 森林與無毒環境指標</span>
+          <h3>蜂蜜、蜜蜂、花（台灣蜂味人間蜜境）</h3>
+          <p>台灣除了大眾熟悉的龍眼蜜、荔枝蜜與百花蜜，其實還藏著許多隨季節與植物群落演替的「單一蜜源」與特色森林蜜，例如白千層蜜、鴨腳木蜜、紅柴蜜（厚皮香）、烏桕蜜與台灣土蜂蜜。不同花種與年份的溫濕度，都會直接改寫蜜香與口感層次。</p>
+          <p>要讓蜜蜂採集出純淨的單一蜜源蜂蜜，前提是周邊必須有足夠面積的同種開花樹林，以及無農藥、無除草劑殘留的安全棲地。蜜蜂不只是餐桌的釀蜜者，更是作物授粉與生態系的關鍵指標——當環境過度開發或農藥濫用，最先反映在蜂群與蜂產的減損。</p>
+        </div>
+      </article>
+
+      <article class="tl-card">
+        <div class="tl-ill">
+          <svg viewBox="0 0 240 130" role="img" aria-label="台灣西海岸潮間帶蚵棚、吊掛牡蠣與濱海棲地插畫">
+            <rect width="240" height="130" fill="#e8f1ee"/>
+            <path d="M0 78Q80 72 160 76T240 74V130H0Z" fill="#c2dad2"/>
+            <path d="M0 96Q60 88 130 98T240 94V130H0Z" fill="#a6c6bb"/>
+            <path d="M0 112q20-4 40 0t40 0 40 0 40 0 40 0 40 0V130H0Z" fill="#648f82" opacity=".55"/>
+            <g stroke="#2f5d52" stroke-width="2.2" stroke-linecap="round">
+              <path d="M44 106V46M86 106V46M128 106V46M170 106V46M36 52H178"/>
+            </g>
+            <g stroke="#2f5d52" stroke-width="1.2">
+              <path d="M56 52v36M72 52v38M100 52v36M116 52v38M144 52v36M158 52v38"/>
+            </g>
+            <g fill="#2f5d52">
+              <ellipse cx="56" cy="70" rx="4.5" ry="7"/><ellipse cx="56" cy="84" rx="5" ry="6"/>
+              <ellipse cx="72" cy="74" rx="4.5" ry="7"/><ellipse cx="100" cy="70" rx="4.5" ry="7"/>
+              <ellipse cx="100" cy="84" rx="5" ry="6"/><ellipse cx="116" cy="74" rx="4.5" ry="7"/>
+              <ellipse cx="144" cy="72" rx="4.5" ry="7"/><ellipse cx="158" cy="76" rx="4.5" ry="7"/>
+            </g>
+            <path d="M196 68q4-6 8 0q4-6 8 0" fill="none" stroke="#2f5d52" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M180 54q3-4 6 0q3-4 6 0" fill="none" stroke="#648f82" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="tl-k">講題三 ・ 海岸棲地與漁村生計</span>
+          <h3>台灣蚵仔與西海岸</h3>
+          <p>蚵仔是濾食性貝類，會直接把周邊海域的水質與滋味吸進肉裡，因此最能誠實反映海岸環境的狀態。台灣西部近三百年來發展出細密的牡蠣產業鏈：從雲林台西採集蚵苗、彰化至嘉南外海吊棚養成，到嘉義東石洗蚵與剖蚵，撐起整條西海岸漁村的日常經濟。</p>
+          <p>然而當海岸線不斷被填海造陸、工業排水污染、泥沙淤積與潮間帶流失侵蝕，許多沿岸早已養不出健康的蚵仔；近年漁村與潮間帶又同時面對光電設施競合與低價進口牡蠣的夾擊。唯有守住乾淨海洋與泥灘地棲地，並建立產地辨識與品牌價值，國產蚵仔的風味才能留下來。</p>
+        </div>
+      </article>
+
+      <article class="tl-card">
+        <div class="tl-ill">
+          <svg viewBox="0 0 240 130" role="img" aria-label="台灣酪農牧場、乳牛、鮮乳瓶與海岸風機共存壓力的插畫">
+            <rect width="240" height="130" fill="#e8f1ee"/>
+            <path d="M0 100Q70 76 145 92T240 86V130H0Z" fill="#c2dad2"/>
+            <path d="M0 112Q90 100 240 108V130H0Z" fill="#a6c6bb"/>
+            <g stroke="#648f82" stroke-width="1.8" fill="none" stroke-linecap="round">
+              <path d="M196 88V36"/><path d="M196 36l-14-8M196 36l14-4M196 36l-2 15"/>
+              <path d="M220 90V48"/><path d="M220 48l-10-6M220 48l11-3M220 48l-2 11"/>
+            </g>
+            <g transform="translate(26,64)">
+              <rect x="6" y="16" width="38" height="24" fill="#fefefe" stroke="#2f5d52" stroke-width="1.4"/>
+              <path d="M2 18L25 2L48 18Z" fill="#2f5d52"/>
+              <rect x="20" y="26" width="10" height="14" fill="#a6c6bb"/>
+            </g>
+            <g transform="translate(88,78)">
+              <rect x="4" y="6" width="28" height="16" rx="5" fill="#fefefe" stroke="#2f5d52" stroke-width="1.3"/>
+              <circle cx="14" cy="12" r="3" fill="#2f5d52"/>
+              <circle cx="23" cy="16" r="2.2" fill="#2f5d52"/>
+              <rect x="28" y="4" width="10" height="9" rx="3" fill="#fefefe" stroke="#2f5d52" stroke-width="1.3"/>
+              <path d="M8 22v7M13 22v7M24 22v7M29 22v7" stroke="#2f5d52" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(148,54)">
+              <rect x="0" y="14" width="22" height="34" rx="4" fill="#fefefe" stroke="#2f5d52" stroke-width="1.5"/>
+              <path d="M5 14L7 6H15L17 14Z" fill="#a6c6bb" stroke="#2f5d52" stroke-width="1.3"/>
+              <rect x="6" y="2" width="10" height="4" rx="1" fill="#2f5d52"/>
+              <rect x="4" y="24" width="14" height="12" fill="#c2dad2"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="tl-k">講題四 ・ 畜牧與土地能源競合</span>
+          <h3>台灣鮮乳與酪農業</h3>
+          <p>鮮乳是台灣家庭日常最常見的飲品，背後卻是一套高度仰賴進口飼料、精細管理與冷鏈契作的酪農體系。台灣夏季高溫濕熱容易造成乳牛熱緊迫、產乳量下降，冬季又常出現季節性「剩乳」壓力；加上貿易協定帶來的零關稅進口液態乳衝擊，本土牧場正面臨成本與價格的雙重考驗。</p>
+          <p>除了市場結構，酪農區也與地方空間規劃息息相關——例如鄰近彰化福寶酪農區與漢寶濕地的大型陸域風機開發案，就曾引發噪音、陰影與農牧環境影響的討論。透過食農教育、認識國產鮮乳標章與在地乳酪等多元加工，才能支持台灣酪農走過轉型。</p>
+        </div>
+      </article>
+
+      <article class="tl-card">
+        <div class="tl-ill">
+          <svg viewBox="0 0 240 130" role="img" aria-label="百香果吊網採收與台灣各地水果風土插畫">
+            <rect width="240" height="130" fill="#e8f1ee"/>
+            <path d="M0 108Q75 88 155 102T240 92V130H0Z" fill="#c2dad2"/>
+            <path d="M18 32H134M34 32v76M118 32v76" stroke="#2f5d52" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M22 36q30 14 56 4t52 0" fill="none" stroke="#648f82" stroke-width="2"/>
+            <path d="M34 72Q76 92 118 72" fill="none" stroke="#2f5d52" stroke-width="1.8" stroke-dasharray="3 3"/>
+            <circle cx="62" cy="54" r="9" fill="#d88a68"/>
+            <circle cx="90" cy="50" r="9" fill="#d88a68"/>
+            <circle cx="76" cy="79" r="9.5" fill="#d88a68" stroke="#2f5d52" stroke-width="1.2"/>
+            <g transform="translate(152,58)">
+              <ellipse cx="26" cy="26" rx="18" ry="22" fill="#c2a952"/>
+              <path d="M16 14l20 20M14 26l16 16M26 10l14 14M34 14L14 34M38 24L20 42" stroke="#2f5d52" stroke-width="1.1" opacity=".65"/>
+              <path d="M26 6l-10-14 8 4 2-10 3 10 8-4Z" fill="#2f5d52"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="tl-k">講題五 ・ 台灣水果地圖與食物裡的為什麼</span>
+          <h3>水果風土、吊網智慧與餐桌發問</h3>
+          <p>台灣的地形與氣候從平地延伸到高山，織出一張四季不斷的「台灣水果地圖」。在產地故事裡，百香果是一個經典例子：過去台灣百香果多作為加工果汁原料，在歷經塑化劑風暴滯銷後，農民開始改良田間管理，在棚架下方拉起「吊網」接住自然落果，避免撞擊地面分離變酸，讓台灣鮮食百香果從低價原料蛻變為高品質精品鮮果。</p>
+          <p>講座也延伸到「食物裡的為什麼」——從為何挑選百香果要搖起來無聲、鹽巴與發酵如何凝結地方風土，到農友如何因應暖冬、極端降雨與農地零碎化。當消費者願意多問一個為什麼，就能看懂價格與季節背後農民的汗水與土地條件。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="references" data-nav="公開參考資料">
+    <div class="kicker">公開參考資料與延伸閱讀</div>
+    <h2>產地報導與相關議題專頁</h2>
+    <p class="lede">想進一步閱讀陳志東於媒體發表的產地深度報導，或追蹤相關的西海岸棲地與風機環境議題，可參考以下公開資料。</p>
+    <ul class="tl-refs">
+      <li><a href="https://www.newsmarket.com.tw/blog/185114/" target="_blank" rel="noopener">〈最嗨的蜂蜜趴01》特色蜂蜜大賞，白千層蜜、鴨腳木蜜，百花齊放中盡享繽紛風味〉↗</a> — 上下游新聞（陳志東報導）</li>
+      <li><a href="https://smiletaiwan.cw.com.tw/article/7370" target="_blank" rel="noopener">〈台灣蚵仔生存戰，打造牡蠣界精品與在地品牌，從產地風味找價值〉↗</a> — 微笑台灣（陳志東報導）</li>
+      <li><a href="https://www.newsmarket.com.tw/blog/113925/" target="_blank" rel="noopener">〈一張吊網救了百香果！百香果怎麼吃才最甜？〉↗</a> — 上下游新聞（陳志東報導）</li>
+      <li>農業部漁業署《2023 年漁業統計年報》・台灣蠻野心足生態協會 2026 年蠻野台語講堂場次與影響力月報紀錄</li>
+    </ul>
+    <div class="more">
+      <a class="th-indig" href="aohua-walk.html">走進德卡倫與澳花（澳花議題走讀）<small>看另一場蠻野活動現場紀實 →</small></a>
+      <a class="th-ocean" href="wetland.html">彰化海岸濕地<small>看西海岸潮間帶與棲地劃設追蹤 →</small></a>
+      <a class="th-energy" href="onshore-wind.html">陸域風機・能源轉型不犧牲地方<small>看彰化福寶酪農區與漢寶濕地周邊爭議 →</small></a>
+      <a class="th-degrowth" href="degrowth.html">拯救環境的去成長<small>看蠻野系列講座專案 →</small></a>
+    </div>
+  </section>
+
+  <div class="act" id="support">
+    <h2>一起守護台灣的環境與餐桌</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">支持蠻野 <svg class="hrt" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+      <a href="#" id="shareBtn">分享講堂專頁 <svg class="shr" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path transform="rotate(-28 12 12)" d="M14 4l8.5 7.5L14 19v-4.6c-5.6-.2-9.3 1.6-12 5.6.8-6.3 4.4-10.6 12-11.6z"/></svg></a>
+    </div>
+  </div>
+  <footer>資料來源：台灣蠻野心足生態協會 2026 年蠻野台語講堂紀錄、陳志東公開報導與講座資料、農業部漁業署 2023 年漁業統計年報。</footer>
+</main>
+
+<script>
+window.FTOC=[["#overview","系列緣起"],["#sessions","2026 講座場次"],["#themes","主題與環境脈絡"],["#references","公開參考資料"]];
+const sb=document.getElementById('shareBtn');
+sb.onclick=async e=>{e.preventDefault();const u=location.href;if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(_){}}else if(navigator.clipboard){await navigator.clipboard.writeText(u);sb.textContent='已複製連結'}};
+</script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

@@ -3,12 +3,14 @@
 const DECK=(d,r)=>`<div class="deck"${r?` style="--dk-r:${r}"`:''}><div class="dk-track">${d.map(([f,a],i)=>`<figure class="dk-s"><button class="dk-z" type="button" data-i="${i}" aria-label="放大第 ${i+1} 張"><img src="../img/${f}" alt="${a}" loading="lazy"></button><figcaption>${i+1} / ${d.length}</figcaption></figure>`).join('')}</div><div class="dk-nav"><button class="dk-p" type="button" aria-label="上一張">‹</button><button class="dk-n" type="button" aria-label="下一張">›</button></div></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('.dk-p,.dk-n');if(!b)return;const t=b.closest('.deck').querySelector('.dk-track');t.scrollBy({left:(b.classList.contains('dk-n')?1:-1)*t.clientWidth*.9,behavior:'smooth'})});
 /* 點圖在本頁放大檢視，不另開分頁 */
-document.addEventListener('click',e=>{const z=e.target.closest('.dk-z');if(!z)return;
-  const imgs=[...z.closest('.dk-track').querySelectorAll('img')];let i=+z.dataset.i;
+document.addEventListener('click',e=>{const z=e.target.closest('.dk-z,.wk-z');if(!z)return;
+  const scope=z.closest('.dk-track,.wkr');
+  const imgs=[...scope.querySelectorAll('img')];let i=+z.dataset.i;
+  const caps=[...scope.querySelectorAll('figcaption')].map(f=>f.textContent.trim());
   const o=document.createElement('div');o.className='dk-lb';o.setAttribute('role','dialog');o.setAttribute('aria-label','放大檢視');
   o.innerHTML='<img alt=""><span class="dk-c"></span><button class="dk-lp" type="button" aria-label="上一張">‹</button><button class="dk-ln" type="button" aria-label="下一張">›</button><button class="dk-x" type="button" aria-label="關閉">×</button>';
   const im=o.querySelector('img'),c=o.querySelector('.dk-c');
-  const show=()=>{im.src=imgs[i].src;im.alt=imgs[i].alt;c.textContent=`${i+1} / ${imgs.length}`};
+  const show=()=>{im.src=imgs[i].src;im.alt=imgs[i].alt;const cap=caps[i]&&!/^\d+\s*\/\s*\d+$/.test(caps[i])?` — ${caps[i]}`:'';c.textContent=`${i+1} / ${imgs.length}${cap}`};
   const go=k=>{i=(i+k+imgs.length)%imgs.length;show()};
   const close=()=>{o.remove();document.removeEventListener('keydown',key)};
   const key=ev=>{if(ev.key==='Escape')close();else if(ev.key==='ArrowRight')go(1);else if(ev.key==='ArrowLeft')go(-1)};
@@ -45,7 +47,8 @@ const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
     <div class="kicker">${B.kicker}</div>
     <h2>${B.title}</h2>
     ${B.lede?`<p class="lede">${B.lede}</p>`:''}
-    ${B.deck?DECK(B.deck,B.deckRatio):B.quiz?`<div class="quiz" data-b="${B.id}"></div>`:B.layout==="walk"?`<div class="walk">${B.walks.map(w=>`<div class="wkg"><div class="wkh"><b>${w.d}</b><span>${w.t}</span></div><div class="wkr">${w.items.map(x=>`<figure><img src="../img/aohua/${x.f}" alt="${x.c}" loading="lazy"><figcaption>${x.c}</figcaption></figure>`).join('')}</div></div>`).join('')}</div>`:B.layout==="ev"?`<div class="ev">${[...new Set(B.items.map(x=>x.g))].map(g=>`<div class="evg"><span class="evl">${g}</span>${B.items.filter(x=>x.g===g).map(x=>`<div class="evi"><div class="evn"><b>${x.n}</b><small>${x.u}</small></div><div class="evt"><h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div></div></div>`).join('')}</div>`).join('<div class="eva">↓</div>')}</div>`:`<div class="homes">${B.items.map(x=>`<div class="homec">${x.img||""}<h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t).join('、')}</div></div>`).join('')}</div>`}
+    ${B.more?`<p class="wk-act"><a class="wk-link" href="${B.more.u}">${B.more.t} →</a></p>`:''}
+    ${B.deck?DECK(B.deck,B.deckRatio):B.quiz?`<div class="quiz" data-b="${B.id}"></div>`:B.layout==="walk"?`<div class="walk">${B.walks.map(w=>`<div class="wkg"><div class="wkh"><b>${w.d}</b><span>${w.t}</span></div>${w.note?`<p class="wk-note">${w.note}</p>`:''}<div class="wkr">${w.items.map((x,i)=>`<figure><button class="wk-z" type="button" data-i="${i}" aria-label="看全圖：${x.c}"><img src="../img/aohua/${x.f}" alt="${x.c}" loading="lazy"></button><figcaption>${x.c}</figcaption>${x.p?`<p>${x.p}</p>`:''}</figure>`).join('')}</div></div>`).join('')}</div>`:B.layout==="ev"?`<div class="ev">${[...new Set(B.items.map(x=>x.g))].map(g=>`<div class="evg"><span class="evl">${g}</span>${B.items.filter(x=>x.g===g).map(x=>`<div class="evi"><div class="evn"><b>${x.n}</b><small>${x.u}</small></div><div class="evt"><h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div></div></div>`).join('')}</div>`).join('<div class="eva">↓</div>')}</div>`:`<div class="homes">${B.items.map(x=>`<div class="homec">${x.img||""}<h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t).join('、')}</div></div>`).join('')}</div>`}
   </section>`;
   document.body.innerHTML=`
 <header class="hero"><div class="wrap">
