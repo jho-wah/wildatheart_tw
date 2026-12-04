@@ -1,0 +1,169 @@
+/* 專案頁共用：讀取 window.P 後產生頁面 */
+/* 懶人包輪播：deck 為 [[圖檔, 替代文字], ...]，圖檔放在 img/ */
+const DECK=(d,r)=>`<div class="deck"${r?` style="--dk-r:${r}"`:''}><div class="dk-track">${d.map(([f,a],i)=>`<figure class="dk-s"><button class="dk-z" type="button" data-i="${i}" aria-label="放大第 ${i+1} 張"><img src="../img/${f}" alt="${a}" loading="lazy"></button><figcaption>${i+1} / ${d.length}</figcaption></figure>`).join('')}</div><div class="dk-nav"><button class="dk-p" type="button" aria-label="上一張">‹</button><button class="dk-n" type="button" aria-label="下一張">›</button></div></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.dk-p,.dk-n');if(!b)return;const t=b.closest('.deck').querySelector('.dk-track');t.scrollBy({left:(b.classList.contains('dk-n')?1:-1)*t.clientWidth*.9,behavior:'smooth'})});
+/* 點圖在本頁放大檢視，不另開分頁 */
+document.addEventListener('click',e=>{const z=e.target.closest('.dk-z');if(!z)return;
+  const imgs=[...z.closest('.dk-track').querySelectorAll('img')];let i=+z.dataset.i;
+  const o=document.createElement('div');o.className='dk-lb';o.setAttribute('role','dialog');o.setAttribute('aria-label','放大檢視');
+  o.innerHTML='<img alt=""><span class="dk-c"></span><button class="dk-lp" type="button" aria-label="上一張">‹</button><button class="dk-ln" type="button" aria-label="下一張">›</button><button class="dk-x" type="button" aria-label="關閉">×</button>';
+  const im=o.querySelector('img'),c=o.querySelector('.dk-c');
+  const show=()=>{im.src=imgs[i].src;im.alt=imgs[i].alt;c.textContent=`${i+1} / ${imgs.length}`};
+  const go=k=>{i=(i+k+imgs.length)%imgs.length;show()};
+  const close=()=>{o.remove();document.removeEventListener('keydown',key)};
+  const key=ev=>{if(ev.key==='Escape')close();else if(ev.key==='ArrowRight')go(1);else if(ev.key==='ArrowLeft')go(-1)};
+  o.onclick=ev=>{if(ev.target.closest('.dk-lp'))go(-1);else if(ev.target.closest('.dk-ln'))go(1);else if(ev.target!==im)close()};
+  document.addEventListener('keydown',key);document.body.appendChild(o);show();o.querySelector('.dk-x').focus()});
+const PROJECTS=[
+ {id:"dolphin",th:"ocean",t:"守護台灣白海豚"},
+ {id:"reef",th:"ocean",t:"守護藻礁・反三接"},
+ {id:"taichung-power",th:"energy",t:"監督中火擴建"},
+ {id:"tcc-hoping",th:"indig",t:"台泥和平廠代燒垃圾（德卡倫案）"},
+ {id:"mining",th:"indig",t:"礦業法修法・還我土地"},
+ {id:"nuclear",th:"energy",t:"非核家園・核電公投"},
+ {id:"kehe",th:"energy",t:"協和電廠・反協和四接"},
+ {id:"onshore-wind",th:"energy",t:"陸域風機・能源轉型不犧牲地方"},
+ {id:"shalun",th:"land",t:"南科沙崙園區・拒水電怪獸"},
+ {id:"erlin",th:"land",t:"二林精機・守住台糖農地"},
+ {id:"qiaotou",th:"land",t:"守護森林與都市林"},
+ {id:"wetland",th:"ocean",t:"彰化海岸國際級濕地"},
+ {id:"wildlife",th:"wild",t:"野生動物・遊蕩犬貓管理"},
+ {id:"degrowth",th:"degrowth",t:"拯救環境的去成長"}
+];
+const ISSUES={"2026-01":"一月號","2026-02":"二月號","2026-03":"三月號","2026-04":"四月號","2026-05":"五月號","2026-06":"六月號","2026-07":"七月號","2026-08":"八月號","2026-09":"九月號","2026-10":"十月號","2026-11":"十一月號"};
+const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物",degrowth:"去成長"};
+const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
+(function(){
+  const P=window.P,$=s=>document.querySelector(s);
+  document.title=`${P.title}｜蠻野心足 議題專案`;
+  const me=PROJECTS.find(x=>x.id===P.id);document.body.className="th-"+me.th;
+  const n=P.stages?P.stages.length:0;
+  const BLK=B=>`
+  <section${B.id?` id="${B.id}"`:''}${B.nav?` data-nav="${B.nav}"`:''}>
+    <div class="kicker">${B.kicker}</div>
+    <h2>${B.title}</h2>
+    ${B.lede?`<p class="lede">${B.lede}</p>`:''}
+    ${B.deck?DECK(B.deck,B.deckRatio):B.quiz?`<div class="quiz" data-b="${B.id}"></div>`:B.layout==="ev"?`<div class="ev">${[...new Set(B.items.map(x=>x.g))].map(g=>`<div class="evg"><span class="evl">${g}</span>${B.items.filter(x=>x.g===g).map(x=>`<div class="evi"><div class="evn"><b>${x.n}</b><small>${x.u}</small></div><div class="evt"><h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div></div></div>`).join('')}</div>`).join('<div class="eva">↓</div>')}</div>`:`<div class="homes">${B.items.map(x=>`<div class="homec">${x.img||""}<h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t).join('、')}</div></div>`).join('')}</div>`}
+  </section>`;
+  document.body.innerHTML=`
+<header class="hero"><div class="wrap">
+  <div class="crumb"><a href="../index.html">← 月報與議題專案總覽</a>${(()=>{const ms=[...new Set(P.tl.map(x=>x.d.slice(0,7).replace("/","-")))].filter(k=>ISSUES[k]).sort().reverse();if(!ms.length)return'';let y='',h='';ms.forEach(m=>{const[yy,mm]=m.split('-');if(yy!==y){y=yy;h+=`<span class="cy">${yy}</span>`}h+=`<a href="../${m}.html" title="${yy} 年 ${+mm} 月號">No.${mm}</a>`});return`<span class="cmw"><span class="cm"><span class="cm-in">${h}</span></span></span>`})()}</div>
+  <span class="thchip">${THN[me.th]}</span><div class="issue">台灣蠻野心足生態協會 ・ 議題專案</div>
+  <h1>${P.h1}</h1>
+  <p>${P.sub}</p>
+  <div class="status${P.win?' win':''}"><i></i>目前進度：${P.now}</div>
+</div></header>
+<main class="wrap">
+  <div class="facts">${P.facts.map(f=>`<div class="fact"><b>${f.n}<small>${f.u||''}</small></b><span>${f.l}</span></div>`).join('')}</div>
+${P.milestone?`
+  <div class="mile"><span>${P.milestone.k}</span><b>${P.milestone.h}</b><p>${P.milestone.p}</p><div class="ml">${P.milestone.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div></div>`:""}
+${[P.home,...(P.blocks||[]).filter(B=>!B.after)].filter(Boolean).map(B=>BLK(B)).join("")}
+${P.threats?`
+  <section>
+    <div class="kicker">${P.threatsKicker||'為什麼需要保護'}</div>
+    <h2>${P.threatsTitle}</h2>
+    ${P.threatsFig?`<figure class="tfig">${P.threatsFig}<figcaption>${P.threatsFigCap||''}</figcaption></figure>`:''}
+    <div class="threats">${P.threats.map(([h,p],i)=>`<div class="threat"><b>${i+1}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+  </section>`:''}
+${(P.blocks||[]).filter(B=>B.after==="threats").map(B=>BLK(B)).join("")}
+${P.cases?`
+  <section id="cases">
+    <div class="kicker">${P.casesKicker||'個別案件'}</div>
+    <h2>${P.casesTitle}</h2>
+    ${P.casesLede?`<p class="lede">${P.casesLede}</p>`:''}
+    <div class="cases">${P.cases.map(c=>`<article class="case">
+      <div class="ch"><h3>${c.n}</h3>${c.place?`<span class="place">${c.place}</span>`:""}</div>
+      <div class="cnow"><i></i>${c.now}</div>
+      <p>${c.p}</p>
+      <h4>我們的主張</h4><ol class="asks">${c.asks.map(a=>`<li>${a}</li>`).join('')}</ol>
+      ${c.terms?`<h4>關鍵用語</h4><dl class="terms">${c.terms.map(([t,d,im])=>`<div>${im||""}<dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`:''}
+      ${c.deck?`<h4>${c.deckTitle||"懶人包"}</h4>${DECK(c.deck)}`:""}
+      <div class="src">出處：${c.src.map(([t,id])=>`<a href="${POST(id)}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div>
+      <button class="seetl" data-c="${c.id}">看這個案件的時間軸 ↓</button>
+    </article>`).join('')}</div>
+  </section>`:''}
+${n?`
+  <section>
+    <div class="kicker">走到哪裡了</div>
+    <h2>${P.stageTitle||'案件進度'}</h2>
+    <div class="stages" style="grid-template-columns:repeat(${n},1fr)">${P.stages.map((s,i)=>`<div class="${i<P.stage?'done':i===P.stage?'now':''}"></div>`).join('')}</div>
+    <div class="stagelab" style="grid-template-columns:repeat(${n},1fr)">${P.stages.map((s,i)=>`<span class="${i===P.stage?'now':''}">${s}</span>`).join('')}</div>
+  </section>`:''}
+${P.asks?`
+  <section>
+    <div class="kicker">我們的訴求</div>
+    <h2>${P.askTitle}</h2>
+    <ol class="asks">${P.asks.map(a=>`<li>${a}</li>`).join('')}</ol>
+    <div class="src">出處：${P.askSrc.map(([t,id])=>`<a href="${POST(id)}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div>
+  </section>`:''}
+
+  <section id="timeline">
+    <div class="kicker">${P.tlKicker||"時間軸"}</div>
+    <h2>${P.tlTitle||"一路走來"}</h2>
+    ${P.tlLede?`<p class="lede">${P.tlLede}</p>`:""}
+    <div class="filters" id="filters"></div>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section>
+    <div class="kicker">其他議題專案</div>
+    <div class="more">${PROJECTS.filter(x=>x.id!==P.id).map(x=>`<a class="th-${x.th}" href="${x.id}.html">${x.t}<small>看時間軸 →</small></a>`).join('')}</div>
+  </section>
+
+  <div class="act"><h2>${P.cta||'讓更多人看見這件事'}</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">支持蠻野 <svg class="hrt" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a><a href="#" id="shareBtn">分享議題 <svg class="shr" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path transform="rotate(-28 12 12)" d="M14 4l8.5 7.5L14 19v-4.6c-5.6-.2-9.3 1.6-12 5.6.8-6.3 4.4-10.6 12-11.6z"/></svg></a></div></div>
+  <footer>${P.footer||`資料來源：台灣蠻野心足生態協會官網新聞稿${P.extraSrc?'、'+P.extraSrc:''}、協會 2026 年工作成果統計。沒有附新聞稿的節點，是蠻野參與但官網未另發新聞稿的開庭、會議或活動。`}</footer>
+</main>`;
+  // 浮動大綱：依本頁實際的段落產生（略過「其他議題專案」），支持蠻野由 nav.js 補上
+  window.FTOC=[...document.querySelectorAll('main > section')].filter(s=>!s.querySelector('.more')).map((s,i)=>{if(!s.id)s.id='sec'+(i+1);const k=s.querySelector('.kicker');return ['#'+s.id,s.dataset.nav||(k?k.textContent.trim():'')]}).filter(x=>x[1]);
+  // 頁首大綱：與浮動大綱同一份清單
+  {const act=document.querySelector('.act');if(act&&!act.id)act.id='support';
+   const hn=document.createElement('nav');hn.className='hnav';hn.innerHTML=window.FTOC.concat(act?[['#support','支持蠻野']]:[]).map(([h,t])=>h==='#support'?`<a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">${t}</a>`:`<a href="${h}">${t}</a>`).join('');
+   document.querySelector('.hero .wrap').appendChild(hn);}
+  const nv=document.createElement('script');nv.src='../assets/nav.js';document.body.appendChild(nv);
+  document.getElementById('shareBtn').onclick=async e=>{e.preventDefault();const u=location.href;if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(_){}}else{await navigator.clipboard.writeText(u);alert('已複製連結')}};
+  document.querySelectorAll('.crumb .cm').forEach(c=>{const E=44,V=2.2;let t=0,d=0;const w=c.parentNode,st=()=>{const m=c.scrollWidth-c.clientWidth;c.classList.toggle('fit',m<=2);w.classList.toggle('l',m>2&&c.scrollLeft>1);w.classList.toggle('r',m>2&&c.scrollLeft<m-1)};const run=()=>{t=0;if(!d)return;c.scrollLeft+=d;st();const m=c.scrollWidth-c.clientWidth;if((d>0&&c.scrollLeft<m)||(d<0&&c.scrollLeft>0))t=requestAnimationFrame(run)};const set=v=>{if(v===d)return;d=v;if(d&&!t)t=requestAnimationFrame(run)};c.addEventListener('mousemove',e=>{if(c.classList.contains('fit'))return;const r=c.getBoundingClientRect(),x=e.clientX;set(x>r.right-E?V:x<r.left+E?-V:0)});c.addEventListener('mouseleave',()=>set(0));c.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()});
+
+  // 時間軸
+  const kinds=["全部",...new Set(P.tl.map(x=>x.k))];
+  const CN=Object.fromEntries((P.cases||[]).map(c=>[c.id,c.n]));
+  let kind="全部",cs="",bigOnly=false;
+  $('#filters').innerHTML=(P.cases?`<div class="cfil"><button data-c="" class="on">全部案件</button>${P.cases.map(c=>`<button data-c="${c.id}">${c.n}</button>`).join('')}</div>`:'')+kinds.map(k=>`<button data-k="${k}" class="${k==='全部'?'on':''}">${k}</button>`).join('')+`<label><input type="checkbox" id="bigOnly">只看重要節點</label>`;
+  let yr='';
+  $('#tl').innerHTML=P.tl.map(x=>{
+    const y=x.d.slice(0,4),head=y!==yr?`<li class="yr">${y}</li>`:'';yr=y;
+    const md=x.dl||(x.d.length===10?x.d.slice(5).replace('/',' / '):x.d.length===7?(+x.d.slice(5))+' 月':'');
+    const m=x.d.slice(0,7).replace('/','-');
+    return head+`<li class="node${x.big?' big':''}" data-k="${x.k}" data-c="${x.c||''}" data-big="${x.big?1:0}">
+      <div class="meta"><b>${md||y}</b><span class="k">${x.k}</span>${x.c&&CN[x.c]?`<span class="cc">${CN[x.c]}</span>`:''}</div>
+      <h3>${x.t}${x.pr?`<a class="pr" href="${POST(x.pr)}" target="_blank" rel="noopener">${x.prl||'新聞稿'} ↗</a>`:''}${ISSUES[m]&&x.inIssue!==false?`<a class="iss" href="../${m}.html${P.tracks===false&&(m==="2026-10"||m==="2026-11")?"":"#tracks"}">${ISSUES[m]}</a>`:''}</h3>
+      ${x.p?`<p>${x.p}</p>`:''}</li>`}).join('');
+  const apply=()=>{
+    document.querySelectorAll('.node').forEach(el=>el.classList.toggle('hide',(kind!=='全部'&&el.dataset.k!==kind)||(cs&&el.dataset.c!==cs)||(bigOnly&&el.dataset.big!=='1')));
+    document.querySelectorAll('.yr').forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&!e.classList.contains('yr')){if(!e.classList.contains('hide'))any=true;e=e.nextElementSibling}h.classList.toggle('hide',!any)});
+  };
+  const setCase=c=>{cs=c;document.querySelectorAll('#filters .cfil button').forEach(x=>x.classList.toggle('on',x.dataset.c===c));apply()};
+  document.querySelectorAll('#filters button[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('#filters button[data-k]').forEach(x=>x.classList.toggle('on',x===b));apply()});
+  document.querySelectorAll('#filters .cfil button').forEach(b=>b.onclick=()=>setCase(b.dataset.c));
+  document.querySelectorAll('.seetl').forEach(b=>b.onclick=()=>{setCase(b.dataset.c);$('#timeline').scrollIntoView({behavior:'smooth'})});
+  $('#bigOnly').onchange=e=>{bigOnly=e.target.checked;apply()};
+  // 小測驗
+  document.querySelectorAll('.quiz').forEach(box=>{
+    /* 題庫多於 draw 題時，每次隨機抽 draw 題；再來一次會重新抽 */
+    const B=P.blocks.find(b=>b.id===box.dataset.b),pool=B.items,K=B.draw&&pool.length>B.draw?B.draw:pool.length;
+    let Q,N,ans,i=0;
+    const draw=()=>{const a=pool.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}Q=K<pool.length?a.slice(0,K):pool;N=Q.length;ans=Array(N).fill(null);i=0};draw();
+    const src=s=>`<div class="s">出處：${s.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div>`;
+    const ask=()=>{const x=Q[i];
+      box.innerHTML=`<div class="qz"><div class="qbar"><i style="width:${(i+1)/N*100}%"></i></div><span class="qn">第 ${i+1} / ${N} 題</span><h3>${x.q}</h3><div class="qo">${x.o.map((o,j)=>`<button data-j="${j}" class="${ans[i]===j?'on':''}">${o}</button>`).join('')}</div><div class="qnav"><button class="qp" ${i?'':'disabled'}>← 上一題</button><button class="qx" ${ans[i]===null?'disabled':''}>${i<N-1?'下一題 →':'看結果 →'}</button></div></div>`;
+      box.querySelectorAll('.qo button').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.j;box.querySelectorAll('.qo button').forEach(y=>y.classList.toggle('on',y===b));box.querySelector('.qx').disabled=false});
+      box.querySelector('.qp').onclick=()=>{i--;ask()};
+      box.querySelector('.qx').onclick=()=>{if(i<N-1){i++;ask()}else done()};
+    };
+    const done=()=>{const ok=ans.filter((a,k)=>a===Q[k].a).length;
+      box.innerHTML=`<div class="qz qres"><span class="qn">作答結果</span><div class="qscore"><b>${Math.round(ok/N*100)}<small>%</small></b><span>答對 ${ok} / ${N} 題</span></div><button class="qr">${K<pool.length?'再來一次（換一組題目）':'再玩一次'}</button></div><ol class="qsol">${Q.map((x,k)=>{const y=ans[k]===x.a;return `<li class="${y?'y':'n'}"><span class="qm">${y?'答對':'答錯'}</span><h4>${x.q}</h4><p class="qk">答案：<b>${x.o[x.a]}</b>${y?'':`（你選了：${x.o[ans[k]]}）`}</p><p>${x.p}</p>${src(x.s)}</li>`}).join('')}</ol>`;
+      box.querySelector('.qr').onclick=()=>{draw();ask();box.scrollIntoView({behavior:'smooth',block:'start'})};
+      box.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    ask();
+  });
+})();

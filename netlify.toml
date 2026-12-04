@@ -1,0 +1,4 @@
+# 連結 GitHub 後，每次推送都會重新合併議題資料再發布
+[build]
+  publish = "."
+  command = "sh tools/build-pj.sh ."
