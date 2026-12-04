@@ -32,8 +32,10 @@ h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,32px);margin:6px 0 10px;l
 
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:-30px;position:relative}
 .fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
-.fact b{font-family:var(--serif);font-size:36px;line-height:1;display:block}
+.fact b{font-family:var(--serif);font-size:39px;line-height:1;display:block}
 .fact b small{font-size:15px;margin-left:2px}
+.fact b small.cj{position:relative;top:-.12em}
+.fact b small.cjb{position:relative;top:.19em}
 .fact span{font-size:13px;color:var(--muted)}
 
 .stages{display:grid;gap:4px;margin-top:16px}
@@ -294,3 +296,13 @@ body[class*="th-"] .hero{--hbg:color-mix(in srgb,var(--thp) 42%,#fefefe)}
 .crumb .cmw:after{right:0;background:linear-gradient(270deg,var(--hbg),transparent)}
 .crumb .cmw.l:before,.crumb .cmw.r:after{opacity:1}
 @media print{.crumb .cmw:before,.crumb .cmw:after{display:none}}
+/* 走讀照片：每場一列，電腦版排滿、手機版橫向滑動 */
+.walk{display:grid;gap:26px;margin-top:18px}
+.wkh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.wkh b{font-family:var(--serif);font-size:22px;color:var(--th,var(--ink))}
+.wkh span{font-size:14px;color:var(--muted)}
+.wkr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.wkr figure{margin:0;min-width:0}
+.wkr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:var(--paper)}
+.wkr figcaption{font-size:13px;color:var(--text,var(--ink));margin-top:6px;line-height:1.45}
+@media(max-width:640px){.wkr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.wkr::-webkit-scrollbar{display:none}.wkr figure{flex:0 0 78%;scroll-snap-align:start}}

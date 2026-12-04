@@ -3,6 +3,8 @@
 const M=window.M, m=M.m, $=s=>document.querySelector(s);
 const CN=["","一","二","三","四","五","六","七","八","九","十","十一","十二"];
 const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物保育",degrowth:"去成長"};
+// 數字卡單位：中文單位接在數字後要往上提（cj），接在中文字後要往下放（cjb），兩者字底才會對齊
+const UC=(n,u)=>/^[㐀-鿿]/.test(u||"")?(/[㐀-鿿]$/.test(String(n).replace(/<[^>]*>/g,""))?' class="cjb"':' class="cj"'):"";
 const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
 const prl=(id,l)=>id?`<a class="pr" href="${POST(id)}" target="_blank" rel="noopener">${l||(/^https?:/.test(id)?'報導':'新聞稿')} ↗</a>`:'';
 const pjl=p=>p?`<a class="pj" href="projects/${p}.html">專案 →</a>`:'';
@@ -11,7 +13,7 @@ const ym=d=>{const[y,mo]=d.split('/');return [+y,+mo]};
 const FD=s=>String(s).replace(/\s*\/\s*/g,'/').replace(/\s*–\s*/g,'–').replace(/\d+(?:\/\d+)+/g,v=>v.split('/').map(p=>p.padStart(2,'0')).join('.')).replace(/–(\d)(?!\d)/g,'–0$1');
 
 // 對外顯示時拿掉開頭的同仁代號，例如「CK.YT 中火開庭」→「中火開庭」
-const clean=s=>s.replace(/^\+/,'').replace(/^(?:[A-Za-z]+|[一-龥]{2,5})(?:\.(?:[A-Za-z]+|[一-龥]{2,5}))+\s*/,'').replace(/^(?:[A-Z]{2,3}|ALL)\s+/,'').replace(/^[A-Z]{2}(?=[「《])/,'').replace(/（[^）]*旁聽）/g,'').replace(/(準備程序)[0-9]+(?:-[^（]*)?/,"$1").replace(/^(?:美惠|稔毅|醒之|憲政|月英|紋全|家茂|楠傑|可欣|瑞珠|湛博|秉亨|愛龍)\s+/,'').replace(/(\d{1,2})\/(\d{1,2})/g,(_,a,b)=>a.padStart(2,'0')+'.'+b.padStart(2,'0')).replace(/(\d{2}\.\d{2})-(?=\d{2}\.)/g,'$1–').replace(/(\d{2}\.\d{2})-(\d{1,2})(?![\d.])/g,(_,a,b)=>a+'–'+b.padStart(2,'0'));
+const clean=s=>s.replace(/^\+/,'').replace(/^(?:[A-Za-z]+|[一-龥]{2,5})(?:\.(?:[A-Za-z]+|[一-龥]{2,5}))+\s*/,'').replace(/^(?:[A-Z]{2,3}|ALL)\s+/,'').replace(/^[A-Z]{2}(?=[「《])/,'').replace(/（[^）]*旁聽）/g,'').replace(/(準備程序)[0-9]+(?:-[^（]*)?/,"$1").replace(/^(?:美惠|稔毅|醒之|憲政|月英|紋全|家茂|楠傑|可欣|瑞珠|湛博|秉亨|愛龍|育憬)\s+/,'').replace(/(\d{1,2})\/(\d{1,2})/g,(_,a,b)=>a.padStart(2,'0')+'.'+b.padStart(2,'0')).replace(/(\d{2}\.\d{2})-(?=\d{2}\.)/g,'$1–').replace(/(\d{2}\.\d{2})-(\d{1,2})(?![\d.])/g,(_,a,b)=>a+'–'+b.padStart(2,'0'));
 // 依關鍵字把活動對應到議題專案
 const KW=[["degrowth",/去成長|被賣掉的電力政策|被漂綠的化石氣|「能」怎麼辦|改稱為化石氣/],["dolphin",/台中港|白海豚棲地|南填方|廢土填海|漁民獎勵金/],["reef",/三接|藻礁|觀塘/],["taichung-power",/中火|台中電廠/],
   ["mining",/礦業|礦權|礦場|礦山|亞泥|亞洲水泥|石礦|大理石礦/],["tcc-hoping",/德卡倫|台泥|克尼布|吾谷子|卡那岸/],["kehe",/協和|四接/],["nuclear",/核四|核三|核二|反核|非核|廢核|核電|核能/],
@@ -105,7 +107,7 @@ document.body.innerHTML=`
   <p class="lede">${F.lede}</p>
   ${F.proj?`<a class="projbtn" href="projects/${F.proj}.html">看「${PJ.find(p=>p.id===F.proj).title}」完整時間軸 →</a>`:''}
   <div class="story">
-    <div class="sticky">${F.widget?`<div class="wg" id="wg"></div>`:''}<div class="statbox${F.widget?' row':''}">${F.stats.map(s=>`<div class="stat"><b>${s.n}<small>${s.u||''}</small></b><span>${s.l}</span></div>`).join('')}</div>${F.cap?`<div class="caption">${F.cap}</div>`:''}</div>
+    <div class="sticky">${F.widget?`<div class="wg" id="wg"></div>`:''}<div class="statbox${F.widget?' row':''}">${F.stats.map(s=>`<div class="stat"><b>${s.n}<small${UC(s.n,s.u)}>${s.u||''}</small></b><span>${s.l}</span></div>`).join('')}</div>${F.cap?`<div class="caption">${F.cap}</div>`:''}</div>
     <div class="steps">${F.steps.map(s=>`<div class="step"><div class="d">${FD(s.d)}</div><h3>${s.h}${prl(s.pr,s.prl)}</h3>${s.p?`<p>${s.p}</p>`:''}</div>`).join('')}</div>
   </div>
 </section>

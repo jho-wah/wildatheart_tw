@@ -97,15 +97,15 @@ h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);margin:6px 0 10px;l
 
 /* upcoming */
 .cal{margin-top:20px;border-top:2px solid var(--ink)}
-.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.ev .day{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1}
-.ev .day small{display:block;font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
+.ev{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev .day{font-family:var(--serif);font-size:40px;font-weight:900;line-height:1}
+.ev .day small{display:block;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
 .ev h4{margin:0;font-size:16px}
 .ev p{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .ev a.add{font-size:12.5px;border:1.5px solid var(--kelp);color:var(--kelp);padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .ev a.add:hover{background:var(--kelp);color:#fff}
 .tag{display:inline-block;font-size:11px;background:var(--coral-soft);color:#572e10;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
-@media(max-width:600px){.ev{grid-template-columns:64px minmax(0,1fr)}.ev a.add{grid-column:2;justify-self:start}}
+@media(max-width:600px){.ev{grid-template-columns:92px minmax(0,1fr)}.ev a.add{grid-column:2;justify-self:start}}
 
 /* action */
 .act{background:var(--coral);color:#fff;border-radius:22px;padding:34px;margin:56px 0 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
@@ -178,11 +178,17 @@ h1,h2,h3,h4,b,strong{color:var(--ink)}
 /* 焦點數字框（一至九月共用版型） */
 .statbox{display:grid;gap:12px}
 .stat{background:#fefefe;border:1px solid var(--line);border-left:6px solid var(--thp,var(--coral));border-radius:14px;padding:16px 18px}
-.stat b{font-family:var(--serif);font-size:40px;line-height:1;display:block;color:var(--th,var(--ink))}
+.stat b{font-family:var(--serif);font-size:43px;line-height:1;display:block;color:var(--th,var(--ink))}
 .stat b small{font-size:16px;margin-left:3px}
+/* 中文單位的字身比數字低，往上提，讓字底和數字底對齊 */
+.stat b small.cj,.big-n small{position:relative;top:-.12em}
+.stat b small.cjb{position:relative;top:.2em}
+.statbox.row .stat b small.cjb{top:.075em}
+.stat b small.pre{margin:0 3px 0 0}
+.stat b small.mid{margin:0 3px}
 .stat span{font-size:13.5px;color:var(--muted)}
 .focus .projbtn{margin-bottom:6px}
-.ev .day{font-size:20px}
+.ev .day{font-size:28px}
 /* 焦點互動元件 */
 .wg{background:#fefefe;border:1px solid var(--line);border-top:5px solid var(--thp);border-radius:18px;padding:18px;margin-bottom:12px}
 .wg h4{margin:0 0 10px;font-size:15px;color:var(--th)}
@@ -200,7 +206,7 @@ h1,h2,h3,h4,b,strong{color:var(--ink)}
 .dots{display:flex;flex-wrap:wrap;gap:2px}
 .dots i{width:8px;height:8px;border-radius:2px;background:var(--thp);opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
 .dots i.on{opacity:1;transform:none}
-.big-n{font-family:var(--serif);font-size:44px;font-weight:900;line-height:1;color:var(--th)}
+.big-n{font-family:var(--serif);font-size:47px;font-weight:900;line-height:1;color:var(--th)}
 .big-n small{font-size:16px;margin-left:4px}
 .cty{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px}
 .cty button{border:1px solid var(--line);background:#fefefe;border-radius:8px;padding:6px 2px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;transition:all .3s}
@@ -222,7 +228,7 @@ h1,h2,h3,h4,b,strong{color:var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .statbox.row{grid-template-columns:repeat(3,1fr);gap:8px}
 .statbox.row .stat{padding:10px 12px}
-.statbox.row .stat b{font-size:24px}
+.statbox.row .stat b{font-size:26px}
 .statbox.row .stat span{font-size:12px;line-height:1.4;display:block}
 @media(max-width:520px){.statbox.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
@@ -258,7 +264,7 @@ h1,h2,h3,h4,b,strong{color:var(--ink)}
 /* 手機版：即將登場改成日期在上、標題在下 */
 @media(max-width:600px){
   .ev{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}
-  .ev .day{display:flex;align-items:baseline;gap:8px;font-size:22px}
+  .ev .day{display:flex;align-items:baseline;gap:8px;font-size:30px}
   .ev .day small{display:inline;margin:0;font-size:12.5px}
   .ev h4{line-height:1.5}
   .ev h4 .tag{white-space:nowrap}

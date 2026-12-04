@@ -32,6 +32,8 @@ const PROJECTS=[
 ];
 const ISSUES={"2026-01":"一月號","2026-02":"二月號","2026-03":"三月號","2026-04":"四月號","2026-05":"五月號","2026-06":"六月號","2026-07":"七月號","2026-08":"八月號","2026-09":"九月號","2026-10":"十月號","2026-11":"十一月號"};
 const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物保育",degrowth:"去成長"};
+// 數字卡單位：中文單位接在數字後要往上提（cj），接在中文字後要往下放（cjb），兩者字底才會對齊
+const UC=(n,u)=>/^[㐀-鿿]/.test(u||"")?(/[㐀-鿿]$/.test(String(n).replace(/<[^>]*>/g,""))?' class="cjb"':' class="cj"'):"";
 const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
 (function(){
   const P=window.P,$=s=>document.querySelector(s);
@@ -43,7 +45,7 @@ const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
     <div class="kicker">${B.kicker}</div>
     <h2>${B.title}</h2>
     ${B.lede?`<p class="lede">${B.lede}</p>`:''}
-    ${B.deck?DECK(B.deck,B.deckRatio):B.quiz?`<div class="quiz" data-b="${B.id}"></div>`:B.layout==="ev"?`<div class="ev">${[...new Set(B.items.map(x=>x.g))].map(g=>`<div class="evg"><span class="evl">${g}</span>${B.items.filter(x=>x.g===g).map(x=>`<div class="evi"><div class="evn"><b>${x.n}</b><small>${x.u}</small></div><div class="evt"><h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div></div></div>`).join('')}</div>`).join('<div class="eva">↓</div>')}</div>`:`<div class="homes">${B.items.map(x=>`<div class="homec">${x.img||""}<h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t).join('、')}</div></div>`).join('')}</div>`}
+    ${B.deck?DECK(B.deck,B.deckRatio):B.quiz?`<div class="quiz" data-b="${B.id}"></div>`:B.layout==="walk"?`<div class="walk">${B.walks.map(w=>`<div class="wkg"><div class="wkh"><b>${w.d}</b><span>${w.t}</span></div><div class="wkr">${w.items.map(x=>`<figure><img src="../img/aohua/${x.f}" alt="${x.c}" loading="lazy"><figcaption>${x.c}</figcaption></figure>`).join('')}</div></div>`).join('')}</div>`:B.layout==="ev"?`<div class="ev">${[...new Set(B.items.map(x=>x.g))].map(g=>`<div class="evg"><span class="evl">${g}</span>${B.items.filter(x=>x.g===g).map(x=>`<div class="evi"><div class="evn"><b>${x.n}</b><small>${x.u}</small></div><div class="evt"><h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div></div></div>`).join('')}</div>`).join('<div class="eva">↓</div>')}</div>`:`<div class="homes">${B.items.map(x=>`<div class="homec">${x.img||""}<h3>${x.h}</h3><p>${x.p}</p><div class="s">出處：${x.s.map(([t,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t).join('、')}</div></div>`).join('')}</div>`}
   </section>`;
   document.body.innerHTML=`
 <header class="hero"><div class="wrap">
@@ -54,7 +56,7 @@ const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
   <div class="status${P.win?' win':''}"><i></i>目前進度：${P.now}</div>
 </div></header>
 <main class="wrap">
-  <div class="facts">${P.facts.map(f=>`<div class="fact"><b>${f.n}<small>${f.u||''}</small></b><span>${f.l}</span></div>`).join('')}</div>
+  <div class="facts">${P.facts.map(f=>`<div class="fact"><b>${f.n}<small${UC(f.n,f.u)}>${f.u||''}</small></b><span>${f.l}</span></div>`).join('')}</div>
 ${P.milestone?`
   <div class="mile"><span>${P.milestone.k}</span><b>${P.milestone.h}</b><p>${P.milestone.p}</p><div class="ml">${P.milestone.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div></div>`:""}
 ${[P.home,...(P.blocks||[]).filter(B=>!B.after)].filter(Boolean).map(B=>BLK(B)).join("")}

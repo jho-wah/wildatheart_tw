@@ -191,7 +191,7 @@ window.TR={
  "1/22|YT.TL 核四記者會":"Press conference on Nuclear Plant 4",
  "1/27|XD 反台中港擴建記者會in台中市政府":"Press conference against the Taichung Port expansion at Taichung City Hall",
  "2/2|AH.XD 記者會｜劃設彰化國家濕地":"Press conference: designate the Changhua national wetland",
- "2/27|XD.CK 台中廠港外擴建(四期)計畫影響說明會":"Briefing on the Taichung Port outer expansion (phase IV)",
+ "2/27|XD.CK 【中油又將擴建！威脅白海豚棲地！】記者會":"Press conference: CPC expands again, threatening white dolphin habitat",
  "1/3|CY 喬朗礦權說明會-克尼布部落會議":"Qiaolang mining right briefing, Knbu community meeting",
  "1/16|CK.XD.RC.陳建彰 台中港特定區變更計畫說明會":"Taichung Port special district plan change briefing",
  "1/23|CK.CY 野保法修法座談會":"Forum on Wildlife Conservation Act amendments",

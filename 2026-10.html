@@ -102,15 +102,15 @@ h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);margin:6px 0 10px;l
 
 /* upcoming */
 .cal{margin-top:20px;border-top:2px solid var(--ink)}
-.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.ev .day{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1}
-.ev .day small{display:block;font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
+.ev{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev .day{font-family:var(--serif);font-size:40px;font-weight:900;line-height:1}
+.ev .day small{display:block;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
 .ev h4{margin:0;font-size:16px}
 .ev p{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .ev a.add{font-size:12.5px;border:1.5px solid var(--kelp);color:var(--kelp);padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .ev a.add:hover{background:var(--kelp);color:#fff}
 .tag{display:inline-block;font-size:11px;background:var(--coral-soft);color:#572e10;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
-@media(max-width:600px){.ev{grid-template-columns:64px minmax(0,1fr)}.ev a.add{grid-column:2;justify-self:start}}
+@media(max-width:600px){.ev{grid-template-columns:92px minmax(0,1fr)}.ev a.add{grid-column:2;justify-self:start}}
 
 /* action */
 .act{background:var(--coral);color:#fff;border-radius:22px;padding:34px;margin:56px 0 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
@@ -226,7 +226,7 @@ h1,h2,h3,h4,b,strong{color:var(--ink)}
 /* 手機版：即將登場改成日期在上、標題在下 */
 @media(max-width:600px){
   .ev{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}
-  .ev .day{display:flex;align-items:baseline;gap:8px;font-size:22px}
+  .ev .day{display:flex;align-items:baseline;gap:8px;font-size:30px}
   .ev .day small{display:inline;margin:0;font-size:12.5px}
   .ev h4{line-height:1.5}
   .ev h4 .tag{white-space:nowrap}

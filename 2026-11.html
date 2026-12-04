@@ -102,15 +102,15 @@ h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);margin:6px 0 10px;l
 
 /* upcoming */
 .cal{margin-top:20px;border-top:2px solid var(--ink)}
-.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.ev .day{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1}
-.ev .day small{display:block;font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
+.ev{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev .day{font-family:var(--serif);font-size:40px;font-weight:900;line-height:1}
+.ev .day small{display:block;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
 .ev h4{margin:0;font-size:16px}
 .ev p{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .ev a.add{font-size:12.5px;border:1.5px solid var(--kelp);color:var(--kelp);padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .ev a.add:hover{background:var(--kelp);color:#fff}
 .tag{display:inline-block;font-size:11px;background:var(--coral-soft);color:#572e10;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
-@media(max-width:600px){.ev{grid-template-columns:64px minmax(0,1fr)}.ev a.add{grid-column:2;justify-self:start}}
+@media(max-width:600px){.ev{grid-template-columns:92px minmax(0,1fr)}.ev a.add{grid-column:2;justify-self:start}}
 
 /* action */
 .act{background:var(--coral);color:#fff;border-radius:22px;padding:34px;margin:56px 0 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
@@ -210,7 +210,7 @@ h1,h2,h3,h4,b,strong{color:var(--ink)}
 /* 手機版：即將登場改成日期在上、標題在下 */
 @media(max-width:600px){
   .ev{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}
-  .ev .day{display:flex;align-items:baseline;gap:8px;font-size:22px}
+  .ev .day{display:flex;align-items:baseline;gap:8px;font-size:30px}
   .ev .day small{display:inline;margin:0;font-size:12.5px}
   .ev h4{line-height:1.5}
   .ev h4 .tag{white-space:nowrap}
@@ -334,12 +334,12 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
 <script>
 const prl=id=>id?(/^http/.test(id)?`<a class="pr" href="${id}" target="_blank" rel="noopener">報導 ↗</a>`:`<a class="pr" href="https://wildatheart.org.tw/posts/${id}" target="_blank" rel="noopener">新聞稿 ↗</a>`):'';
-const pjl=p=>p?`<a class="pj" href="projects/${p}.html">專案 →</a>`:'';
+const pjl=p=>{if(!p)return '';const[i,h]=p.split("!");return `<a class="pj" href="projects/${i}.html${h?"#"+h:""}">${h?"照片":"專案"} →</a>`};
 /* ---------- 本月數字 ---------- */
 const NUM=[
  {n:8,label:"場記者會",big:true,items:["11/6 台灣西海岸破壞記者會@dolphin","11/10 請經濟部吃淤泥大餐#2630@reef","11/11 別讓核電謠言誤導公投！反對核電重啟 投下不同意票#2632@nuclear","11/18 台泥和平廠代燒垃圾案 更一審開庭記者會#2633@tcc-hoping","11/20 大台北五百萬人的水源區 將受核四大氣擴散輻射汙染#2634@nuclear","11/23 大潭藻礁淤泥堆積 要求政府面對生態危機#2635@reef","11/26 台灣要核災風險，還是非核家園？#2636@nuclear","12/4 第八屆白海豚保育國際研討會：國際顧問團保育建言記者會#https://www.cna.com.tw/news/aipl/202612040099.aspx@dolphin"]},
  {n:7,label:"趟發放漁民獎勵金",items:["安平","麗水","鹿港、福興","梧棲","台西","雲林（張峻嘉）","台中港、梧棲"]},
- {n:12,label:"場公開活動、擺攤",items:["MATURE Taiwan 展（攤位短講、海洋保育演講）","生態博覽會市集（大安森林公園）","澳花議題走讀日","台語片70年紀念影展","梧棲三井宣導白海豚","去成長講座第一場","福興國中園遊會擺攤","陳志東台語演講：台灣水果地圖","海保署補助案成果發表","海洋保育面面觀暨海貢獎@dolphin","鹿港反杜邦40年記錄片展","台灣白海豚國際研討會@dolphin"]},
+ {n:12,label:"場公開活動、擺攤",items:["MATURE Taiwan 展（攤位短講、海洋保育演講）","生態博覽會市集（大安森林公園）","澳花議題走讀日@tcc-hoping!walk","台語片70年紀念影展","梧棲三井宣導白海豚","去成長講座第一場","福興國中園遊會擺攤","陳志東台語演講：台灣水果地圖","海保署補助案成果發表","海洋保育面面觀暨海貢獎@dolphin","鹿港反杜邦40年記錄片展","台灣白海豚國際研討會@dolphin"]},
  {n:1,label:"次開庭",items:["台泥－德卡倫案更一審準備程序@tcc-hoping"]},
  {n:2,label:"次媒體採訪",items:["窩窩採訪（台中港）@dolphin","政大 podcast：台泥諮商同意議題@tcc-hoping"]}
 ];

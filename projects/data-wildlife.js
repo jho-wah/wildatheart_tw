@@ -22,7 +22,7 @@ window.P={
  facts:[
   {n:"8 成",l:"已知死因的追蹤幼年穿山甲，死於犬隻攻擊"},
   {n:"4 成",l:"已知死亡的追蹤石虎，死於或高度疑似死於犬攻擊"},
-  {n:"16 萬",u:"隻",l:"長期遊蕩在野外的犬隻"},
+  {n:"16",u:"萬隻",l:"長期遊蕩在野外的犬隻"},
   {n:"2,500+",u:"件/年",l:"撞擊動物造成人員受傷的交通事故"}
  ],
  home:{
@@ -88,9 +88,9 @@ window.P={
    items:[
     {g:"國際",n:"33",u:"種滅絕",h:"島嶼上的貓，促成 33 種動物滅絕",p:"在島嶼上，貓造成或促成了紅皮書記錄中 33 種鳥類、哺乳類與爬行類的滅絕。國際自然保育聯盟（IUCN）也將家貓列入「世界百大外來入侵種」。",s:[["IUCN 全球入侵種資料庫","https://www.iucngisd.org/gisd/species.php?sc=24"],["Loss 等 2013","https://www.nature.com/articles/ncomms2380"]]},
     {g:"國際",n:"188",u:"種",h:"家犬威脅至少 188 種受威脅物種",p:"依 IUCN 紅皮書資料，家犬已促成 11 種脊椎動物滅絕，並是至少 188 種受威脅物種的已知或潛在威脅。",s:[["Doherty 等 2017，Biological Conservation","https://researchoutput.csu.edu.au/en/publications/the-global-impacts-of-domestic-dogs-on-threatened-vertebrates/"]]},
-    {g:"國際",n:"13–40億",u:"隻鳥",h:"美國的貓一年殺死的鳥",p:"在美國本土，戶外的貓每年殺死 13 億至 40 億隻鳥、63 億至 223 億隻哺乳類，其中多數由無人飼養的貓造成。",s:[["Loss 等 2013，Nature Communications","https://www.nature.com/articles/ncomms2380"]]},
+    {g:"國際",n:"13–40",u:"億隻鳥",h:"美國的貓一年殺死的鳥",p:"在美國本土，戶外的貓每年殺死 13 億至 40 億隻鳥、63 億至 223 億隻哺乳類，其中多數由無人飼養的貓造成。",s:[["Loss 等 2013，Nature Communications","https://www.nature.com/articles/ncomms2380"]]},
     {g:"台灣",n:"2022",u:"年",h:"臺灣物種名錄列為外來入侵種",p:"中央研究院建置的臺灣物種名錄，2022 年 3 月正式將犬貓更新為「外來入侵種」。課綱的外來入侵種舉例卻只有小花蔓澤蘭、福壽螺。",s:[["窩窩","https://www.threads.com/@wuo.wuo/post/DCOTjN7zPw6?hl=zh-tw"]]},
-    {g:"台灣",n:"16萬+",u:"隻犬",h:"學者與官方的看法",p:"台師大林思民教授指出，犬貓在科學上被定義為外來入侵種，希望納入課綱。林保署則指出，全台仍有超過 16 萬隻犬長期遊蕩在野外，成為生態破口。",s:[["公視新聞","https://news.pts.org.tw/article/723507"],["中央社","https://www.cna.com.tw/news/aloc/202512170176.aspx"]]}
+    {g:"台灣",n:"16",u:"萬+ 隻犬",h:"學者與官方的看法",p:"台師大林思民教授指出，犬貓在科學上被定義為外來入侵種，希望納入課綱。林保署則指出，全台仍有超過 16 萬隻犬長期遊蕩在野外，成為生態破口。",s:[["公視新聞","https://news.pts.org.tw/article/723507"],["中央社","https://www.cna.com.tw/news/aloc/202512170176.aspx"]]}
    ]},
   {id:"harm",kicker:"為什麼不能放著不管",title:"遊蕩，對牠們和我們都不好",
    lede:"放養也好、在外繁殖也好，讓犬貓遊蕩都不符合動物福利。03.27 記者會列出遊蕩犬貓踩過的幾條「血淚紅線」：",
