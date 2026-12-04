@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蠻野心足 影響力月報與議題專案</title>
+<link rel="stylesheet" href="assets/project.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.iss-card{display:block;background:var(--ink);color:var(--salt);border-radius:18px;padding:22px;text-decoration:none;transition:transform .2s}
+.iss-card:hover{transform:translateY(-3px)}
+.iss-card small{letter-spacing:.25em;opacity:.7;font-size:12px}
+.iss-card h3{font-family:var(--serif);font-size:26px;margin:6px 0 6px;line-height:1.25}
+.iss-card p{margin:0;font-size:14px;opacity:.85}
+.pj-card{border-top:5px solid var(--th) !important;display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;transition:border-color .2s,transform .2s}
+.pj-card:hover{border-color:var(--coral);transform:translateY(-2px)}
+.pj-card h3{color:var(--th);font-family:var(--serif);font-size:20px;margin:0 0 4px}
+.pj-card p{margin:0 0 10px;font-size:13.5px;color:var(--ink2)}
+.pj-card .st{font-size:12.5px;color:var(--ink2);font-weight:700}
+.pj-card .st.win{color:#fefefe;background:var(--thp);border-radius:4px;padding:1px 8px}
+.iss-card{background:var(--coral)}
+.iss-card h3{color:#fefefe}
+.pj-card{border-top:5px solid var(--thp) !important}
+.pj-card .thchip{background:var(--thp);color:color-mix(in srgb,var(--th) 55%,#000)}
+.pj-card .st.win{background:var(--thp);color:color-mix(in srgb,var(--th) 55%,#000)}
+.yrbar{display:flex;align-items:center;gap:8px;margin-top:16px}
+.yrbar>button{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--coral);background:var(--salt);color:var(--coral);font-size:18px;cursor:pointer}
+.yrbar>button:disabled{opacity:.3;cursor:default}
+.yrs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.yrs::-webkit-scrollbar{display:none}
+.yrs button{flex:none;scroll-snap-align:center;border:1.5px solid var(--line);background:var(--salt);color:var(--ink2);border-radius:999px;padding:7px 18px;font:700 15px var(--sans);cursor:pointer}
+.yrs button.on{background:var(--ink);border-color:var(--ink);color:var(--salt)}
+.yr-panel{touch-action:pan-y}
+.ar-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--coral-soft);color:var(--ink);border-radius:18px;padding:22px;text-decoration:none;transition:transform .2s}
+.ar-card:hover{transform:translateY(-3px)}
+.ar-card small{letter-spacing:.25em;color:var(--coral);font-size:12px;font-weight:700}
+.ar-card h3{font-family:var(--serif);font-size:26px;margin:6px 0 4px;line-height:1.25}
+.ar-card p{margin:0;font-size:14px;color:var(--ink2)}
+.ar-card b{flex:none;font-size:14px;color:var(--coral)}
+/* 跑馬燈：近期活動與新聞 */
+.ticker{background:color-mix(in srgb,var(--coral) 14%,#fefefe);border-bottom:1px solid var(--line);overflow:hidden}
+.tk-win{overflow:hidden}
+.tk-in{display:flex;width:max-content;animation:tk 110s linear infinite}
+.ticker:hover .tk-in,.ticker:focus-within .tk-in{animation-play-state:paused}
+.tk-track{display:flex;flex:none}
+.tk-track a{flex:none;display:flex;align-items:center;gap:8px;padding:11px 28px 11px 0;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tk-track a:hover{color:var(--coral)}
+.tk-track b{font-size:11.5px;letter-spacing:.08em;border-radius:4px;padding:1px 7px;color:#fefefe}
+.tk-n{background:var(--coral)}.tk-e{background:var(--ink2)}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tk-in{animation:none}.tk-win{overflow-x:auto}}
+@media(max-width:600px){.tk-track a{font-size:13px;padding:9px 22px 9px 0}.tk-in{animation-duration:90s}}
+/* 總覽頁首：Logo 已在右上角，h1 與上緣留白 */
+.hero h1{margin-top:6px}
+</style>
+</head>
+<body data-home>
+<header class="hero" id="top"><div class="wrap">
+  <h1>影響力月報<br><em>與議題專案</em></h1>
+  <p>每月的月報告訴你這個月發生了什麼；議題專案頁把一件事從頭到尾串起來，附上每一份新聞稿。</p>
+</div></header>
+<div class="ticker" aria-label="蠻野近期活動與新聞"><div class="wrap"><div class="tk-win"><div class="tk-in">
+  <div class="tk-track">
+    <a href="https://www.cna.com.tw/news/aipl/202612040099.aspx" target="_blank" rel="noopener"><b class="tk-n">新聞</b>12/4 第八屆白海豚保育國際研討會 國際顧問團保育建言記者會</a>
+    <a href="https://www.ktnp.gov.tw/News_Content.aspx?n=5654361B474B8EFF&amp;sms=BF1954FACE1D31AD&amp;s=962798DEE46CE265" target="_blank" rel="noopener"><b class="tk-e">活動</b>12/11–13《野，不遠－野生動物保育祭》高雄駁二擺攤</a>
+    <a href="https://www.facebook.com/LightForGrowth/" target="_blank" rel="noopener"><b class="tk-e">活動</b>12/12 布袋音樂節擺攤</a>
+    <a href="2026-11.html#next"><b class="tk-e">活動</b>12/15 協和電廠健康成本報告記者會</a>
+    <a href="https://forms.gle/CfoVP2u8Gwgi9mii7" target="_blank" rel="noopener"><b class="tk-e">活動</b>12/23 去成長講座第三場｜走向不需成長的繁榮</a>
+    <a href="https://wildatheart.org.tw/posts/2636" target="_blank" rel="noopener"><b class="tk-n">新聞</b>11/26 台灣要核災風險，還是非核家園？</a>
+    <a href="https://wildatheart.org.tw/posts/2635" target="_blank" rel="noopener"><b class="tk-n">新聞</b>11/23 大潭藻礁淤泥堆積 要求政府面對生態危機</a>
+    <a href="https://wildatheart.org.tw/posts/2633" target="_blank" rel="noopener"><b class="tk-n">新聞</b>11/18 台泥和平廠代燒垃圾案 更一審開庭記者會</a>
+  </div>
+</div></div></div></div>
+<main class="wrap">
+  <section id="issues">
+    <div class="kicker">月報</div>
+    <h2>每月行動</h2>
+    <div class="grid">
+      <a class="iss-card" href="2026-11.html"><small>2026 / 11</small><h3>海洋、部落、非核家園</h3><p>本月焦點：一盤淤泥大餐，大潭藻礁正被掩埋</p></a>
+      <a class="iss-card" href="2026-10.html"><small>2026 / 10</small><h3>法庭、海岸、教室</h3><p>本月焦點：擋下全球最大火力發電廠</p></a>
+      <a class="iss-card" href="2026-09.html"><small>2026 / 09</small><h3>白海豚、農地、草鴞</h3><p>本月焦點：環團提告環境部，聲請南填方區停工</p></a>
+      <a class="iss-card" href="2026-08.html"><small>2026 / 08</small><h3>法庭、交通部前、潮間帶</h3><p>本月焦點：三接海岸利用許可，撤銷確定</p></a>
+      <a class="iss-card" href="2026-07.html"><small>2026 / 07</small><h3>台中港、橋頭糖廠、西海岸</h3><p>本月焦點：南填方區，應環評而未環評</p></a>
+      <a class="iss-card" href="2026-06.html"><small>2026 / 06</small><h3>風機、森林、台中港</h3><p>本月焦點：先有安全，再談能源</p></a>
+      <a class="iss-card" href="2026-05.html"><small>2026 / 05</small><h3>非核週年、新市鎮、南科沙崙</h3><p>本月焦點：零核電滿週年</p></a>
+      <a class="iss-card" href="2026-04.html"><small>2026 / 04</small><h3>四接、核三、媽祖遶境</h3><p>本月焦點：搶救化石氣威脅的海洋保育區</p></a>
+      <a class="iss-card" href="2026-03.html"><small>2026 / 03</small><h3>基隆、南澳、西海岸</h3><p>本月焦點：先除役，後整治</p></a>
+      <a class="iss-card" href="2026-02.html"><small>2026 / 02</small><h3>濕地、礦場、台中港</h3><p>本月焦點：等了十年的國際級濕地</p></a>
+      <a class="iss-card" href="2026-01.html"><small>2026 / 01</small><h3>藻礁、白海豚、非核家園</h3><p>本月焦點：三接霸凌，藻礁哀鳴</p></a>
+
+    </div>
+  </section>
+  <section id="archive">
+    <div class="kicker">歷年年報</div>
+    <h2>往年的行動紀錄</h2>
+    <div class="yrbar"><button id="yrPrev" aria-label="較新的年份">‹</button><div class="yrs" id="yrs"></div><button id="yrNext" aria-label="較舊的年份">›</button></div>
+    <div class="yr-panel" id="yrPanel"></div>
+  </section>
+  <section id="projects">
+    <div class="kicker">議題專案</div>
+    <h2>這些事，我們一直盯著</h2>
+    <div class="grid">
+      <a class="pj-card th-ocean" href="projects/dolphin.html"><span class="thchip">海洋生態</span><h3>守護台灣白海豚</h3><p>從 2003 年發現、正名、劃設重要棲息環境，到法院肯認可為白海豚提告。</p><span class="st">台中港南填方區訴訟進行中</span></a>
+      <a class="pj-card th-ocean" href="projects/reef.html"><span class="thchip">海洋生態</span><h3>守護藻礁・反三接</h3><p>18 座暫置沉箱擾動海流，淤泥覆蓋柴山多杯孔珊瑚。</p><span class="st">海岸利用許可撤銷確定；南防波堤聲請停止執行中</span></a>
+      <a class="pj-card th-energy" href="projects/taichung-power.html"><span class="thchip">能源轉型正義</span><h3>監督中火擴建</h3><p>燃氣 8,100MW，足以成為全球最大火力發電廠。</p><span class="st win">勝訴：燃氣二期環評結論被撤銷</span></a>
+      <a class="pj-card th-indig" href="projects/tcc-hoping.html"><span class="thchip">原住民族權益</span><h3>台泥和平廠代燒垃圾（德卡倫案）</h3><p>一橋之隔的部落，六年多來等不到真正的諮商同意。</p><span class="st">更一審進行中</span></a>
+      <a class="pj-card th-indig" href="projects/mining.html"><span class="thchip">原住民族權益</span><h3>礦業法修法・還我土地</h3><p>從「反亞泥‧還我土地」到修法三讀，追蹤每座礦場是否真的問過部落。</p><span class="st">24 礦仍未完成補辦諮商同意</span></a>
+      <a class="pj-card th-energy" href="projects/nuclear.html"><span class="thchip">能源轉型正義</span><h3>非核家園・核電公投</h3><p>八年來第四次核能公投，我們一路破解核電謠言。</p><span class="st">公投通過，持續監督核安與核廢</span></a>
+      <a class="pj-card th-energy" href="projects/kehe.html"><span class="thchip">能源轉型正義</span><h3>協和電廠・反協和四接</h3><p>土污整治場址還沒整治，台電就想先拆後建四接。</p><span class="st">四接停止執行聲請與本案訴訟進行中</span></a>
+      <a class="pj-card th-energy" href="projects/onshore-wind.html"><span class="thchip">能源轉型正義</span><h3>陸域風機・能源轉型不犧牲地方</h3><p>二十多年來沒有安全距離、健康評估與救災制度。</p><span class="st">持續監督石門、彰化等風機環評</span></a>
+      <a class="pj-card th-land" href="projects/shalun.html"><span class="thchip">國土山林</span><h3>南科沙崙園區・拒水電怪獸</h3><p>用電 2.7 GW、每天用水 31.2 萬噸，補償地 99% 是人工林。</p><span class="st">二階環評範疇界定中</span></a>
+      <a class="pj-card th-land" href="projects/erlin.html"><span class="thchip">國土山林</span><h3>二林精機・守住台糖農地</h3><p>352 公頃農地、拖了 12 年的「發霉環評」。</p><span class="st">環評大會決議補正後再審</span></a>
+      <a class="pj-card th-land" href="projects/qiaotou.html"><span class="thchip">國土山林</span><h3>守護森林與都市林</h3><p>高雄橋頭糖廠百頃森林、台北陽明山保變住，各地的森林一起守。</p><span class="st">橋頭案持續監督；住 6-6 爭取回復保護區</span></a>
+      <a class="pj-card th-wild" href="projects/wildlife.html"><span class="thchip">野生動物</span><h3>野生動物・遊蕩犬貓管理</h3><p>從淺山到都市公園，野生動物就在身邊。犬貓是外來入侵種，應回到有人負責的體系。</p><span class="st">推動生態熱區禁餵與餵食者負責</span></a>
+      <a class="pj-card th-degrowth" href="projects/degrowth.html"><span class="thchip">去成長</span><h3>拯救環境的去成長</h3><p>再生能源追不上用電成長：從源頭減量，走向適足與平等。</p><span class="st">第三場講座 12/23 報名中</span></a>
+    </div>
+  </section>
+  <div class="act"><h2>讓每一份努力都被看見</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">支持蠻野 <svg class="hrt" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a></div></div>
+  <footer>資料來源：台灣蠻野心足生態協會官網新聞稿、協會 2026 年工作成果統計。</footer>
+</main>
+<script>window.FTOC=[["#top","總覽"],["#issues","月報"],["#archive","歷年年報"],["#projects","議題專案"]];</script>
+<script>{const t=document.querySelector(".tk-track");if(t){const c=t.cloneNode(true);c.setAttribute("aria-hidden","true");c.querySelectorAll("a").forEach(a=>a.tabIndex=-1);t.parentNode.appendChild(c)}}</script>
+<script src="assets/nav.js"></script>
+<script>
+/* 歷年年報（2026 年加入月報後，標題改回「歷年月報」）：之後年份結束時，把當年月報卡片以 issues:[[檔名,標題,焦點]...] 加到最前面 */
+const AR="https://www.wildatheart.org.tw/posts/";
+const YEARS=[
+ {y:2025,ar:AR+"2567"},
+ {y:2024,ar:AR+"2430"},
+ {y:2023,ar:AR+"2217"},
+ {y:2022,ar:AR+"1961"},
+ {y:2021,ar:AR+"1877"},
+ {y:2020,ar:AR+"1791"},
+ {y:2019,ar:AR+"1699"}
+];
+const yrs=document.getElementById('yrs'),panel=document.getElementById('yrPanel'),prev=document.getElementById('yrPrev'),next=document.getElementById('yrNext');
+let cur=0;
+yrs.innerHTML=YEARS.map((x,i)=>`<button data-i="${i}">${x.y}</button>`).join('');
+function showY(i){cur=i;const x=YEARS[i];
+  yrs.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  {const b=yrs.children[i];yrs.scrollTo({left:b.offsetLeft-yrs.offsetLeft-(yrs.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
+  prev.disabled=i===0;next.disabled=i===YEARS.length-1;
+  panel.innerHTML=x.issues?`<div class="grid">${x.issues.map(([f,t,p])=>`<a class="iss-card" href="${f}"><small>${x.y} / ${f.slice(5,7)}</small><h3>${t}</h3><p>本月焦點：${p}</p></a>`).join('')}</div>`
+   :`<div class="grid"><a class="ar-card" href="${x.ar}" target="_blank" rel="noopener"><div><small>${x.y} ・ 年報</small><h3>蠻野心足 ${x.y} 年度影響力報告</h3><p>這一年的行動成果，收錄在年度影響力報告。</p></div><b>看年報 ↗</b></a></div>`;}
+yrs.onclick=e=>{const b=e.target.closest('button');if(b)showY(+b.dataset.i)};
+prev.onclick=()=>cur>0&&showY(cur-1);
+next.onclick=()=>cur<YEARS.length-1&&showY(cur+1);
+let sx=null;
+panel.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+panel.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<50)return;dx<0?next.onclick():prev.onclick()});
+showY(0);
+</script>
