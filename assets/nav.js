@@ -123,6 +123,7 @@
   const base=new URL('../',document.currentScript.src).href,L=f=>`${base}img/logo/${f}`;
   const s=document.createElement('style');
   s.textContent=`.wlogo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.wlogo{display:block}.wlogo img{display:block;height:28px;width:auto;max-width:100%}
+.wlogo-row.has-act{align-items:flex-start}.wl-act{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.wl-act .lang{margin:0;font-size:13px;font-weight:700;line-height:1.5;padding:4.5px 12px;color:#fefefe;text-decoration:none}@media(max-width:600px){.wl-act{flex-direction:row;align-items:center}.wl-act .lang{font-size:12px;padding:3.5px 10px}}
 .wl-sup{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:999px;background:#fefefe;color:var(--coral)}.wl-sup:hover{background:var(--ink);color:#fefefe}
 .hero .wrap.wl-r{position:relative}.wl-r .wlogo-row{position:absolute;top:0;right:24px;margin:0}.wl-r .crumb{padding-right:0}@media(min-width:601px){.wl-r .topnav{padding-right:250px}}@media(max-width:900px) and (min-width:601px){.wl-r .crumb{max-width:calc(100% - 250px)}}
 @media(max-width:600px){.wlogo img{height:22px}.wl-sup{font-size:12px;padding:5px 10px}.wl-r .wlogo-row{position:static;justify-content:flex-end;margin:0 0 18px}.wl-r .crumb{padding-right:0;row-gap:8px}.wl-r .topnav{row-gap:10px;line-height:1.9}}
@@ -141,7 +142,7 @@
 .site-ft .cp{max-width:1080px;margin:28px auto 0;padding:16px 24px 0;border-top:1px solid rgba(254,254,254,.3);font-size:12.5px;opacity:.85}
 body[class*="th-"] .site-ft{background:var(--th)}
 body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
-@media(max-width:820px){.site-ft .in{grid-template-columns:1fr}}
+@media(max-width:820px){.site-ft .in{grid-template-columns:1fr}.site-ft .lg{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:16px;max-width:none}.site-ft .lg>a{align-self:auto;flex:0 1 230px;min-width:0}.site-ft .lg .badge{flex:none;margin:0;padding:0}.site-ft .lg .badge img{height:52px}}
 @media print{.site-ft .sns{display:none}}`;
   document.head.appendChild(s);
   const I=d=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -164,7 +165,10 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
   // 頁首 Logo
   const hw=document.querySelector('.hero .wrap');
   if(hw&&hw.querySelector(".crumb,.topnav,a.home"))hw.classList.add("wl-r");
-  if(hw&&!hw.querySelector('.wlogo'))hw.insertAdjacentHTML("afterbegin",`<div class="wlogo-row"><a class="wlogo" href="https://www.wildatheart.org.tw/" target="_blank" rel="noopener"><img src="${L(document.body.className.includes("th-")?"logo-black-text.png":"logo-white-text.png")}" alt="${ORG}" onerror="this.parentNode.remove()"></a>${document.body.dataset.home!==undefined?`<a class="wl-sup" href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">${W.sup} <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a>`:""}</div>`);
+  if(hw&&!hw.querySelector('.wlogo'))hw.insertAdjacentHTML("afterbegin",`<div class="wlogo-row"><a class="wlogo" href="https://www.wildatheart.org.tw/" target="_blank" rel="noopener"><img src="${L(document.body.className.includes("th-")?"logo-black-text.png":"logo-white-text.png")}" alt="${ORG}" onerror="this.parentNode.remove()"></a>${document.body.dataset.home!==undefined?`<div class="wl-act"><a class="wl-sup" href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">${W.sup}</a></div>`:""}</div>`);
+  // 首頁：語言切換移到「支持蠻野」旁（電腦在下方、手機在右邊）
+  const wa=hw&&hw.querySelector('.wl-act'),lg=document.querySelector('.mnav .lang');
+  if(wa&&lg){wa.appendChild(lg);wa.parentNode.classList.add('has-act')}
   // 頁尾
   const ft=document.createElement('footer');ft.className='site-ft';ft.id='contact';
   ft.innerHTML=`<div class="in">

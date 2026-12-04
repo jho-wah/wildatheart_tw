@@ -2,7 +2,7 @@
 (function(){
 const M=window.M, m=M.m, $=s=>document.querySelector(s);
 const CN=["","一","二","三","四","五","六","七","八","九","十","十一","十二"];
-const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物",degrowth:"去成長"};
+const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物保育",degrowth:"去成長"};
 const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
 const prl=(id,l)=>id?`<a class="pr" href="${POST(id)}" target="_blank" rel="noopener">${l||(/^https?:/.test(id)?'報導':'新聞稿')} ↗</a>`:'';
 const pjl=p=>p?`<a class="pj" href="projects/${p}.html">專案 →</a>`:'';
@@ -111,7 +111,7 @@ document.body.innerHTML=`
   <div class="kicker">議題追蹤看板</div>
   <h2>這個月，這些事有進展</h2>
   <p class="lede">蠻野長期追蹤的議題與案件，以及它們目前走到哪一步。</p>
-  <div class="themes"><span class="th-land"><i></i>國土山林</span><span class="th-ocean"><i></i>海洋生態</span><span class="th-energy"><i></i>能源轉型正義</span><span class="th-indig"><i></i>原住民族權益</span><span class="th-wild"><i></i>野生動物</span><span class="th-degrowth"><i></i>去成長</span><span></span></div>
+  <div class="themes"><span class="th-land"><i></i>國土山林</span><span class="th-ocean"><i></i>海洋生態</span><span class="th-energy"><i></i>能源轉型正義</span><span class="th-indig"><i></i>原住民族權益</span><span class="th-wild"><i></i>野生動物保育</span><span class="th-degrowth"><i></i>去成長</span><span></span></div>
   <div class="tracks">${TR.map(({P,n})=>`<div class="track th-${P._th}"><span class="thchip">${THN[P._th]}</span><h3>${P.title}${P.win?'<span class="tag win">勝訴</span>':''}</h3><div class="why">${P.now?'目前：'+P.now:''}</div>
     ${P.stages?`<div class="bar" style="grid-template-columns:repeat(${P.stages.length},1fr)">${P.stages.map((s,i)=>`<div class="${i<P.stage?'done':i===P.stage?'now':''}"></div>`).join('')}</div>
     <div class="barlab" style="grid-template-columns:repeat(${P.stages.length},1fr)">${P.stages.map(s=>`<span>${s}</span>`).join('')}</div>`:''}

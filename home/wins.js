@@ -6,6 +6,7 @@ window.WCOLS=[
  ["energy","能源轉型正義","Just Energy Transition"],
  ["degrowth","永續循環經濟","Circular Economy"],
  ["indig","原住民族權益","Indigenous Rights"],
+ ["wild","野生動物保育","Wildlife Conservation"],
  ["lit","公益訴訟","Public-Interest Litigation"]
 ];
 window.WINS=[
@@ -43,6 +44,11 @@ window.WINS=[
  {c:"indig",y:2023,w:1,g:"礦業法修法",t:"《礦業法》三讀，既有礦場須補辦原民諮商同意",u:"../projects/mining.html",e:["Mining Act reform","Mining Act amended: existing mines must obtain Indigenous consent"]},
  {c:"indig",y:2025,w:1,g:"台泥和平廠",t:"最高行政法院：傳統領域不限公有地",u:"https://www.cet-taiwan.org/news/202506/4704",e:["TCC Hoping Plant","Supreme Administrative Court: traditional territory is not limited to public land"]},
  {c:"indig",y:2026,w:0,g:"礦業法修法",t:"監督 24 礦補辦諮商同意",u:"../projects/mining.html",e:["Mining Act reform","Monitoring 24 mines still seeking consent"]},
+
+ {c:"wild",y:2023,w:1,g:"遊蕩犬貓",t:"三項遊蕩動物建言獲全國 NGOs 環境會議列管",u:"https://www.wildatheart.org.tw/posts/2563",e:["Free-roaming dogs and cats","Our three proposals on free-roaming animals are adopted for follow-up by the National NGOs Environmental Conference"]},
+ {c:"wild",y:2025,w:0,g:"遊蕩犬貓",t:"「反對毀林建收容」聯合聲明",u:"https://www.wildatheart.org.tw/posts/2500",e:["Free-roaming dogs and cats","Joint statement opposing clearing forest to build animal shelters"]},
+ {c:"wild",y:2026,w:0,g:"遊蕩犬貓",t:"反對「餵食免責論」，要求農業部說清楚誰負責",u:"https://www.wildatheart.org.tw/posts/2560",e:["Free-roaming dogs and cats","We oppose exempting feeders from responsibility and ask the Ministry of Agriculture who is accountable"]},
+ {c:"wild",y:2026,w:0,g:"遊蕩犬貓",t:"記者會：小穿山甲過半數來不及長大，遭遊蕩犬殺",u:"https://www.wildatheart.org.tw/posts/2599",e:["Free-roaming dogs and cats","Press conference: over half of young pangolins are killed by free-roaming dogs"]},
 
  {c:"lit",y:2010,w:1,g:"中科三期",t:"95 年環評撤銷確定，台灣第一件居民撤銷環評勝訴",u:"https://erf.org.tw/20230224p/",e:["Central Taiwan Science Park III","Taiwan’s first final ruling in which residents overturned an EIA approval"]},
  {c:"lit",y:2014,w:1,g:"中科三期",t:"訴訟上和解，促成環境權保障基金會設立",u:"https://www.wildatheart.org.tw/posts/908",e:["Central Taiwan Science Park III","Court settlement leads to the founding of the Environmental Rights Foundation"]},

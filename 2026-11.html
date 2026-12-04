@@ -299,7 +299,7 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   <div class="kicker">議題追蹤看板 ・ 每月更新</div>
   <h2>這些事，我們一直盯著</h2>
   <p class="lede">它們不一定每個月都上新聞，但每個月都有進展。</p>
-  <div class="themes"><span class="th-land"><i></i>國土山林</span><span class="th-ocean"><i></i>海洋生態</span><span class="th-energy"><i></i>能源轉型正義</span><span class="th-indig"><i></i>原住民族權益</span><span class="th-wild"><i></i>野生動物</span><span class="th-degrowth"><i></i>去成長</span><span></span></div>
+  <div class="themes"><span class="th-land"><i></i>國土山林</span><span class="th-ocean"><i></i>海洋生態</span><span class="th-energy"><i></i>能源轉型正義</span><span class="th-indig"><i></i>原住民族權益</span><span class="th-wild"><i></i>野生動物保育</span><span class="th-degrowth"><i></i>去成長</span><span></span></div>
   <div class="tracks" id="trackList"></div>
 </section>
 
@@ -367,7 +367,7 @@ document.querySelectorAll('.step').forEach(s=>sio.observe(s));
 
 /* ---------- 議題追蹤 ---------- */
 const STAGES=["倡議","審查","訴訟","判決"];
-const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物",degrowth:"去成長"};
+const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物保育",degrowth:"去成長"};
 const TRACKS=[
  {t:"守護台灣白海豚",th:"ocean",p:"dolphin",why:"不到 50 隻的瀕危台灣白海豚，重要棲息環境正被台中港南填方區填海造陸，還要倒入營建廢土。",stage:2,tl:[["3/6","台中港填海造陸危害白海豚"],["4/7","共同聲明｜海洋不應是土方的最終去處！","2562"],["6/16","交通部畫虛線護航 台中港開放海域變防波堤內？！","2592"],["7/1","白海豚的家還剩多少？台中港擴建工程海上踏查","2603"],["7/14","台中港白海豚棲地違法填海 南填方區應環評而未環評","2607"],["7/16","臺中港規避環評違法填海 還要倒廢土（監察院陳情）","2608"],["8/26","搶救白海豚！南填方區立即停工、補做環評","2614"],["8/31","廢土填海非解方 守護海洋迎新生","2615"],["9/16","環團提告環境部 聲請台中港南填方區停工","2621"],["10/19","通霄海管記者會：中油白海豚調查航跡竟開上陸地","2629"],["11/6","台灣西海岸破壞記者會"],["12/4","第八屆白海豚保育國際研討會：國際顧問團保育建言記者會","https://www.cna.com.tw/news/aipl/202612040099.aspx"]]},
  {t:"守護藻礁・反三接",th:"ocean",p:"reef",why:"三接蓋在大潭藻礁海域，暫置沉箱擾動海流，淤泥掩埋一級保育類柴山多杯孔珊瑚。",stage:3,tl:[["1/15","【三接霸凌 藻礁哀鳴】記者會","2518"],["8/20","最高行政法院判決撤銷三接 95.4 公頃海岸利用許可確定","2613"],["9/3","三接海岸利用許可判決撤銷確定記者會","2616"],["10/6","聲請停止執行三接「南防波堤」記者會","2625"],["11/10","請經濟部吃淤泥大餐","2630"],["11/23","大潭藻礁淤泥堆積 要求政府面對生態危機","2635"]]},

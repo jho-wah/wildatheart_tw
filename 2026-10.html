@@ -295,7 +295,7 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   <div class="kicker">議題追蹤看板 ・ 每月更新</div>
   <h2>這些事，我們一直盯著</h2>
   <p class="lede">它們不一定每個月都上新聞，但每個月都有進展。</p>
-  <div class="themes"><span class="th-land"><i></i>國土山林</span><span class="th-ocean"><i></i>海洋生態</span><span class="th-energy"><i></i>能源轉型正義</span><span class="th-indig"><i></i>原住民族權益</span><span class="th-wild"><i></i>野生動物</span><span class="th-degrowth"><i></i>去成長</span><span></span></div>
+  <div class="themes"><span class="th-land"><i></i>國土山林</span><span class="th-ocean"><i></i>海洋生態</span><span class="th-energy"><i></i>能源轉型正義</span><span class="th-indig"><i></i>原住民族權益</span><span class="th-wild"><i></i>野生動物保育</span><span class="th-degrowth"><i></i>去成長</span><span></span></div>
   <div class="tracks" id="trackList"></div>
 </section>
 
@@ -380,7 +380,7 @@ document.querySelectorAll('.step').forEach(s=>sio.observe(s));
 
 /* ---------- 議題追蹤 ---------- */
 const STAGES=["倡議","審查","訴訟","判決"];
-const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物",degrowth:"去成長"};
+const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物保育",degrowth:"去成長"};
 const TRACKS=[
  {t:"監督中火擴建",th:"energy",p:"taichung-power",why:"燃氣二期若通過，中火將成為全球最大火力發電廠，且 6 座燃煤機組仍將備用。",stage:4,done:"勝訴",tl:[["3/4、5/6","開庭"],["8/6","言詞辯論庭"],["10/8","地方居民成功撤銷全球最大火力發電廠環評許可","2626"]]},
  {t:"守護藻礁・反三接",th:"ocean",p:"reef",why:"三接蓋在大潭藻礁海域，暫置沉箱擾動海流，淤泥掩埋一級保育類柴山多杯孔珊瑚。",stage:3,tl:[["1/15","【三接霸凌 藻礁哀鳴】記者會","2518"],["8/20","最高行政法院判決撤銷三接 95.4 公頃海岸利用許可確定","2613"],["9/3","三接海岸利用許可判決撤銷確定記者會","2616"],["10/6","聲請停止執行三接「南防波堤」記者會","2625"],["10/19","通霄海域七條海管！化整為零 不做政策環評？","2629"],["10/20","三接區港海岸利用許可開庭"],["10/29","大潭藻礁現勘"]]},

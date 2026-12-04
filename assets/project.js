@@ -31,7 +31,7 @@ const PROJECTS=[
  {id:"degrowth",th:"degrowth",t:"拯救環境的去成長"}
 ];
 const ISSUES={"2026-01":"一月號","2026-02":"二月號","2026-03":"三月號","2026-04":"四月號","2026-05":"五月號","2026-06":"六月號","2026-07":"七月號","2026-08":"八月號","2026-09":"九月號","2026-10":"十月號","2026-11":"十一月號"};
-const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物",degrowth:"去成長"};
+const THN={land:"國土山林",ocean:"海洋生態",energy:"能源轉型正義",indig:"原住民族權益",wild:"野生動物保育",degrowth:"去成長"};
 const POST=id=>/^https?:/.test(id)?id:`https://wildatheart.org.tw/posts/${id}`;
 (function(){
   const P=window.P,$=s=>document.querySelector(s);
