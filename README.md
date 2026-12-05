@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/35918066/README.md)
 # 蠻野心足 影響力月報與議題專案
 
 台灣蠻野心足生態協會的月報與議題專案網站。這份檔案記錄網站的寫作規則、設計規範與更新流程，接手維護的人（或 AI 助理）請先讀完再動手。
@@ -129,9 +130,13 @@ img/<資料夾>/           圖片；懶人包依序命名 1.jpg、2.jpg…
 
 ## 六、部署
 
-- **GitHub**：整個資料夾即為 repository 根目錄。
-- **Netlify**：連結此 repository，設定已寫在 `netlify.toml`。推送後自動部署。
-- 沒連 GitHub 時，也可以把資料夾直接拖到 Netlify 部署。
+- **GitHub Pages（主要）**：整個資料夾即為 repository 根目錄。
+  - 部署設定在 `.github/workflows/deploy.yml`：每次上傳到 main，會先執行 `tools/build-pj.sh` 合併議題資料，再發布網站。
+  - repository 的 Settings → Pages → Source 要設為「GitHub Actions」。
+  - 部署進度在 Actions 分頁查看；綠色勾勾代表已上線。
+- **Netlify（備用）**：設定寫在 `netlify.toml`，不再使用時可以保留不動。
+- 每月更新：開新對話時，先請 AI 助理讀這份 README，再依第五節流程新增。
+- 月報 10、11 月號是手寫 HTML，保留原樣不轉換（轉換會改到已發布的數字與行程）。12 月號起一律用 `assets/monthly.js` 的資料格式，焦點互動圖另寫 `assets/widget-XX.js`。
 
 ## 七、待確認事項
 
