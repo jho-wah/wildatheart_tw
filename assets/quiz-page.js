@@ -911,7 +911,7 @@
   const handleShareSet=async catId=>{
     const meta=metaMap[catId];
     const url=buildShareUrl(catId);
-    const shareText=`我在台灣蠻野心足生態協會「議題猜猜看」挑戰【${meta.name}】，用這個連結挑戰同一組 10 題！\n${url}`;
+    const shareText=`我在台灣蠻野心足生態協會「議題猜猜看」挑戰【${meta.name}】，用這個連結挑戰同一組 10 題！`;
     if(navigator.share){
       try{
         await navigator.share({title:`議題猜猜看｜${meta.name}`,text:shareText,url});
