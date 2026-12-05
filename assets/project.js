@@ -98,7 +98,7 @@ ${P.asks?`
   <section>
     <div class="kicker">我們的訴求</div>
     <h2>${P.askTitle}</h2>
-    <ol class="asks">${P.asks.map(a=>`<li>${a}</li>`).join('')}</ol>
+    ${typeof P.asks[0]==='object'?`<div class="homes ask-cards">${P.asks.map((a,i)=>`<div class="homec">${a.img||''}<div class="ask-k">0${i+1}</div><h3>${a.h}</h3><p>${a.p}</p></div>`).join('')}</div>`:`<ol class="asks">${P.asks.map(a=>`<li>${a}</li>`).join('')}</ol>`}
     <div class="src">出處：${P.askSrc.map(([t,id])=>`<a href="${POST(id)}" target="_blank" rel="noopener">${t}</a>`).join('、')}</div>
   </section>`:''}
 

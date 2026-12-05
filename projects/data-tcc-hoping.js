@@ -11,6 +11,62 @@ window.P={
   {n:"6",u:"年多",l:"部落等待真正的諮商同意"},
   {n:"9",u:"個",l:"11.18 共同連署的團體"}
  ],
+ milestone:{
+  k:"重要判決・2025.06",
+  h:"最高行政法院 112 年度上字第 487 號判決：傳統領域不區分公、私有土地",
+  p:"最高行政法院明確指出，原住民族於傳統領域之既有管轄權與《原基法》第 21 條諮商同意權，不應以土地屬於公有或私有加以切割；廢棄原審判決並發回台北高等行政法院更一審審理。然而原民會至今仍未修正《劃設辦法》，德卡倫與克尼布部落持續在司法與政策現場要求實質檢視。",
+  links:[
+   ["最高行政法院判決報導（中央社）","https://www.cna.com.tw/news/asoc/202506250392.aspx"],
+   ["更一審開庭記者會（蠻野）","https://www.wildatheart.org.tw/posts/2633"],
+   ["諮商同意辦法修法建言（蠻野）","https://www.wildatheart.org.tw/posts/2458"],
+   ["台泥和平廠爭議報導（公視新聞）","https://news.pts.org.tw/article/836336"]
+  ]
+ },
+ home:{
+  id:"fpic",
+  nav:"什麼是諮商同意",
+  kicker:"制度解說",
+  title:"什麼是原住民族「諮商同意權（FPIC）」？",
+  lede:"源自聯合國《原住民族權利宣言》（UNDRIP）與我國《原住民族基本法》第 21 條：凡在原住民族土地、部落及其周邊一定範圍內從事開發或資源利用，應在計畫動工與處分做成前，向部落提供完整、可理解的資訊並取得自主集體同意。",
+  items:[
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="在開發動工與處分前，先由部落圍坐閱覽完整資訊並自主討論"><rect width="160" height="80" fill="#f7e8df"/><line x1="16" y1="22" x2="144" y2="22" stroke="#d88a68" stroke-width="2" stroke-dasharray="3 3"/><circle cx="34" cy="22" r="5" fill="#a24c27"/><text x="34" y="13" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">充分知情</text><circle cx="80" cy="22" r="5" fill="#a24c27"/><text x="80" y="13" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">事前討論</text><circle cx="126" cy="22" r="5" fill="#d88a68"/><text x="126" y="13" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">開發審查</text><ellipse cx="80" cy="63" rx="42" ry="8" fill="#fefefe" stroke="#a24c27" stroke-width="1.3"/><rect x="64" y="57" width="32" height="10" rx="2" fill="#f7e8df" stroke="#a24c27" stroke-width="1"/><g fill="#a24c27"><circle cx="44" cy="49" r="5.5"/><circle cx="66" cy="45" r="5.5"/><circle cx="94" cy="45" r="5.5"/><circle cx="116" cy="49" r="5.5"/></g></svg>`,
+    h:"自由、事前且知情（Free, Prior, Informed）",
+    p:"「事前」是指在環評或開發許可核發之前，而非工程既成事實後才補辦說明；「知情」要求開發單位提供對等、白話且包含健康與環境風險評估的完整資料，不得以專業術語或資訊碎片化敷衍程序。",
+    s:[
+     ["蠻野諮商同意辦法修法建言","https://www.wildatheart.org.tw/posts/2458"],
+     ["博碩士論文・原民傳統領域與開發衝突研究（陳姿聿，2022）","https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22110MCU00653005%22.&searchmode=basic"]
+    ]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="山脈與沖積扇相連的傳統領域不應依公有或私有地界切割"><rect width="160" height="80" fill="#f7e8df"/><path d="M0 80V44L34 20L66 42L98 22L134 40L160 30V80Z" fill="#d88a68"/><path d="M12 66C48 54 112 54 148 66" fill="none" stroke="#fefefe" stroke-width="2"/><line x1="80" y1="26" x2="80" y2="74" stroke="#a24c27" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="80" cy="50" r="10" fill="#fefefe" stroke="#a24c27" stroke-width="1.6"/><path d="M75 45L85 55M85 45L75 55" stroke="#a24c27" stroke-width="1.8"/><text x="44" y="74" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">私有地</text><text x="116" y="74" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">公有地</text></svg>`,
+    h:"傳統領域不區分公、私有土地",
+    p:"過去《劃設辦法》將傳統領域限於公有地，使工廠周邊私有地開發得以繞過部落。最高行政法院 112 上 487 號判決已確認，環境衝擊與部落生活範圍並不會在公私地界線前停下，傳統領域涵蓋整體既有文化與生活空間。",
+    s:[
+     ["中央社・112 上 487 號判決報導","https://www.cna.com.tw/news/asoc/202506250392.aspx"],
+     ["報導者・環境與原住民族權益報導","https://www.twreporter.org/"]
+    ]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="水泥窯與氣化爐代燒生活垃圾帶來新增污染類型，應重新辦理環評與諮商"><rect width="160" height="80" fill="#f7e8df"/><rect x="24" y="34" width="22" height="36" rx="2" fill="#d88a68"/><rect x="52" y="26" width="20" height="44" rx="2" fill="#a24c27"/><path d="M56 20C58 14 66 14 68 20" fill="none" stroke="#a24c27" stroke-width="1.5"/><path d="M84 48H100" stroke="#a24c27" stroke-width="2"/><path d="M95 43L102 48L95 53" fill="none" stroke="#a24c27" stroke-width="1.8"/><rect x="110" y="30" width="28" height="40" rx="3" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="124" y="47" font-size="9" font-weight="700" fill="#a24c27" text-anchor="middle">新污染</text><text x="124" y="60" font-size="8.5" fill="#5c2713" text-anchor="middle">重辦環評</text></svg>`,
+    h:"變更性質與風險時，應重辦環評與諮商",
+    p:"台泥和平廠從採礦製水泥轉為以氣化爐搭配水泥窯代燒每日 150 公噸以上生活垃圾，增加戴奧辛與揮發性有機物等未知風險，與最初設廠核准的污染類型不同，不能只靠「環差」過關而免除部落的再同意。",
+    s:[
+     ["公視新聞・台泥和平廠爭議報導","https://news.pts.org.tw/article/836336"],
+     ["蠻野・要求重辦環評起訴新聞稿","https://www.wildatheart.org.tw/posts/1822"]
+    ]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="部落主體與對等協商的天平與守護之眼"><rect width="160" height="80" fill="#f7e8df"/><polygon points="80,14 114,34 80,54 46,34" fill="#fefefe" stroke="#a24c27" stroke-width="1.8"/><polygon points="80,22 98,34 80,46 62,34" fill="#d88a68"/><circle cx="80" cy="34" r="5" fill="#a24c27"/><line x1="28" y1="66" x2="132" y2="66" stroke="#a24c27" stroke-width="1.6"/><circle cx="36" cy="66" r="3" fill="#a24c27"/><circle cx="80" cy="66" r="3" fill="#a24c27"/><circle cx="124" cy="66" r="3" fill="#a24c27"/></svg>`,
+    h:"尊重部落自主決議與對等對話",
+    p:"諮商同意的本質是讓部落族人依自身文化脈絡與部落會議機制決定「同意、附條件同意或不同意」，並保有拒絕權與利益分享空間，而非由開發商主導宣傳或簡化為出席簽到。",
+    s:[
+     ["蠻野・更一審開庭記者會訴求","https://www.wildatheart.org.tw/posts/2633"],
+     ["博碩士論文・原住民族土地共管與程序探討（張哲源，2018）","https://ndltd.ncl.edu.tw/"]
+    ]
+   }
+  ]
+ },
  stages:["發現代燒","環差通過","提起訴訟","更一審"],stage:3,
  askTitle:"重新環評，落實諮商同意",
  asks:[
@@ -36,21 +92,26 @@ window.P={
   {d:"2026/11/18",k:"記者會",big:1,t:"台泥和平廠代燒垃圾案 更一審開庭記者會",p:"克尼布、德卡倫部落族人與民間團體在台北高等行政法院前召開記者會，9 個團體共同連署。",pr:"2633"},
   {d:"2026/11",k:"推廣",t:"政大 podcast 採訪：台泥諮商同意議題"}
  ],
- blocks:[{id:"walk",nav:"走讀澳花",kicker:"走讀",title:"走進德卡倫與澳花",lede:"從 4 月的兩天一夜田野訪談，到 11 月的議題走讀，我們帶人走進部落，認識和平的產業與澳花的生活。",layout:"walk",more:{t:"看完整走讀紀實與全圖",u:"aohua-walk.html"},walks:[
+ blocks:[{id:"walk",nav:"走讀澳花",kicker:"走讀",title:"走進德卡倫與澳花",lede:"從 4 月與海外留學機構 CET Taiwan 合辦的兩天一夜田野訪談，到 11 月蠻野自主帶領的議題走讀，我們搭火車來到和平與澳花，看見部落歷史、工業現場與循環實踐。",layout:"walk",more:{t:"看完整走讀紀實與全圖",u:"aohua-walk.html"},walks:[
   {d:"2026.04.17–18",t:"CET 澳花議題兩天一夜田野訪談團",items:[
-   {f:"2604-1.jpg",c:"德卡倫部落導覽"},
-   {f:"2604-tcc.jpg",c:"距離部落約三公里的台泥和平廠"},
-   {f:"2604-3.jpg",c:"台泥和平廠即時監測看板"},
+   {f:"04-7768.jpg",c:"德卡倫部落的傳領與歷史"},
+   {f:"04-7779.jpg",c:"水泥窯"},
+   {f:"04-7805.jpg",c:"台泥即時監測系統看板"},
    {f:"2604-4.jpg",c:"緊鄰和平電廠與台泥廠的礫石灘"},
-   {f:"2604-2.jpg",c:"傳統射箭體驗"}]},
+   {f:"04-7786.jpg",c:"諮商同意與 112 上 487 號判決脈絡"},
+   {f:"04-7927.jpg",c:"狩獵自主管理與射箭體驗"},
+   {f:"04-7952.jpg",c:"藤編體驗與部落歷史介紹"},
+   {f:"04-7954.jpg",c:"澳花國小老樟樹與校園景觀"}]},
   {d:"2026.11.07–08",t:"蠻野澳花議題走讀",items:[
-   {f:"2611-underpass.jpg",c:"和平車站地下穿越道"},
-   {f:"2611-1.jpg",c:"和平火車站月台"},
-   {f:"2611-2.jpg",c:"台泥運礦專用鐵道與貨運列車"},
-   {f:"2611-village.jpg",c:"澳花部落聚落街景"},
-   {f:"2611-4.jpg",c:"吾谷子部落黑水虻循環據點"},
-   {f:"2611-rice.jpg",c:"傳統香蕉飯製作體驗"},
-   {f:"2611-trail.jpg",c:"在地嚮導帶路走山徑"}]}
+   {f:"11-1007.jpg",c:"和平工業區現場講解"},
+   {f:"11-1064.jpg",c:"和平村和中吾谷子部落黑水虻循環據點"},
+   {f:"11-1097.jpg",c:"部落殺豬與傳統分享文化"},
+   {f:"11-1104.jpg",c:"傳統香蕉飯體驗"},
+   {f:"11-1225.jpg",c:"和平車站地下穿越道"},
+   {f:"11-1227.jpg",c:"和平車站月台"},
+   {f:"11-1229.jpg",c:"遠眺和平車站本體與工業運輸動線"},
+   {f:"11-1230.jpg",c:"台泥運礦專用鐵道與貨運列車"}]}
  ]}],
+ extraSrc:"中央社、公視新聞、報導者及臺灣博碩士論文研究",
  cta:"讓部落的聲音被聽見"
 };

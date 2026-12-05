@@ -18,13 +18,14 @@ section{padding:44px 0 12px}
 h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,32px);margin:6px 0 10px;line-height:1.25;font-weight:900}
 .lede{color:var(--ink2);max-width:none}
 
-.hero{background:var(--ink);color:var(--salt);padding:28px 0 52px}
-.crumb{font-size:13px;opacity:.8;display:flex;gap:14px;flex-wrap:wrap}
-.crumb a{text-decoration:none;border-bottom:1px solid rgba(254,254,254,.4)}
-.hero .issue{font-size:13px;letter-spacing:.3em;opacity:.75;margin-top:34px}
-.hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,60px);margin:8px 0 10px;line-height:1.12;font-weight:900}
+.hero{background:var(--ink);color:var(--salt);padding:22px 0 46px}
+.crumb{font-size:13px;opacity:.82;display:flex;gap:8px 16px;flex-wrap:wrap}
+.crumb a{text-decoration:none;border-bottom:1px solid rgba(254,254,254,.35)}
+.crumb a:hover{border-bottom-color:currentColor;opacity:1}
+.hero .issue{display:inline-block;font-size:13px;letter-spacing:.2em;opacity:.78;margin-top:20px}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,5.6vw,56px);margin:10px 0 12px;line-height:1.14;font-weight:900;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--coral)}
-.hero p{max-width:620px;opacity:.9;margin:0}
+.hero p{max-width:64ch;opacity:.92;margin:0;line-height:1.75}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(254,254,254,.12);border-radius:999px;padding:6px 14px;font-size:13.5px}
 .status i{width:9px;height:9px;border-radius:50%;background:var(--coral);animation:pulse 1.6s infinite}
 .status.win i{background:var(--thp);animation:none}
@@ -114,8 +115,8 @@ body[class*="th-"] .iss{color:var(--th);border-color:var(--th)}
 body[class*="th-"] .iss:hover{background:var(--th);color:#fefefe}
 body[class*="th-"] .asks li:before{background:var(--th)}
 body[class*="th-"] .fact b{color:var(--th)}
-.hero .thchip{background:rgba(254,254,254,.18);margin-top:30px}
-.hero .thchip + .issue{margin-top:6px}
+.hero .thchip{display:inline-block;background:none!important;color:var(--th)!important;border-radius:0;padding:0;margin:20px 0 0;font-size:13.5px;font-weight:700;letter-spacing:.12em}
+.hero .thchip + .issue{margin:20px 0 0 10px}
 .status.win{background:var(--thp);color:#fefefe;font-weight:700}
 .status.win i{background:#fefefe}
 .more a{border-top:4px solid var(--th)}
@@ -136,8 +137,8 @@ body[class*="th-"] .hero{background:var(--thp)}
 body[class*="th-"] .hero,body[class*="th-"] .hero h1,body[class*="th-"] .hero p,body[class*="th-"] .hero .issue,body[class*="th-"] .crumb a{color:color-mix(in srgb,var(--th) 55%,#000)}
 body[class*="th-"] .crumb a{border-color:color-mix(in srgb,var(--th) 40%,transparent)}
 body[class*="th-"] .hero h1 em{color:var(--th)}
-body[class*="th-"] .hero .thchip{background:var(--th);color:#fefefe}
-body[class*="th-"] .status{background:rgba(254,254,254,.55)}
+body[class*="th-"] .hero .thchip{background:none;color:var(--th)}
+body[class*="th-"] .status{background:rgba(254,254,254,.62)}
 body[class*="th-"] .status i{background:var(--th)}
 .status.win{background:#fefefe;color:var(--th)}
 .status.win i{background:var(--thp)}
@@ -163,6 +164,8 @@ body[class*="th-"] .filters button.on{background:var(--thp);border-color:var(--t
 .homec p{margin:0;font-size:13.5px;line-height:1.65}
 .homec .s{margin-top:8px;font-size:12px;opacity:.8}
 .homec .s a{color:var(--th)}
+.ask-cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ask-k{font:700 12px/1 var(--sans);letter-spacing:.12em;color:var(--th);opacity:.78;margin-bottom:4px;font-variant-numeric:tabular-nums}
 .mile{margin:16px 0 0;padding:18px 20px;border-radius:14px;background:color-mix(in srgb,var(--thp) 22%,#fefefe);border:1px solid color-mix(in srgb,var(--thp) 55%,#fefefe);border-left:6px solid var(--th)}
 .mile span{font-size:12px;letter-spacing:.08em;color:var(--th)}
 .mile b{display:block;font-size:20px;margin:4px 0 6px;color:var(--th)}
@@ -250,10 +253,10 @@ body[class*="th-"] .ftoc a:hover,body[class*="th-"] .ftoc a.on{background:color-
 .dk-lb .dk-lp{left:10px;top:50%;transform:translateY(-50%)}.dk-lb .dk-ln{right:10px;top:50%;transform:translateY(-50%)}.dk-lb .dk-x{right:10px;top:10px}
 .dk-lb .dk-c{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fefefe;font-size:13px}
 @media(max-width:560px){.dk-lb{padding:56px 8px}}
-/* 頁首大綱：比照月報的膠囊按鈕，淺色頁首配主色框線，滑過時填主色 */
+/* 頁首大綱：框格按鈕 */
 .hero .hnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.hero .hnav a{border:1px solid color-mix(in srgb,var(--th,var(--ink)) 45%,transparent);color:inherit;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:13px}
-.hero .hnav a:hover{background:var(--th,var(--ink));border-color:var(--th,var(--ink));color:#fefefe}
+.hero .hnav a{border:1px solid color-mix(in srgb,currentColor 45%,transparent);color:inherit;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;opacity:.88;transition:background .15s,color .15s,border-color .15s,opacity .15s}
+.hero .hnav a:hover{background:var(--th,var(--ink));border-color:var(--th,var(--ink));color:#fefefe;opacity:1}
 @media print{.hero .hnav{display:none}}
 .terms div > svg{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 8px}
 
@@ -278,8 +281,8 @@ body[class*="th-"] .hero,body[class*="th-"] .hero h1,body[class*="th-"] .hero p,
 @media(prefers-reduced-motion:reduce){.blink{animation:none}}
 .shr{vertical-align:-2px;margin-left:2px}
 .act a{display:inline-flex;align-items:center;gap:6px}
-/* 麵包屑：年份分組的 No.00 月報連結，寬度與說明文字齊，超出時可左右捲動 */
-.crumb{align-items:baseline;max-width:620px}
+/* 麵包屑：年份分組的 No.00 月報連結，寬度不硬截斷、細線整合 */
+.crumb{align-items:baseline;max-width:none}
 .crumb .cm{flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none;position:relative}
 .crumb .cm::-webkit-scrollbar{display:none}
 .crumb .cm-in{display:inline-flex;gap:12px;white-space:nowrap;align-items:baseline}

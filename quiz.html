@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>議題猜猜看｜台灣蠻野心足生態協會</title>
+<meta name="description" content="台灣蠻野心足生態協會議題猜猜看：涵蓋綜合題、國土山林、海洋生態、能源轉型正義、原住民族權益、永續循環經濟、野生動物保育與公益訴訟八大分區，點選主題即可原地展開作答，每回隨機 10 題，完答後公佈分數與解說並附上相關報導與議題連結。">
+<link rel="stylesheet" href="assets/project.css">
+<link rel="stylesheet" href="assets/quiz-page.css">
+</head>
+<body>
+<header class="hero qz-hero" id="top"><div class="wrap">
+  <nav class="crumb">
+    <a href="home/index.html">← 回到蠻野首頁</a>
+    <a href="index.html">影響力月報與議題專案總覽</a>
+  </nav>
+  <span class="thchip">互動測驗</span><div class="issue">台灣蠻野心足生態協會 ・ 議題猜猜看</div>
+  <h1>議題猜猜看</h1>
+  <p class="qz-note">依照「議題與行動」分為八個挑戰區：點選任一主題即可在該框格內展開 10 題作答。全部完成後才揭曉分數與完整解說，也可以分享這一組題目的專屬連結，或將結果與全題組證書存成圖檔。</p>
+  <div class="hnav">
+    <a href="#pick">選擇主題並作答</a>
+    <a href="home/index.html#work">回到議題與行動</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="qz-sec" id="pick">
+    <div class="qz-hd">
+      <div>
+        <div class="kicker">八大測驗分區</div>
+        <h2>挑一個你想認識的議題</h2>
+        <p>點選任一主題即可在框格內作答；每個議題題庫皆整理自官網新聞稿、議題專案與月報紀錄。</p>
+      </div>
+    </div>
+    <div class="qz-grid" id="qzCats" role="list"></div>
+  </section>
+
+  <section class="qz-comp" id="qzComplete" hidden aria-live="polite">
+    <div class="qz-comp-head">
+      <div>
+        <div class="kicker">全題組作答完成</div>
+        <h2>太厲害啦！</h2>
+        <p class="qz-comp-lede">你對議題的關注與理解令人敬佩，歡迎分享給更多人知道～</p>
+      </div>
+      <div class="qz-comp-acts">
+        <button type="button" class="qz-btn pri" id="qzCertBtn">分享議題證書</button>
+        <span class="qz-feedback" id="qzCertStatus" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="qz-comp-body">
+      <div class="qz-radar-box">
+        <svg id="qzRadarSvg" viewBox="0 0 420 380" role="img" aria-label="七大議題能力雷達圖"></svg>
+      </div>
+      <div class="qz-comp-info">
+        <div class="qz-badge-card">
+          <span class="qz-badge-cap">專屬議題稱號</span>
+          <strong class="qz-badge-title" id="qzCompTitle">—</strong>
+          <span class="qz-badge-sub" id="qzCompSub"></span>
+        </div>
+        <div class="qz-comp-total" id="qzCompTotal"></div>
+        <ul class="qz-comp-list" id="qzCompList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="act" id="support">
+    <h2>看懂現場，也一起撐住長期行動</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">支持蠻野 <svg class="hrt" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+      <a href="home/index.html#work">看所有議題與行動 →</a>
+    </div>
+  </div>
+  <footer>題庫資料來源：台灣蠻野心足生態協會官網新聞稿、議題專案研究整理與 2026 年影響力月報紀錄。</footer>
+</main>
+
+<script src="assets/quiz-bank.js"></script>
+<script src="assets/quiz-page.js"></script>
+<script>
+window.FTOC=[["#top","頁首"],["#pick","選擇主題與作答"]];
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

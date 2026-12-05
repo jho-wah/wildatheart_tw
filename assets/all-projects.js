@@ -242,11 +242,21 @@ PJ.push({
  stages:["倡議","環評","訴訟","判決"],stage:2,
  askTitle:"先除役、後整治、放棄四接",
  asks:[
-  "反對台電以「應變必要措施計畫」偷吃步趕工開發，邊營運邊拆建物，置勞工與周邊社區於公安風險中。",
-  "基隆市政府立即補充稽查協和電廠違反廢棄物清理法的情形，並完整調查包含 3、4 號機在內的全廠土壤污染。",
-  "撤銷倉促核定的「土壤污染應變必要措施計畫」；比照桃園 RCA 案設置監督小組，公開土污資訊、納入公民監督。",
-  "除役協和 3、4 號機，停止繼續污染。",
-  "儘早放棄協和四接，把資源轉向節能、能源管理、儲能和再生能源等永續四能。"
+  {h:"拒絕邊營運邊拆的偷吃步開發",
+   p:"反對台電以「應變必要措施計畫」偷吃步趕工開發，邊營運邊拆建物，置勞工與周邊社區於公安風險中。",
+   img:`<svg viewBox="0 0 240 110" role="img" aria-label="邊營運排放廢氣邊拆除廠房的施工與社區公安風險示意圖"><rect width="240" height="110" fill="#f9f4df"/><rect y="88" width="240" height="22" fill="#e6d7a8"/><g fill="#79641d"><rect x="28" y="34" width="14" height="54"/><rect x="52" y="48" width="38" height="40"/><path d="M52 48l19-12 19 12z"/></g><path d="M35 28c6-9 18-10 26-5c9-4 18 1 22 7" fill="none" stroke="#8c7666" stroke-width="3.5" stroke-linecap="round"/><g fill="#c2a952"><rect x="96" y="60" width="26" height="28"/><path d="M96 60l13 8 13-8z" fill="#f9f4df"/></g><g stroke="#79641d" stroke-width="2" stroke-dasharray="4 3"><line x1="128" y1="22" x2="128" y2="88"/></g><g fill="#a24c27"><circle cx="152" cy="54" r="20" fill="none" stroke="#a24c27" stroke-width="3"/><line x1="138" y1="68" x2="166" y2="40" stroke="#a24c27" stroke-width="3"/></g><g fill="#572e10"><path d="M186 88V64l14-10 14 10v24z"/><rect x="195" y="74" width="10" height="14" fill="#f9f4df"/></g></svg>`},
+  {h:"全廠土污完整調查與廢清法稽查",
+   p:"基隆市政府立即補充稽查協和電廠違反廢棄物清理法的情形，並完整調查包含 3、4 號機在內的全廠土壤污染。",
+   img:`<svg viewBox="0 0 240 110" role="img" aria-label="協和電廠四座鍋爐下方廢棄物與全廠土壤污染調查示意圖"><rect width="240" height="110" fill="#f9f4df"/><rect y="58" width="240" height="52" fill="#e6d7a8"/><path d="M0 78q40-6 80 2t80-2 80 2v30H0z" fill="#cbb578"/><g fill="#79641d"><rect x="22" y="24" width="34" height="34" rx="3"/><rect x="68" y="24" width="34" height="34" rx="3"/><rect x="114" y="24" width="34" height="34" rx="3"/><rect x="160" y="24" width="34" height="34" rx="3"/></g><g fill="#fefefe" font-size="12" font-weight="700" text-anchor="middle"><text x="39" y="45">1</text><text x="85" y="45">2</text><text x="131" y="45">3</text><text x="177" y="45">4</text></g><g fill="#572e10" opacity=".82"><ellipse cx="42" cy="76" rx="14" ry="6"/><ellipse cx="86" cy="80" rx="16" ry="7"/><ellipse cx="132" cy="78" rx="14" ry="6"/><ellipse cx="176" cy="81" rx="15" ry="6"/></g><circle cx="154" cy="72" r="22" fill="none" stroke="#79641d" stroke-width="3"/><line x1="170" y1="88" x2="188" y2="103" stroke="#79641d" stroke-width="4" stroke-linecap="round"/></svg>`},
+  {h:"撤銷應變計畫、比照 RCA 公民監督與公開",
+   p:"撤銷倉促核定的「土壤污染應變必要措施計畫」；比照桃園 RCA 案設置監督小組，公開土污資訊、納入公民監督。",
+   img:`<svg viewBox="0 0 240 110" role="img" aria-label="撤銷倉促應變計畫並建立資料公開與公民監督小組示意圖"><rect width="240" height="110" fill="#f9f4df"/><rect x="22" y="20" width="56" height="70" rx="6" fill="#fefefe" stroke="#c2a952" stroke-width="2"/><g stroke="#c2a952" stroke-width="2.5" stroke-linecap="round"><line x1="33" y1="36" x2="66" y2="36"/><line x1="33" y1="48" x2="62" y2="48"/><line x1="33" y1="60" x2="58" y2="60"/></g><g stroke="#a24c27" stroke-width="3" stroke-linecap="round"><line x1="28" y1="26" x2="72" y2="82"/><line x1="72" y1="26" x2="28" y2="82"/></g><path d="M90 55h18m-5-5 6 5-6 5" fill="none" stroke="#79641d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="18" width="98" height="46" rx="6" fill="#fefefe" stroke="#79641d" stroke-width="2"/><rect x="128" y="28" width="24" height="24" rx="3" fill="#e6d7a8"/><path d="M132 45l6-8 5 5 5-7" fill="none" stroke="#79641d" stroke-width="2" stroke-linecap="round"/><g stroke="#79641d" stroke-width="2" stroke-linecap="round"><line x1="160" y1="32" x2="204" y2="32"/><line x1="160" y1="42" x2="196" y2="42"/><line x1="160" y1="52" x2="188" y2="52"/></g><g fill="#79641d"><circle cx="136" cy="78" r="6"/><path d="M126 96c1-8 19-8 20 0z"/><circle cx="167" cy="76" r="6.5"/><path d="M156 96c1-9 21-9 22 0z"/><circle cx="198" cy="78" r="6"/><path d="M188 96c1-8 19-8 20 0z"/></g></svg>`},
+  {h:"除役協和 3、4 號機，停止污染",
+   p:"除役協和 3、4 號機，停止繼續污染。",
+   img:`<svg viewBox="0 0 240 110" role="img" aria-label="協和 3 與 4 號燃油機組停機除役、煙囪停止排煙示意圖"><rect width="240" height="110" fill="#f9f4df"/><rect y="86" width="240" height="24" fill="#e6d7a8"/><g fill="#c2a952"><rect x="42" y="26" width="12" height="60"/><rect x="86" y="26" width="12" height="60"/><rect x="34" y="54" width="84" height="32" rx="3"/></g><g fill="#79641d" font-size="13" font-weight="700" text-anchor="middle"><text x="58" y="75">3</text><text x="92" y="75">4</text></g><g stroke="#79641d" stroke-width="2.2" stroke-linecap="round"><line x1="40" y1="18" x2="56" y2="18"/><line x1="84" y1="18" x2="100" y2="18"/></g><g transform="translate(152 34)"><circle cx="24" cy="24" r="20" fill="#fefefe" stroke="#79641d" stroke-width="2.8"/><path d="M24 12v11" stroke="#79641d" stroke-width="3" stroke-linecap="round"/><path d="M15.5 17.5a12 12 0 1 0 17 0" fill="none" stroke="#79641d" stroke-width="2.8" stroke-linecap="round"/></g></svg>`},
+  {h:"放棄協和四接，轉向永續「四能」",
+   p:"儘早放棄協和四接，把資源轉向節能、能源管理、儲能和再生能源等永續四能。",
+   img:`<svg viewBox="0 0 240 110" role="img" aria-label="節能、能源管理、儲能與再生能源四能替代方案示意圖"><rect width="240" height="110" fill="#f9f4df"/><g fill="#fefefe" stroke="#c2a952" stroke-width="1.6"><rect x="16" y="14" width="98" height="37" rx="8"/><rect x="126" y="14" width="98" height="37" rx="8"/><rect x="16" y="59" width="98" height="37" rx="8"/><rect x="126" y="59" width="98" height="37" rx="8"/></g><g fill="#79641d" font-size="12.5" font-weight="700"><text x="54" y="37">節能</text><text x="162" y="37">能源管理</text><text x="54" y="82">儲能</text><text x="162" y="82">再生能源</text></g><g stroke="#79641d" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="35" cy="31" r="6"/><path d="M32 39h6"/><circle cx="144" cy="33" r="6"/><path d="M144 33l4-3"/><rect x="29" y="70" width="12" height="16" rx="2"/><path d="M33 75h4m-2-2v4"/><path d="M144 68v18m0-18-6 6m6-6 6 6"/></g></svg>`}
  ],
  askSrc:[["03.23 新聞稿","2558"],["03.31 聯合聲明","2561"]],
  tl:[
@@ -632,6 +642,62 @@ PJ.push({
   {n:"6",u:"年多",l:"部落等待真正的諮商同意"},
   {n:"9",u:"個",l:"11.18 共同連署的團體"}
  ],
+ milestone:{
+  k:"重要判決・2025.06",
+  h:"最高行政法院 112 年度上字第 487 號判決：傳統領域不區分公、私有土地",
+  p:"最高行政法院明確指出，原住民族於傳統領域之既有管轄權與《原基法》第 21 條諮商同意權，不應以土地屬於公有或私有加以切割；廢棄原審判決並發回台北高等行政法院更一審審理。然而原民會至今仍未修正《劃設辦法》，德卡倫與克尼布部落持續在司法與政策現場要求實質檢視。",
+  links:[
+   ["最高行政法院判決報導（中央社）","https://www.cna.com.tw/news/asoc/202506250392.aspx"],
+   ["更一審開庭記者會（蠻野）","https://www.wildatheart.org.tw/posts/2633"],
+   ["諮商同意辦法修法建言（蠻野）","https://www.wildatheart.org.tw/posts/2458"],
+   ["台泥和平廠爭議報導（公視新聞）","https://news.pts.org.tw/article/836336"]
+  ]
+ },
+ home:{
+  id:"fpic",
+  nav:"什麼是諮商同意",
+  kicker:"制度解說",
+  title:"什麼是原住民族「諮商同意權（FPIC）」？",
+  lede:"源自聯合國《原住民族權利宣言》（UNDRIP）與我國《原住民族基本法》第 21 條：凡在原住民族土地、部落及其周邊一定範圍內從事開發或資源利用，應在計畫動工與處分做成前，向部落提供完整、可理解的資訊並取得自主集體同意。",
+  items:[
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="在開發動工與處分前，先由部落圍坐閱覽完整資訊並自主討論"><rect width="160" height="80" fill="#f7e8df"/><line x1="16" y1="22" x2="144" y2="22" stroke="#d88a68" stroke-width="2" stroke-dasharray="3 3"/><circle cx="34" cy="22" r="5" fill="#a24c27"/><text x="34" y="13" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">充分知情</text><circle cx="80" cy="22" r="5" fill="#a24c27"/><text x="80" y="13" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">事前討論</text><circle cx="126" cy="22" r="5" fill="#d88a68"/><text x="126" y="13" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">開發審查</text><ellipse cx="80" cy="63" rx="42" ry="8" fill="#fefefe" stroke="#a24c27" stroke-width="1.3"/><rect x="64" y="57" width="32" height="10" rx="2" fill="#f7e8df" stroke="#a24c27" stroke-width="1"/><g fill="#a24c27"><circle cx="44" cy="49" r="5.5"/><circle cx="66" cy="45" r="5.5"/><circle cx="94" cy="45" r="5.5"/><circle cx="116" cy="49" r="5.5"/></g></svg>`,
+    h:"自由、事前且知情（Free, Prior, Informed）",
+    p:"「事前」是指在環評或開發許可核發之前，而非工程既成事實後才補辦說明；「知情」要求開發單位提供對等、白話且包含健康與環境風險評估的完整資料，不得以專業術語或資訊碎片化敷衍程序。",
+    s:[
+     ["蠻野諮商同意辦法修法建言","https://www.wildatheart.org.tw/posts/2458"],
+     ["博碩士論文・原民傳統領域與開發衝突研究（陳姿聿，2022）","https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22110MCU00653005%22.&searchmode=basic"]
+    ]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="山脈與沖積扇相連的傳統領域不應依公有或私有地界切割"><rect width="160" height="80" fill="#f7e8df"/><path d="M0 80V44L34 20L66 42L98 22L134 40L160 30V80Z" fill="#d88a68"/><path d="M12 66C48 54 112 54 148 66" fill="none" stroke="#fefefe" stroke-width="2"/><line x1="80" y1="26" x2="80" y2="74" stroke="#a24c27" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="80" cy="50" r="10" fill="#fefefe" stroke="#a24c27" stroke-width="1.6"/><path d="M75 45L85 55M85 45L75 55" stroke="#a24c27" stroke-width="1.8"/><text x="44" y="74" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">私有地</text><text x="116" y="74" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">公有地</text></svg>`,
+    h:"傳統領域不區分公、私有土地",
+    p:"過去《劃設辦法》將傳統領域限於公有地，使工廠周邊私有地開發得以繞過部落。最高行政法院 112 上 487 號判決已確認，環境衝擊與部落生活範圍並不會在公私地界線前停下，傳統領域涵蓋整體既有文化與生活空間。",
+    s:[
+     ["中央社・112 上 487 號判決報導","https://www.cna.com.tw/news/asoc/202506250392.aspx"],
+     ["報導者・環境與原住民族權益報導","https://www.twreporter.org/"]
+    ]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="水泥窯與氣化爐代燒生活垃圾帶來新增污染類型，應重新辦理環評與諮商"><rect width="160" height="80" fill="#f7e8df"/><rect x="24" y="34" width="22" height="36" rx="2" fill="#d88a68"/><rect x="52" y="26" width="20" height="44" rx="2" fill="#a24c27"/><path d="M56 20C58 14 66 14 68 20" fill="none" stroke="#a24c27" stroke-width="1.5"/><path d="M84 48H100" stroke="#a24c27" stroke-width="2"/><path d="M95 43L102 48L95 53" fill="none" stroke="#a24c27" stroke-width="1.8"/><rect x="110" y="30" width="28" height="40" rx="3" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="124" y="47" font-size="9" font-weight="700" fill="#a24c27" text-anchor="middle">新污染</text><text x="124" y="60" font-size="8.5" fill="#5c2713" text-anchor="middle">重辦環評</text></svg>`,
+    h:"變更性質與風險時，應重辦環評與諮商",
+    p:"台泥和平廠從採礦製水泥轉為以氣化爐搭配水泥窯代燒每日 150 公噸以上生活垃圾，增加戴奧辛與揮發性有機物等未知風險，與最初設廠核准的污染類型不同，不能只靠「環差」過關而免除部落的再同意。",
+    s:[
+     ["公視新聞・台泥和平廠爭議報導","https://news.pts.org.tw/article/836336"],
+     ["蠻野・要求重辦環評起訴新聞稿","https://www.wildatheart.org.tw/posts/1822"]
+    ]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="部落主體與對等協商的天平與守護之眼"><rect width="160" height="80" fill="#f7e8df"/><polygon points="80,14 114,34 80,54 46,34" fill="#fefefe" stroke="#a24c27" stroke-width="1.8"/><polygon points="80,22 98,34 80,46 62,34" fill="#d88a68"/><circle cx="80" cy="34" r="5" fill="#a24c27"/><line x1="28" y1="66" x2="132" y2="66" stroke="#a24c27" stroke-width="1.6"/><circle cx="36" cy="66" r="3" fill="#a24c27"/><circle cx="80" cy="66" r="3" fill="#a24c27"/><circle cx="124" cy="66" r="3" fill="#a24c27"/></svg>`,
+    h:"尊重部落自主決議與對等對話",
+    p:"諮商同意的本質是讓部落族人依自身文化脈絡與部落會議機制決定「同意、附條件同意或不同意」，並保有拒絕權與利益分享空間，而非由開發商主導宣傳或簡化為出席簽到。",
+    s:[
+     ["蠻野・更一審開庭記者會訴求","https://www.wildatheart.org.tw/posts/2633"],
+     ["博碩士論文・原住民族土地共管與程序探討（張哲源，2018）","https://ndltd.ncl.edu.tw/"]
+    ]
+   }
+  ]
+ },
  stages:["發現代燒","環差通過","提起訴訟","更一審"],stage:3,
  askTitle:"重新環評，落實諮商同意",
  asks:[
@@ -657,22 +723,27 @@ PJ.push({
   {d:"2026/11/18",k:"記者會",big:1,t:"台泥和平廠代燒垃圾案 更一審開庭記者會",p:"克尼布、德卡倫部落族人與民間團體在台北高等行政法院前召開記者會，9 個團體共同連署。",pr:"2633"},
   {d:"2026/11",k:"推廣",t:"政大 podcast 採訪：台泥諮商同意議題"}
  ],
- blocks:[{id:"walk",nav:"走讀澳花",kicker:"走讀",title:"走進德卡倫與澳花",lede:"從 4 月的兩天一夜田野訪談，到 11 月的議題走讀，我們帶人走進部落，認識和平的產業與澳花的生活。",layout:"walk",more:{t:"看完整走讀紀實與全圖",u:"aohua-walk.html"},walks:[
+ blocks:[{id:"walk",nav:"走讀澳花",kicker:"走讀",title:"走進德卡倫與澳花",lede:"從 4 月與地球公民基金會合辦的兩天一夜田野訪談，到 11 月蠻野自主帶領的議題走讀，我們搭火車來到和平與澳花，看見部落歷史、工業現場與循環實踐。",layout:"walk",more:{t:"看完整走讀紀實與全圖",u:"aohua-walk.html"},walks:[
   {d:"2026.04.17–18",t:"CET 澳花議題兩天一夜田野訪談團",items:[
-   {f:"2604-1.jpg",c:"德卡倫部落導覽"},
-   {f:"2604-tcc.jpg",c:"距離部落約三公里的台泥和平廠"},
-   {f:"2604-3.jpg",c:"台泥和平廠即時監測看板"},
+   {f:"04-7768.jpg",c:"德卡倫部落的傳領與歷史"},
+   {f:"04-7779.jpg",c:"水泥窯"},
+   {f:"04-7805.jpg",c:"台泥即時監測系統看板"},
    {f:"2604-4.jpg",c:"緊鄰和平電廠與台泥廠的礫石灘"},
-   {f:"2604-2.jpg",c:"傳統射箭體驗"}]},
+   {f:"04-7786.jpg",c:"諮商同意與 112 上 487 號判決脈絡"},
+   {f:"04-7927.jpg",c:"狩獵自主管理與射箭體驗"},
+   {f:"04-7952.jpg",c:"藤編體驗與部落歷史介紹"},
+   {f:"04-7954.jpg",c:"澳花國小老樟樹與校園景觀"}]},
   {d:"2026.11.07–08",t:"蠻野澳花議題走讀",items:[
-   {f:"2611-underpass.jpg",c:"和平車站地下穿越道"},
-   {f:"2611-1.jpg",c:"和平火車站月台"},
-   {f:"2611-2.jpg",c:"台泥運礦專用鐵道與貨運列車"},
-   {f:"2611-village.jpg",c:"澳花部落聚落街景"},
-   {f:"2611-4.jpg",c:"吾谷子部落黑水虻循環據點"},
-   {f:"2611-rice.jpg",c:"傳統香蕉飯製作體驗"},
-   {f:"2611-trail.jpg",c:"在地嚮導帶路走山徑"}]}
+   {f:"11-1007.jpg",c:"和平工業區現場講解"},
+   {f:"11-1064.jpg",c:"和平村和中吾谷子部落黑水虻循環據點"},
+   {f:"11-1097.jpg",c:"部落殺豬與傳統分享文化"},
+   {f:"11-1104.jpg",c:"傳統香蕉飯體驗"},
+   {f:"11-1225.jpg",c:"和平車站地下穿越道"},
+   {f:"11-1227.jpg",c:"和平車站月台"},
+   {f:"11-1229.jpg",c:"遠眺和平車站本體與工業運輸動線"},
+   {f:"11-1230.jpg",c:"台泥運礦專用鐵道與貨運列車"}]}
  ]}],
+ extraSrc:"中央社、公視新聞、報導者及臺灣博碩士論文研究",
  cta:"讓部落的聲音被聽見"
 });
 PJ.push({
