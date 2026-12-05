@@ -33,6 +33,7 @@ section{scroll-margin-top:20px}
 .nums span{display:block;margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;line-height:1.45;text-box:trim-end text}
 .nums-note{font-size:13px;color:var(--muted);margin:10px 0 0}
 .sec-ft{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.sec-h .sec-ft{margin:0 0 0 auto;align-self:flex-end;justify-content:flex-end}
 .btn-o{display:inline-flex;align-items:center;padding:9px 18px;border:1.5px solid var(--coral);border-radius:999px;color:var(--coral);font-size:14px;font-weight:700;text-decoration:none}
 .btn-o:hover{background:var(--coral);color:#fefefe}
 /* 活動月曆 */
