@@ -1,12 +1,14 @@
-/* 議題猜猜看互動邏輯：原地展開、保留作答進度、題組連結分享、作答結果與七大議題雷達證書 JPG 匯出 */
+/* 議題猜猜看互動邏輯：各題組框格手動開合、保留作答進度、題組連結分享、作答結果與七大議題雷達證書 JPG 匯出 */
 (function(){
   const M=window.QUIZ_META||[];
   const B=(window.QUIZ_BANK||[]).map((item,idx)=>({...item,_id:idx}));
   const catsEl=document.getElementById('qzCats');
   if(!catsEl||!M.length||!B.length)return;
 
-  const STORAGE_KEY='wild_quiz_sessions_v1';
+  const STORAGE_KEY='wild_quiz_sessions_v2';
   const ISSUES=['land','ocean','energy','indig','degrowth','wild','lit'];
+  // 雷達圖軸上只放一個字
+  const SHORT={land:'林',ocean:'海',energy:'能',indig:'原',degrowth:'永',wild:'野',lit:'公'};
   const THEME_HEX={
     mix:{th:'#a26736',thp:'#dfb58c',bg:'#fbf6f0'},
     land:{th:'#42522b',thp:'#8a9c52',bg:'#f4f6ee'},
@@ -16,6 +18,12 @@
     degrowth:{th:'#2f5d52',thp:'#a6c6bb',bg:'#eff5f2'},
     wild:{th:'#5b4a72',thp:'#a594bf',bg:'#f4f1f8'},
     lit:{th:'#572e10',thp:'#b98a64',bg:'#f4f2ef'}
+  };
+  // 與議題頁最淺底色相同：淺色 10% 混米白
+  const tint=(hex,p)=>{
+    const a=parseInt(hex.slice(1),16),b=0xfefefe;
+    const ch=s=>Math.round(((a>>s)&255)*p+((b>>s)&255)*(1-p));
+    return '#'+[16,8,0].map(s=>ch(s).toString(16).padStart(2,'0')).join('');
   };
 
   const byCat={};
@@ -54,7 +62,8 @@
       const a=raw.ans&&raw.ans[i];
       ans.push(a===0||a===1||a===2||a===3?a:null);
     });
-    if(!qIds.length)return null;
+    // 題庫更新後舊題號可能失效，不足 10 題就重新抽題
+    if(qIds.length<Math.min(10,(byCat[catId]||B).length))return null;
     const idx=Math.max(0,Math.min(Number(raw.idx)||0,qIds.length-1));
     const allAnswered=ans.every(v=>v!==null);
     return{qIds,optOrders,ans,idx,done:Boolean(raw.done&&allAnswered)};
@@ -79,8 +88,8 @@
   };
 
   let sessions=loadSessions();
-  let openCatId=null;
-  let feedbackState={catId:null,msg:'',copyUrl:''};
+  const openSet=new Set();
+  const feedback={};
 
   const createSessionFromIds=(catId,qIds)=>({
     qIds:qIds.slice(),
@@ -127,6 +136,7 @@
     const sess=sessions[catId];
     const u=new URL(location.href);
     u.search='';
+    u.hash='';
     u.searchParams.set('cat',catId);
     if(sess&&sess.qIds.length)u.searchParams.set('set',sess.qIds.join('-'));
     return u.toString();
@@ -139,19 +149,18 @@
     return u.toString();
   };
 
+  const itemEl=catId=>catsEl.querySelector(`.qz-item[data-cat="${catId}"]`);
+  const fbHTML=catId=>{
+    const f=feedback[catId];
+    if(!f||!f.msg)return '';
+    return `<span class="qz-feedback">${esc(f.msg)}</span>${f.copyUrl?`<input type="text" class="qz-copy-input" readonly value="${esc(f.copyUrl)}" aria-label="分享連結">`:''}`;
+  };
+
   const showInlineFeedback=(catId,msg,copyUrl)=>{
-    feedbackState={catId,msg,copyUrl:copyUrl||''};
-    const bodyEl=getBodyEl();
-    if(!bodyEl||openCatId!==catId)return;
-    const row=bodyEl.querySelector('.qz-feedback-row');
-    if(!row)return;
-    row.innerHTML=msg
-      ?`<span class="qz-feedback">${esc(msg)}</span>${copyUrl?`<input type="text" class="qz-copy-input" readonly value="${esc(copyUrl)}" aria-label="分享連結">`:''}`
-      :'';
-    const inp=row.querySelector('.qz-copy-input');
-    if(inp){
-      inp.onclick=()=>{inp.select();};
-    }
+    feedback[catId]={msg,copyUrl:copyUrl||''};
+    const el=itemEl(catId);
+    if(!el)return;
+    el.querySelectorAll('.qz-feedback-row').forEach(row=>{row.innerHTML=fbHTML(catId);});
   };
 
   const copyTextSafe=async text=>{
@@ -236,7 +245,7 @@
     canvas.toBlob(blob=>{
       if(blob)resolve(blob);
       else reject(new Error('JPG 產生失敗'));
-    },'image/jpeg',0.92);
+    },'image/jpeg',0.95);
   });
 
   const renderResultBlob=async catId=>{
@@ -276,10 +285,7 @@
       return{q,i,ok,catTag,qLines,ansLines,whyLines,refLines,h};
     });
 
-    mCtx.font=`400 17px ${SANS_FONT}`;
-    const linkLines=wrapCJK(mCtx,`同組題目挑戰連結：${shareUrl}`,W-PAD*2);
-
-    const HERO_H=260+linkLines.length*24;
+    const HERO_H=230;
     const CARDS_H=blocks.reduce((s,b)=>s+b.h+18,0);
     const FOOT_H=92;
     const H=HERO_H+28+CARDS_H+FOOT_H;
@@ -307,14 +313,6 @@
 
     ctx.font=`900 54px ${SERIF_FONT}`;
     ctx.fillText(`${right} / ${qs.length} 題（${pct} 分）`,PAD,184);
-
-    ctx.fillStyle='rgba(254,254,254,.86)';
-    ctx.font=`400 17px ${SANS_FONT}`;
-    let ly=228;
-    linkLines.forEach(line=>{
-      ctx.fillText(line,PAD,ly);
-      ly+=24;
-    });
 
     // 10 題卡片與完整解說
     let cy=HERO_H+28;
@@ -385,135 +383,228 @@
 
     ctx.fillStyle='#8c7666';
     ctx.font=`500 18px ${SANS_FONT}`;
-    ctx.fillText('wildatheart.org.tw ・ 題庫資料整理自台灣蠻野心足生態協會新聞稿、議題專案與月報',PAD,H-36);
+    ctx.fillText('題庫資料整理自台灣蠻野心足生態協會新聞稿、議題專案與月報',PAD,H-36);
 
     return canvasToJpegBlob(canvas);
   };
 
-  /* ===== 全題組完成判定、7 議題加權雷達計算與同分處理 ===== */
+  // 文字最多 n 行，超出以「…」收尾
+  const clampLines=(ctx,text,maxW,n)=>{
+    const ls=wrapCJK(ctx,text,maxW);
+    if(ls.length<=n)return ls;
+    const out=ls.slice(0,n);
+    let last=Array.from(out[n-1]);
+    while(last.length&&ctx.measureText(last.join('')+'…').width>maxW)last.pop();
+    out[n-1]=last.join('')+'…';
+    return out;
+  };
+
+  // 白色無字 Logo，給分享圖右上角用
+  let logoImgP=null;
+  const loadLogo=()=>logoImgP||(logoImgP=new Promise(res=>{
+    const im=new Image();
+    im.onload=()=>res(im);
+    im.onerror=()=>res(null);
+    im.src=new URL('img/logo/logo-white.png',location.href).href;
+  }));
+
+  /* 分享用結果圖：手機直式 9:16，題目 2×5 排列，左上角圓圈標對錯，不公布答案與網址 */
+  const renderShareCardBlob=async catId=>{
+    const meta=metaMap[catId];
+    const sess=sessions[catId];
+    const qs=getHydratedQuestions(catId,sess);
+    const theme=THEME_HEX[catId]||THEME_HEX.mix;
+    const right=qs.filter((q,i)=>sess.ans[i]===q.corrIdx).length;
+    const comment=right>=9?'環境現場與法政脈絡都很熟練':right>=7?'對台灣環境議題有紮實認識':right>=4?'已掌握議題的核心輪廓':'一起來認識更多環境現場';
+    const logo=await loadLogo();
+
+    const W=1080,H=1920,PAD=64,HERO=430;
+    const canvas=document.createElement('canvas');
+    canvas.width=W;
+    canvas.height=H;
+    const ctx=canvas.getContext('2d');
+
+    ctx.fillStyle=theme.bg;
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=theme.th;
+    ctx.fillRect(0,0,W,HERO);
+
+    const LG=250;
+    if(logo)ctx.drawImage(logo,W-PAD-LG,(HERO-LG)/2,LG,LG);
+
+    ctx.fillStyle='rgba(254,254,254,.84)';
+    ctx.font=`700 26px ${SANS_FONT}`;
+    ctx.fillText('台灣蠻野心足生態協會 ・ 議題猜猜看',PAD,108);
+
+    ctx.fillStyle='#fefefe';
+    ctx.font=`900 58px ${SERIF_FONT}`;
+    ctx.fillText(meta.name,PAD,200);
+
+    ctx.font=`900 112px ${SERIF_FONT}`;
+    ctx.fillText(String(right),PAD,336);
+    const sw=ctx.measureText(String(right)).width;
+    ctx.font=`700 38px ${SANS_FONT}`;
+    ctx.fillText(`/ ${qs.length} 題`,PAD+sw+14,336);
+
+    ctx.fillStyle='rgba(254,254,254,.9)';
+    ctx.font=`500 27px ${SANS_FONT}`;
+    ctx.fillText(comment,PAD,390);
+
+    // 題目框格 2 欄 × 5 列，只放題目關鍵詞
+    const gap=24,colW=(W-PAD*2-gap)/2,top=HERO+56,rowH=222,IP=26,CR=22;
+    qs.forEach((q,i)=>{
+      const ok=sess.ans[i]===q.corrIdx;
+      const x=PAD+(i%2)*(colW+gap);
+      const y=top+Math.floor(i/2)*(rowH+gap);
+      drawRoundRect(ctx,x,y,colW,rowH,18);
+      ctx.fillStyle=ok?'#fefefe':tint(theme.thp,.24);
+      ctx.fill();
+      ctx.lineWidth=2;
+      ctx.strokeStyle=ok?tint(theme.thp,.6):theme.th;
+      ctx.stroke();
+
+      const ccx=x+IP+CR,ccy=y+IP+CR;
+      ctx.beginPath();
+      ctx.arc(ccx,ccy,CR,0,Math.PI*2);
+      ctx.fillStyle=ok?theme.thp:theme.th;
+      ctx.fill();
+      ctx.fillStyle=ok?theme.th:'#fefefe';
+      ctx.font=`900 24px ${SANS_FONT}`;
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(ok?'✓':'✕',ccx,ccy+1);
+
+      const tag=catId==='mix'&&metaMap[q.c]?`第 ${i+1} 題 ・ ${metaMap[q.c].name}`:`第 ${i+1} 題`;
+      ctx.textAlign='left';
+      ctx.fillStyle=theme.th;
+      ctx.font=`700 21px ${SANS_FONT}`;
+      ctx.fillText(tag,x+IP+CR*2+14,ccy+1);
+      ctx.textBaseline='alphabetic';
+
+      ctx.fillStyle='#3b2210';
+      ctx.font=`900 36px ${SERIF_FONT}`;
+      const kw=q.k||q.q;
+      const kl=clampLines(ctx,kw,colW-IP*2,2);
+      const ky=y+IP+CR*2+(rowH-IP*2-CR*2)/2+(kl.length===1?14:-8);
+      kl.forEach((line,k)=>ctx.fillText(line,x+IP,ky+k*48));
+    });
+
+    // 頁尾兩行置中，固定在框格下方的空間
+    const fy=1786;
+    ctx.textAlign="center";
+    ctx.fillStyle=theme.th;
+    ctx.font=`900 40px ${SERIF_FONT}`;
+    ctx.fillText('來挑戰同一組題目吧！',W/2,fy);
+    ctx.fillStyle='#8c7666';
+    ctx.font=`500 24px ${SANS_FONT}`;
+    ctx.fillText('題庫整理自台灣蠻野心足生態協會新聞稿、議題專案與月報',W/2,fy+52);
+
+    ctx.textAlign='left';
+    return canvasToJpegBlob(canvas);
+  };
+
+  /* ===== 全題組完成判定與七大議題雷達：各議題只算自己的 10 題，綜合題另計 bonus ===== */
   const isAllDone=()=>M.every(m=>sessions[m.id]&&sessions[m.id].done);
+  const countRight=catId=>{
+    const sess=sessions[catId];
+    const qs=getHydratedQuestions(catId,sess);
+    return{right:qs.filter((q,i)=>sess.ans[i]===q.corrIdx).length,total:qs.length||10};
+  };
 
   const computeCompletionStats=()=>{
-    const mixSess=sessions.mix;
-    const mixQs=getHydratedQuestions('mix',mixSess);
-    const mixRightTotal=mixQs.filter((q,i)=>mixSess.ans[i]===q.corrIdx).length;
-
+    const mix=countRight('mix');
     const issueStats=ISSUES.map(cid=>{
       const meta=metaMap[cid];
-      const sess=sessions[cid];
-      const qs=getHydratedQuestions(cid,sess);
-      const dedTotal=qs.length||10;
-      const dedCorrect=qs.filter((q,i)=>sess.ans[i]===q.corrIdx).length;
-
-      let mixCatTotal=0;
-      let mixCatCorrect=0;
-      mixQs.forEach((q,i)=>{
-        if(q.c===cid){
-          mixCatTotal+=1;
-          if(mixSess.ans[i]===q.corrIdx)mixCatCorrect+=1;
-        }
-      });
-
-      const rawAcc=(dedCorrect+mixCatCorrect)/(dedTotal+mixCatTotal);
-      const mixAcc=mixCatTotal>0?mixCatCorrect/mixCatTotal:-1;
-      const pct=Math.round(rawAcc*100);
+      const r=countRight(cid);
       return{
         cid,
         name:meta.name,
+        short:SHORT[cid],
         badge:meta.badge||meta.name,
-        dedCorrect,
-        dedTotal,
-        mixCatCorrect,
-        mixCatTotal,
-        rawAcc,
-        mixAcc,
-        pct,
-        hex:(THEME_HEX[cid]||THEME_HEX.mix).th
+        right:r.right,
+        total:r.total,
+        ratio:r.total?r.right/r.total:0,
+        hex:(THEME_HEX[cid]||THEME_HEX.mix).th,
+        thp:(THEME_HEX[cid]||THEME_HEX.mix).thp
       };
     });
 
-    const ranked=issueStats.slice().sort((a,b)=>{
-      if(Math.abs(b.rawAcc-a.rawAcc)>1e-9)return b.rawAcc-a.rawAcc;
-      if(b.dedCorrect!==a.dedCorrect)return b.dedCorrect-a.dedCorrect;
-      if(Math.abs(b.mixAcc-a.mixAcc)>1e-9)return b.mixAcc-a.mixAcc;
-      return ISSUES.indexOf(a.cid)-ISSUES.indexOf(b.cid);
-    });
-
-    const top=ranked[0];
-    const winners=ranked.filter(s=>
-      Math.abs(s.rawAcc-top.rawAcc)<=1e-9&&
-      s.dedCorrect===top.dedCorrect&&
-      Math.abs(s.mixAcc-top.mixAcc)<=1e-9
-    );
+    const best=Math.max(...issueStats.map(s=>s.right));
+    const winners=issueStats.filter(s=>s.right===best);
+    const top=winners[0];
 
     let titleLine=top.badge;
-    let subLine=`在「${top.name}」表現最突出（綜合掌握度 ${top.pct}%）`;
+    let subLine=`「${top.name}」答對 ${top.right} / ${top.total} 題，表現最突出`;
     if(winners.length===ISSUES.length){
       titleLine='全領域環境守護者';
-      subLine=`七大議題同分領先（各題組皆達 ${top.pct}%），獲得全部七項議題稱號`;
+      subLine=`七個議題都答對 ${best} 題，獲得全部七項議題稱號`;
     }else if(winners.length>1&&winners.length<=3){
       titleLine=winners.map(w=>w.badge).join('・');
-      subLine=`並列最高分議題：${winners.map(w=>`${w.name} ${w.pct}%`).join('、')}`;
+      subLine=`並列最多：${winners.map(w=>w.name).join('、')}（各答對 ${best} 題）`;
     }else if(winners.length>=4){
-      titleLine=`${winners[0].badge} 等 ${winners.length} 項稱號`;
-      subLine=`並列稱號：${winners.map(w=>w.badge).join('、')}（${top.pct}%）`;
+      titleLine=`${top.badge} 等 ${winners.length} 項稱號`;
+      subLine=`並列稱號：${winners.map(w=>w.badge).join('、')}（各答對 ${best} 題）`;
     }
 
-    const totalRight=issueStats.reduce((sum,s)=>sum+s.dedCorrect,0)+mixRightTotal;
-    const totalQuestions=issueStats.reduce((sum,s)=>sum+s.dedTotal,0)+mixQs.length;
+    const issueRight=issueStats.reduce((s,x)=>s+x.right,0);
+    const issueTotal=issueStats.reduce((s,x)=>s+x.total,0);
+    return{issueStats,winners,titleLine,subLine,issueRight,issueTotal,mixRight:mix.right,mixTotal:mix.total};
+  };
 
-    return{issueStats,winners,titleLine,subLine,mixRightTotal,mixTotal:mixQs.length,totalRight,totalQuestions};
+  const radarPt=(cx,cy,R,n)=>(i,ratio)=>{
+    const a=-Math.PI/2+(2*Math.PI*i)/n;
+    return[cx+R*ratio*Math.cos(a),cy+R*ratio*Math.sin(a)];
   };
 
   const renderRadarSVG=stats=>{
     const svg=document.getElementById('qzRadarSvg');
     if(!svg)return;
-    const cx=210,cy=195,R=114,n=stats.issueStats.length;
-    const pt=(i,ratio)=>{
-      const a=-Math.PI/2+(2*Math.PI*i)/n;
-      return[cx+R*ratio*Math.cos(a),cy+R*ratio*Math.sin(a)];
-    };
+    const cx=220,cy=205,R=125,n=stats.issueStats.length;
+    const pt=radarPt(cx,cy,R,n);
 
-    const rings=[0.25,0.5,0.75,1].map(r=>{
+    const rings=[0.2,0.4,0.6,0.8,1].map(r=>{
       const pts=stats.issueStats.map((_,i)=>pt(i,r).map(v=>v.toFixed(1)).join(',')).join(' ');
       return `<polygon points="${pts}" fill="${r===1?'#fbf6f0':'none'}" stroke="#dfd1bf" stroke-width="${r===1?1.5:1}"/>`;
-    }).join('');
+    }).reverse().join('');
 
     const axes=stats.issueStats.map((_,i)=>{
       const [x,y]=pt(i,1);
       return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#dfd1bf" stroke-width="1"/>`;
     }).join('');
 
-    const polyPts=stats.issueStats.map((s,i)=>pt(i,Math.max(0.06,s.pct/100)).map(v=>v.toFixed(1)).join(',')).join(' ');
+    const val=s=>Math.max(0.04,s.ratio);
+    const polyPts=stats.issueStats.map((s,i)=>pt(i,val(s)).map(v=>v.toFixed(1)).join(',')).join(' ');
 
     const dots=stats.issueStats.map((s,i)=>{
-      const [x,y]=pt(i,Math.max(0.06,s.pct/100));
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.8" fill="${s.hex}" stroke="#fefefe" stroke-width="1.6"/>`;
+      const [x,y]=pt(i,val(s));
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${s.hex}" stroke="#fefefe" stroke-width="1.6"/>`;
     }).join('');
 
+    // 議題單字放進最淺議題色圓圈，旁邊標正確率
     const labels=stats.issueStats.map((s,i)=>{
-      const a=-Math.PI/2+(2*Math.PI*i)/n;
-      const lr=R+22;
-      const lx=cx+lr*Math.cos(a);
-      const ly=cy+lr*Math.sin(a);
-      const cos=Math.cos(a);
-      const anchor=Math.abs(cos)<0.22?'middle':cos>0?'start':'end';
-      const dy=Math.sin(a)<-0.7?-4:Math.sin(a)>0.7?12:4;
-      return `<text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="#572e10">${esc(s.name)} <tspan fill="#a26736">${s.pct}%</tspan></text>`;
+      const [x,y]=pt(i,1+32/R);
+      const right=x>=cx-1;
+      const px=right?x+21:x-21;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="${tint(s.thp,.1)}" stroke="${s.thp}" stroke-width="1.5"/>
+        <text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="900" fill="${s.hex}">${esc(s.short)}</text>
+        <text x="${px.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${right?'start':'end'}" dominant-baseline="central" font-size="14" font-weight="700" fill="${s.hex}">${Math.round(s.ratio*100)}%</text>`;
     }).join('');
 
-    const scaleNotes=[
-      `<text x="${cx+4}" y="${(cy-R*0.5-3).toFixed(1)}" font-size="10" fill="#8c7666">50%</text>`,
-      `<text x="${cx+4}" y="${(cy-R-4).toFixed(1)}" font-size="10" fill="#8c7666">100%</text>`
-    ].join('');
-
-    svg.innerHTML=`${rings}${axes}${scaleNotes}
-      <polygon points="${polyPts}" fill="rgba(162,103,54,.24)" stroke="#a26736" stroke-width="2.5" stroke-linejoin="round"/>
+    svg.setAttribute('viewBox','0 0 440 400');
+    svg.innerHTML=`${rings}${axes}
+      <polygon points="${polyPts}" fill="rgba(162,103,54,.22)" stroke="#a26736" stroke-width="2.5" stroke-linejoin="round"/>
       ${dots}${labels}`;
   };
 
+  const NICK_KEY='wild_quiz_nick_v1';
+  const getNick=()=>{
+    const el=document.getElementById('qzNick');
+    return (el?el.value:'').trim().slice(0,16);
+  };
+
   const renderCertificateBlob=async stats=>{
-    const W=1080,H=1420;
+    const W=1080,H=1480;
+    const nick=getNick();
     const canvas=document.createElement('canvas');
     canvas.width=W;
     canvas.height=H;
@@ -534,22 +625,26 @@
     ctx.strokeStyle='#e8dccd';
     ctx.stroke();
 
-    // 上方標題帶
+    ctx.textAlign='center';
     ctx.fillStyle='#a26736';
     ctx.font=`700 22px ${SANS_FONT}`;
-    ctx.textAlign='center';
-    ctx.fillText('台灣蠻野心足生態協會 ・ 議題猜猜看',W/2,102);
+    ctx.fillText('台灣蠻野心足生態協會 ・ 議題猜猜看',W/2,118);
 
     ctx.fillStyle='#572e10';
-    ctx.font=`900 46px ${SERIF_FONT}`;
-    ctx.fillText('全題組完賽議題證書',W/2,162);
+    ctx.font=`900 50px ${SERIF_FONT}`;
+    ctx.fillText('全題組完賽議題證書',W/2,192);
 
+    if(nick){
+      ctx.fillStyle='#a24c27';
+      ctx.font=`900 34px ${SERIF_FONT}`;
+      ctx.fillText(`頒給　${nick}`,W/2,252);
+    }
     ctx.fillStyle='#7a4a28';
     ctx.font=`500 21px ${SANS_FONT}`;
-    ctx.fillText('你對台灣環境現場的關注與理解令人敬佩',W/2,202);
+    ctx.fillText('你對台灣環境現場的關注與理解令人敬佩',W/2,nick?296:262);
 
     // 稱號卡片
-    drawRoundRect(ctx,84,234,W-168,148,16);
+    drawRoundRect(ctx,84,330,W-168,150,16);
     ctx.fillStyle='#fbf6f0';
     ctx.fill();
     ctx.lineWidth=2;
@@ -558,24 +653,21 @@
 
     ctx.fillStyle='#a26736';
     ctx.font=`700 18px ${SANS_FONT}`;
-    ctx.fillText('獲頒專屬議題稱號',W/2,272);
+    ctx.fillText('獲頒專屬議題稱號',W/2,370);
 
     ctx.fillStyle='#572e10';
     ctx.font=`900 ${stats.titleLine.length>14?34:42}px ${SERIF_FONT}`;
-    ctx.fillText(stats.titleLine,W/2,324);
+    ctx.fillText(stats.titleLine,W/2,424);
 
     ctx.fillStyle='#7a4a28';
     ctx.font=`500 19px ${SANS_FONT}`;
-    ctx.fillText(stats.subLine,W/2,360);
+    ctx.fillText(stats.subLine,W/2,460);
 
     // 七大議題雷達圖
-    const cx=W/2,cy=620,R=176,n=stats.issueStats.length;
-    const pt=(i,ratio)=>{
-      const a=-Math.PI/2+(2*Math.PI*i)/n;
-      return[cx+R*ratio*Math.cos(a),cy+R*ratio*Math.sin(a)];
-    };
+    const cx=W/2,cy=770,R=175,n=stats.issueStats.length;
+    const pt=radarPt(cx,cy,R,n);
 
-    [0.25,0.5,0.75,1].forEach(r=>{
+    [1,0.8,0.6,0.4,0.2].forEach(r=>{
       ctx.beginPath();
       stats.issueStats.forEach((_,i)=>{
         const [x,y]=pt(i,r);
@@ -598,20 +690,21 @@
       ctx.stroke();
     });
 
+    const val=s=>Math.max(0.04,s.ratio);
     ctx.beginPath();
     stats.issueStats.forEach((s,i)=>{
-      const [x,y]=pt(i,Math.max(0.06,s.pct/100));
+      const [x,y]=pt(i,val(s));
       if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
     });
     ctx.closePath();
-    ctx.fillStyle='rgba(162,103,54,.24)';
+    ctx.fillStyle='rgba(162,103,54,.22)';
     ctx.fill();
     ctx.lineWidth=3.5;
     ctx.strokeStyle='#a26736';
     ctx.stroke();
 
     stats.issueStats.forEach((s,i)=>{
-      const [x,y]=pt(i,Math.max(0.06,s.pct/100));
+      const [x,y]=pt(i,val(s));
       ctx.beginPath();
       ctx.arc(x,y,7,0,Math.PI*2);
       ctx.fillStyle=s.hex;
@@ -621,62 +714,72 @@
       ctx.stroke();
     });
 
-    // 雷達標籤
+    // 議題單字放進最淺議題色圓圈，旁邊標正確率
+    ctx.textBaseline='middle';
     stats.issueStats.forEach((s,i)=>{
-      const a=-Math.PI/2+(2*Math.PI*i)/n;
-      const lr=R+30;
-      const lx=cx+lr*Math.cos(a);
-      const ly=cy+lr*Math.sin(a);
-      const cos=Math.cos(a);
-      ctx.textAlign=Math.abs(cos)<0.22?'center':cos>0?'left':'right';
-      const dy=Math.sin(a)<-0.7?-6:Math.sin(a)>0.7?16:6;
-      ctx.fillStyle='#572e10';
-      ctx.font=`700 21px ${SANS_FONT}`;
-      ctx.fillText(`${s.name} ${s.pct}%`,lx,ly+dy);
+      const [x,y]=pt(i,1+50/R);
+      ctx.beginPath();
+      ctx.arc(x,y,28,0,Math.PI*2);
+      ctx.fillStyle=tint(s.thp,.1);
+      ctx.fill();
+      ctx.lineWidth=2.5;
+      ctx.strokeStyle=s.thp;
+      ctx.stroke();
+      ctx.fillStyle=s.hex;
+      ctx.textAlign='center';
+      ctx.font=`900 29px ${SERIF_FONT}`;
+      ctx.fillText(s.short,x,y+1);
+      const right=x>=cx-1;
+      ctx.textAlign=right?'left':'right';
+      ctx.font=`700 24px ${SANS_FONT}`;
+      ctx.fillText(`${Math.round(s.ratio*100)}%`,right?x+36:x-36,y+1);
     });
 
-    // 分項成績表格
+    // 分項成績：同寬膠囊（答對題數）接合白底細框
     ctx.textAlign='left';
-    const gx=84,gy=884,colW=(W-168-16)/2,rowH=64;
+    const gx=84,gy=1050,colW=(W-168-20)/2,rowH=52,gap=14,pw=108;
     const cells=[
-      ...stats.issueStats.map(s=>({label:s.name,val:`單題組 ${s.dedCorrect}/10 ・ 綜合含括 ${s.pct}%`,hex:s.hex})),
-      {label:'綜合題',val:`${stats.mixRightTotal} / ${stats.mixTotal} 題（已加權併入七項雷達）`,hex:'#a26736'}
+      ...stats.issueStats.map(s=>({label:s.name,val:`${s.right}/${s.total}`,th:s.hex,thp:s.thp})),
+      {label:'綜合題 bonus',val:`${stats.mixRight}/${stats.mixTotal}`,th:THEME_HEX.mix.th,thp:THEME_HEX.mix.thp}
     ];
     cells.forEach((cell,idx)=>{
       const col=idx%2;
       const row=Math.floor(idx/2);
-      const x=gx+col*(colW+16);
-      const y=gy+row*(rowH+12);
-      drawRoundRect(ctx,x,y,colW,rowH,12);
-      ctx.fillStyle='#fbf6f0';
+      const x=gx+col*(colW+20);
+      const y=gy+row*(rowH+gap);
+      drawRoundRect(ctx,x,y,colW,rowH,rowH/2);
+      ctx.fillStyle='#fefefe';
       ctx.fill();
-      ctx.lineWidth=1.5;
-      ctx.strokeStyle='#e8dccd';
+      ctx.lineWidth=2;
+      ctx.strokeStyle=cell.thp;
       ctx.stroke();
 
-      ctx.fillStyle=cell.hex;
-      ctx.fillRect(x+14,y+18,6,28);
+      drawRoundRect(ctx,x,y,pw,rowH,rowH/2);
+      ctx.fillStyle=cell.thp;
+      ctx.fill();
+      ctx.fillStyle=cell.th;
+      ctx.textAlign='center';
+      ctx.font=`800 23px ${SANS_FONT}`;
+      ctx.fillText(cell.val,x+pw/2,y+rowH/2+1);
 
-      ctx.fillStyle='#572e10';
-      ctx.font=`700 19px ${SANS_FONT}`;
-      ctx.fillText(cell.label,x+30,y+28);
-
-      ctx.fillStyle='#7a4a28';
-      ctx.font=`600 16px ${SANS_FONT}`;
-      ctx.fillText(cell.val,x+30,y+50);
+      ctx.textAlign='left';
+      ctx.font=`700 22px ${SANS_FONT}`;
+      ctx.fillText(cell.label,x+pw+16,y+rowH/2+1);
     });
+    ctx.textBaseline='alphabetic';
 
     // 總成績與日期
     const d=new Date();
     const dateStr=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+    ctx.textAlign='center';
     ctx.fillStyle='#572e10';
     ctx.font=`900 28px ${SERIF_FONT}`;
-    ctx.fillText(`八大題組總成績：${stats.totalRight} / ${stats.totalQuestions} 題（${Math.round((stats.totalRight/stats.totalQuestions)*100)}%）`,84,1260);
+    ctx.fillText(`七大議題答對 ${stats.issueRight} / ${stats.issueTotal} 題　綜合題 bonus ${stats.mixRight} / ${stats.mixTotal} 題`,W/2,1358);
 
     ctx.fillStyle='#8c7666';
-    ctx.font=`500 19px ${SANS_FONT}`;
-    ctx.fillText(`完賽日期：${dateStr}　｜　來測測看：${buildQuizHomeUrl()}`,84,1304);
-    ctx.fillText('說明：雷達圖依「該議題單題組 10 題＋綜合題該議題作答題數」按實作總題數加權計算',84,1338);
+    ctx.font=`500 20px ${SANS_FONT}`;
+    ctx.fillText(`完賽日期：${dateStr}`,W/2,1402);
+    ctx.textAlign='left';
 
     return canvasToJpegBlob(canvas);
   };
@@ -696,11 +799,11 @@
 
     if(titleEl)titleEl.textContent=stats.titleLine;
     if(subEl)subEl.textContent=stats.subLine;
-    if(totalEl)totalEl.textContent=`八大題組累計答對 ${stats.totalRight} / ${stats.totalQuestions} 題（總正確率 ${Math.round((stats.totalRight/stats.totalQuestions)*100)}%）`;
+    if(totalEl)totalEl.textContent=`七大議題答對 ${stats.issueRight} / ${stats.issueTotal} 題`;
     if(listEl){
       listEl.innerHTML=stats.issueStats.map(s=>
-        `<li><span>${esc(s.name)}</span><b>${s.pct}%（${s.dedCorrect}/10）</b></li>`
-      ).join('')+`<li class="is-mix"><span>綜合題（已依作答題數加權併入七大議題雷達圖）</span><b>${stats.mixRightTotal} / ${stats.mixTotal} 題</b></li>`;
+        `<li class="th-${s.cid}"><b>${s.right}/${s.total}</b><span>${esc(s.name)}</span></li>`
+      ).join('')+`<li class="th-mix is-mix"><b>${stats.mixRight}/${stats.mixTotal}</b><span>綜合題 bonus</span></li>`;
     }
     renderRadarSVG(stats);
     compEl.hidden=false;
@@ -733,79 +836,53 @@
       </div>`;
   };
 
-  const getBodyEl=()=>catsEl.querySelector('.qz-item.is-open .qz-inline-body');
-
-  const updateSegs=()=>{
-    const bodyEl=getBodyEl();
-    if(!bodyEl||!openCatId)return;
-    const sess=sessions[openCatId];
-    if(!sess)return;
+  const updateSegs=catId=>{
+    const el=itemEl(catId);
+    const sess=sessions[catId];
+    if(!el||!sess)return;
     const answeredMax=sess.ans.findIndex(v=>v===null);
     const limit=answeredMax<0?sess.qIds.length-1:answeredMax;
-    bodyEl.querySelectorAll('.qz-seg').forEach((seg,i)=>{
+    el.querySelectorAll('.qz-seg').forEach((seg,i)=>{
       seg.classList.toggle('is-cur',i===sess.idx);
       seg.classList.toggle('is-done',sess.ans[i]!==null);
       seg.disabled=i>limit;
     });
-    const metaEl=bodyEl.querySelector('.qz-step-meta');
+    const metaEl=el.querySelector('.qz-step-meta');
     if(metaEl)metaEl.textContent=`第 ${sess.idx+1} / ${sess.qIds.length} 題`;
   };
 
-  const bindCardEvents=card=>{
-    const bodyEl=getBodyEl();
-    const catId=openCatId;
+  const pickOption=(catId,card,oi)=>{
     const sess=sessions[catId];
-    const qs=getHydratedQuestions(catId,sess);
-    if(!sess||!qs.length)return;
-
-    card.querySelectorAll('.qz-opt').forEach(btn=>{
-      btn.onclick=()=>{
-        const oi=Number(btn.dataset.oi);
-        sess.ans[sess.idx]=oi;
-        saveSessions();
-        card.querySelectorAll('.qz-opt').forEach((b,k)=>{
-          const isOn=k===oi;
-          b.classList.toggle('on',isOn);
-          b.setAttribute('aria-checked',String(isOn));
-        });
-        if(bodyEl){
-          const seg=bodyEl.querySelector(`.qz-seg[data-seg="${sess.idx}"]`);
-          if(seg)seg.classList.add('is-done');
-        }
-        const nextBtn=card.querySelector('[data-nav="next"]');
-        if(nextBtn)nextBtn.disabled=false;
-      };
+    if(!sess)return;
+    sess.ans[sess.idx]=oi;
+    saveSessions();
+    card.querySelectorAll('.qz-opt').forEach((b,k)=>{
+      const isOn=k===oi;
+      b.classList.toggle('on',isOn);
+      b.setAttribute('aria-checked',String(isOn));
     });
-
-    const prevBtn=card.querySelector('[data-nav="prev"]');
     const nextBtn=card.querySelector('[data-nav="next"]');
-    if(prevBtn)prevBtn.onclick=()=>{if(sess.idx>0)goTo(sess.idx-1,-1);};
-    if(nextBtn)nextBtn.onclick=()=>{
-      if(sess.ans[sess.idx]===null)return;
-      if(sess.idx+1<qs.length)goTo(sess.idx+1,1);
-      else finishQuiz();
-    };
+    if(nextBtn)nextBtn.disabled=false;
+    updateSegs(catId);
   };
 
-  const goTo=(newIdx,dir)=>{
-    const catId=openCatId;
+  const goTo=(catId,newIdx,dir)=>{
     const sess=sessions[catId];
     if(!sess)return;
     const qs=getHydratedQuestions(catId,sess);
-    const bodyEl=getBodyEl();
-    const vp=bodyEl&&bodyEl.querySelector('.qz-viewport');
+    const el=itemEl(catId);
+    const vp=el&&el.querySelector('.qz-viewport');
     const oldCard=vp&&vp.querySelector('.qz-card:not(.is-out)');
     sess.idx=newIdx;
     saveSessions();
-    updateSegs();
-    if(!vp||!oldCard){renderGrid();return;}
+    updateSegs(catId);
+    if(!vp||!oldCard){renderItem(catId);return;}
 
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    vp.querySelectorAll('.qz-card.is-out').forEach(el=>el.remove());
+    vp.querySelectorAll('.qz-card.is-out').forEach(c=>c.remove());
 
     if(reduced){
       oldCard.innerHTML=buildCardHTML(catId,qs,sess,newIdx);
-      bindCardEvents(oldCard);
       return;
     }
 
@@ -814,7 +891,6 @@
     newCard.className=`qz-card ${dir>=0?'anim-next-in':'anim-prev-in'}`;
     newCard.innerHTML=buildCardHTML(catId,qs,sess,newIdx);
     vp.appendChild(newCard);
-    bindCardEvents(newCard);
 
     const cleanup=()=>{
       if(oldCard.parentNode)oldCard.remove();
@@ -824,31 +900,29 @@
     setTimeout(cleanup,340);
   };
 
-  const finishQuiz=()=>{
-    if(!openCatId||!sessions[openCatId])return;
-    sessions[openCatId].done=true;
+  const finishQuiz=catId=>{
+    if(!sessions[catId])return;
+    sessions[catId].done=true;
     saveSessions();
-    renderGrid();
+    renderItem(catId);
     updateCompletionBlock();
-    const openItem=catsEl.querySelector('.qz-item.is-open');
-    if(openItem)openItem.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
 
   const handleShareSet=async catId=>{
     const meta=metaMap[catId];
     const url=buildShareUrl(catId);
-    const shareText=`我在台灣蠻野心足生態協會「議題猜猜看」挑戰【${meta.name}】，點這個連結挑戰同一組 10 題！\n${url}`;
+    const shareText=`我在台灣蠻野心足生態協會「議題猜猜看」挑戰【${meta.name}】，用這個連結挑戰同一組 10 題！\n${url}`;
     if(navigator.share){
       try{
         await navigator.share({title:`議題猜猜看｜${meta.name}`,text:shareText,url});
-        showInlineFeedback(catId,'已開啟系統分享題組連結 ✓','');
+        showInlineFeedback(catId,'已分享 ✓','');
         return;
       }catch(err){
         if(err&&err.name==='AbortError')return;
       }
     }
     const copied=await copyTextSafe(url);
-    showInlineFeedback(catId,copied?'已複製題組作答連結 ✓':'請複製下方題組作答連結：',copied?'':url);
+    showInlineFeedback(catId,copied?'已複製連結 ✓':'連結：',copied?'':url);
   };
 
   const handleDownloadResult=async catId=>{
@@ -865,22 +939,19 @@
 
   const handleShareResult=async catId=>{
     const meta=metaMap[catId];
-    const sess=sessions[catId];
-    const qs=getHydratedQuestions(catId,sess);
-    const right=qs.filter((q,i)=>sess.ans[i]===q.corrIdx).length;
-    const pct=Math.round((right/qs.length)*100);
+    const {right,total}=countRight(catId);
     const shareUrl=buildShareUrl(catId);
-    const shareText=`我在台灣蠻野心足生態協會「議題猜猜看」完成【${meta.name}】，答對 ${right} / ${qs.length} 題（${pct} 分）！\n點此挑戰同一組題目：${shareUrl}`;
+    const shareText=`我在台灣蠻野心足生態協會「議題猜猜看」完成【${meta.name}】，答對 ${right} / ${total} 題！\n挑戰同一組題目：${shareUrl}`;
 
-    showInlineFeedback(catId,'正在產生分享圖檔…','');
+    showInlineFeedback(catId,'產生圖片中…','');
     try{
-      const blob=await renderResultBlob(catId);
+      const blob=await renderShareCardBlob(catId);
       const fname=`議題猜猜看-${meta.name}-結果.jpg`;
       const file=typeof File!=='undefined'?new File([blob],fname,{type:'image/jpeg'}):null;
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
         try{
           await navigator.share({title:`議題猜猜看｜${meta.name}`,text:shareText,files:[file]});
-          showInlineFeedback(catId,'已完成分享結果與題組連結 ✓','');
+          showInlineFeedback(catId,'已分享 ✓','');
           return;
         }catch(err){
           if(err&&err.name==='AbortError'){showInlineFeedback(catId,'','');return;}
@@ -888,34 +959,25 @@
       }
       triggerDownload(blob,fname);
       const copied=await copyTextSafe(shareText);
-      showInlineFeedback(
-        catId,
-        copied?'已下載結果 JPG 並複製含題組連結的分享文字 ✓':'已下載結果 JPG，題組作答連結如下：',
-        copied?'':shareUrl
-      );
+      showInlineFeedback(catId,copied?'已存圖並複製連結 ✓':'已存圖，連結：',copied?'':shareUrl);
     }catch{
       const copied=await copyTextSafe(shareText);
-      showInlineFeedback(catId,copied?'已複製結果與題組連結 ✓':'請複製下方題組作答連結：',copied?'':shareUrl);
+      showInlineFeedback(catId,copied?'已複製連結 ✓':'連結：',copied?'':shareUrl);
     }
   };
 
   const buildInlineBody=(catId,meta,sess)=>{
     const qs=getHydratedQuestions(catId,sess);
-    const fb=(feedbackState.catId===catId&&feedbackState.msg)
-      ?`<span class="qz-feedback">${esc(feedbackState.msg)}</span>${feedbackState.copyUrl?`<input type="text" class="qz-copy-input" readonly value="${esc(feedbackState.copyUrl)}" aria-label="分享連結">`:''}`
-      :'';
-
     const top=`<div class="qz-top">
       <div class="qz-badge-line">
-        <span class="qz-step-meta">${sess.done?'測驗完成 · 成績與完整解說':`第 ${sess.idx+1} / ${qs.length} 題`}</span>
+        <span class="qz-step-meta">${sess.done?'成績與解說':`第 ${sess.idx+1} / ${qs.length} 題`}</span>
       </div>
       <div class="qz-top-acts">
-        <button type="button" class="qz-ghost" id="qzShareSetBtn">分享題目</button>
-        <button type="button" class="qz-ghost" id="qzDownloadResBtn"${sess.done?'':' disabled title="完成這組 10 題作答後即可下載結果"'}>下載結果</button>
-        <button type="button" class="qz-ghost" id="qzRedoBtn">換一換</button>
+        ${sess.done?'':'<button type="button" class="qz-ghost" data-act="shareSet">分享題目</button>'}
+        <button type="button" class="qz-ghost" data-act="redo">換一換</button>
       </div>
     </div>
-    <div class="qz-feedback-row" aria-live="polite">${fb}</div>`;
+    <div class="qz-feedback-row" aria-live="polite">${sess.done?'':fbHTML(catId)}</div>`;
 
     if(!sess.done){
       const segs=`<div class="qz-segs" aria-label="題目進度">${qs.map((_,i)=>`<button type="button" class="qz-seg" data-seg="${i}">${i+1}</button>`).join('')}</div>`;
@@ -923,21 +985,19 @@
     }
 
     const right=qs.filter((q,i)=>sess.ans[i]===q.corrIdx).length;
-    const pct=Math.round((right/qs.length)*100);
-    const comment=right>=9?'現場細節與法政脈絡都掌握得非常熟練。':right>=7?'對台灣環境現場與爭議背景已有相當紮實的認識。':right>=4?'已經掌握核心輪廓，點進下方解說與連結能補齊關鍵細節。':'許多環境現場確實藏在日常視野之外，歡迎點開每題連結延伸閱讀。';
+    const comment=right>=9?'現場細節與法政脈絡都掌握得非常熟練。':right>=7?'對台灣環境現場與爭議背景已有相當紮實的認識。':right>=4?'已經掌握核心輪廓，下方解說與連結能補齊關鍵細節。':'許多環境現場確實藏在日常視野之外，每題都附有延伸閱讀。';
 
     return `<div class="qz-inline-body">${top}
       <div class="qz-res-head">
         <div class="qz-score-box">
-          <div class="qz-score-num">${right}<small>/ ${qs.length} 題（${pct} 分）</small></div>
+          <div class="qz-score-num">${right}<small>/ ${qs.length} 題</small></div>
           <div class="qz-score-text">
             <b>${esc(meta.name)} 挑戰結果</b>
             <span>${esc(comment)}</span>
           </div>
         </div>
         <div class="qz-res-acts">
-          <button type="button" class="qz-btn pri" id="qzAgainBtn">再玩一次</button>
-          <button type="button" class="qz-btn" id="qzShareResBtn">分享結果</button>
+          <button type="button" class="qz-btn pri" data-act="again">再玩一次</button>
         </div>
       </div>
       <ol class="qz-sol">${qs.map((q,i)=>{
@@ -955,18 +1015,21 @@
           <div class="qz-refs">${renderLinks(q.links)}</div>
         </li>`;
       }).join('')}</ol>
+      <div class="qz-end">
+        <div class="qz-feedback-row" aria-live="polite">${fbHTML(catId)}</div>
+        <button type="button" class="qz-btn" data-act="shareSet">分享題目</button>
+        <button type="button" class="qz-btn pri" data-act="shareRes">分享結果 <svg class="shr" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path transform="rotate(-28 12 12)" d="M14 4l8.5 7.5L14 19v-4.6c-5.6-.2-9.3 1.6-12 5.6.8-6.3 4.4-10.6 12-11.6z"/></svg></button>
+      </div>
     </div>`;
   };
 
-  const renderGrid=()=>{
-    catsEl.innerHTML=M.map(m=>{
-      const sess=sessions[m.id];
-      const isOpen=m.id===openCatId;
-      const isDone=Boolean(sess&&sess.done);
-      const wide=(m.id==='mix'||m.id==='lit')?' is-wide':'';
-      const btnText=isOpen?'收合 ↑':(isDone?'展開結果↓':'選這組↓');
-      return `<article class="qz-item ${m.th}${wide}${isOpen?' is-open':''}${isDone?' is-done':''}" data-cat="${m.id}">
-        <button type="button" class="qz-cat-head" data-cat="${m.id}" aria-expanded="${isOpen}">
+  const itemHTML=m=>{
+    const sess=sessions[m.id];
+    const isOpen=openSet.has(m.id);
+    const isDone=Boolean(sess&&sess.done);
+    const btnText=isOpen?'收合 ↑':(isDone?'看結果 ↓':'開始作答 ↓');
+    return `<article class="qz-item ${m.th}${isOpen?' is-open':''}${isDone?' is-done':''}" data-cat="${m.id}">
+        <button type="button" class="qz-cat-head" aria-expanded="${isOpen}">
           <div class="qz-cat-main">
             <div class="qz-cat-k">${esc(m.k)}</div>
             <h3>${esc(m.name)}</h3>
@@ -976,83 +1039,115 @@
         </button>
         ${isOpen&&sess?buildInlineBody(m.id,m,sess):''}
       </article>`;
-    }).join('');
-
-    const bodyEl=getBodyEl();
-    if(!bodyEl||!openCatId)return;
-    const sess=sessions[openCatId];
-    if(!sess)return;
-
-    const shareSetBtn=document.getElementById('qzShareSetBtn');
-    const downloadResBtn=document.getElementById('qzDownloadResBtn');
-    const redoBtn=document.getElementById('qzRedoBtn');
-    const againBtn=document.getElementById('qzAgainBtn');
-    const shareResBtn=document.getElementById('qzShareResBtn');
-
-    if(shareSetBtn)shareSetBtn.onclick=()=>handleShareSet(openCatId);
-    if(downloadResBtn)downloadResBtn.onclick=()=>{if(sess.done)handleDownloadResult(openCatId);};
-    if(redoBtn)redoBtn.onclick=()=>resetCat(openCatId,false);
-    if(againBtn)againBtn.onclick=()=>resetCat(openCatId,true);
-    if(shareResBtn)shareResBtn.onclick=()=>handleShareResult(openCatId);
-
-    if(!sess.done){
-      const card=bodyEl.querySelector('.qz-card');
-      if(card)bindCardEvents(card);
-      updateSegs();
-      bodyEl.querySelectorAll('.qz-seg').forEach(seg=>{
-        seg.onclick=()=>{
-          const target=Number(seg.dataset.seg);
-          if(target===sess.idx)return;
-          goTo(target,target>sess.idx?1:-1);
-        };
-      });
-    }
   };
 
-  const closeCat=()=>{
-    openCatId=null;
-    feedbackState={catId:null,msg:'',copyUrl:''};
-    renderGrid();
+  // 所有題組標頭等高：量出最高的一個，其餘補到同高
+  const equalizeHeads=()=>{
+    catsEl.style.removeProperty('--qh');
+    const hs=[...catsEl.querySelectorAll('.qz-cat-head')].map(h=>h.offsetHeight);
+    if(hs.length)catsEl.style.setProperty('--qh',Math.max(...hs)+'px');
   };
 
-  const openCat=(catId,shouldScroll)=>{
-    if(!sessions[catId]){
-      sessions[catId]=drawFreshSession(catId);
-      saveSessions();
-    }
-    openCatId=catId;
-    feedbackState={catId:null,msg:'',copyUrl:''};
-    renderGrid();
-    updateCompletionBlock();
-    if(shouldScroll){
-      const openItem=catsEl.querySelector('.qz-item.is-open');
-      if(openItem)openItem.scrollIntoView({behavior:'smooth',block:'nearest'});
-    }
+  const renderItem=catId=>{
+    const el=itemEl(catId);
+    const m=metaMap[catId];
+    if(!el||!m)return;
+    el.outerHTML=itemHTML(m);
+    const sess=sessions[catId];
+    if(openSet.has(catId)&&sess&&!sess.done)updateSegs(catId);
   };
 
-  const resetCat=(catId,shouldScroll)=>{
+  const renderGrid=()=>{
+    catsEl.innerHTML=M.map(itemHTML).join('');
+    openSet.forEach(id=>{const s=sessions[id];if(s&&!s.done)updateSegs(id);});
+    equalizeHeads();
+  };
+
+  const toggleCat=catId=>{
+    if(openSet.has(catId)){
+      openSet.delete(catId);
+    }else{
+      if(!sessions[catId]){
+        sessions[catId]=drawFreshSession(catId);
+        saveSessions();
+      }
+      openSet.add(catId);
+    }
+    renderItem(catId);
+  };
+
+  // 換一換：重新抽題；再玩一次：同一組題目，只打亂選項
+  const redrawCat=catId=>{
     sessions[catId]=drawFreshSession(catId);
     saveSessions();
-    openCatId=catId;
-    feedbackState={catId:null,msg:'',copyUrl:''};
-    renderGrid();
+    feedback[catId]=null;
+    renderItem(catId);
     updateCompletionBlock();
-    if(shouldScroll){
-      const openItem=catsEl.querySelector('.qz-item.is-open');
-      if(openItem)openItem.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  const replayCat=catId=>{
+    const old=sessions[catId];
+    if(!old)return redrawCat(catId);
+    sessions[catId]=createSessionFromIds(catId,old.qIds);
+    saveSessions();
+    feedback[catId]=null;
+    renderItem(catId);
+    updateCompletionBlock();
+    const el=itemEl(catId);
+    if(el){
+      const r=el.getBoundingClientRect();
+      if(r.top<0)el.scrollIntoView({behavior:'smooth',block:'start'});
     }
   };
 
   catsEl.addEventListener('click',e=>{
-    const headBtn=e.target.closest('.qz-cat-head');
-    if(!headBtn)return;
-    const catId=headBtn.dataset.cat;
-    if(openCatId===catId){
-      closeCat();
-    }else{
-      openCat(catId,true);
+    const item=e.target.closest('.qz-item');
+    if(!item)return;
+    const catId=item.dataset.cat;
+
+    if(e.target.closest('.qz-cat-head')){toggleCat(catId);return;}
+
+    const opt=e.target.closest('.qz-opt');
+    if(opt){pickOption(catId,opt.closest('.qz-card'),Number(opt.dataset.oi));return;}
+
+    const nav=e.target.closest('[data-nav]');
+    if(nav&&!nav.disabled){
+      const sess=sessions[catId];
+      if(!sess)return;
+      const qs=getHydratedQuestions(catId,sess);
+      if(nav.dataset.nav==='prev'){if(sess.idx>0)goTo(catId,sess.idx-1,-1);}
+      else if(sess.ans[sess.idx]!==null){
+        if(sess.idx+1<qs.length)goTo(catId,sess.idx+1,1);
+        else finishQuiz(catId);
+      }
+      return;
     }
+
+    const seg=e.target.closest('.qz-seg');
+    if(seg&&!seg.disabled){
+      const sess=sessions[catId];
+      const target=Number(seg.dataset.seg);
+      if(sess&&target!==sess.idx)goTo(catId,target,target>sess.idx?1:-1);
+      return;
+    }
+
+    const act=e.target.closest('[data-act]');
+    if(!act)return;
+    const a=act.dataset.act;
+    if(a==='shareSet')handleShareSet(catId);
+    else if(a==='download'){if(sessions[catId]&&sessions[catId].done)handleDownloadResult(catId);}
+    else if(a==='redo')redrawCat(catId);
+    else if(a==='again')replayCat(catId);
+    else if(a==='shareRes')handleShareResult(catId);
   });
+
+  catsEl.addEventListener('click',e=>{
+    const inp=e.target.closest('.qz-copy-input');
+    if(inp)inp.select();
+  });
+
+  let rsT=0;
+  window.addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(equalizeHeads,120);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(equalizeHeads);
 
   const certBtn=document.getElementById('qzCertBtn');
   if(certBtn){
@@ -1061,7 +1156,7 @@
       const statusEl=document.getElementById('qzCertStatus');
       const stats=computeCompletionStats();
       const homeUrl=buildQuizHomeUrl();
-      const shareText=`我已完成台灣蠻野心足生態協會「議題猜猜看」全 8 大題組挑戰（總答對 ${stats.totalRight} / ${stats.totalQuestions} 題），獲得稱號「${stats.titleLine}」！\n一起來挑戰議題猜猜看：${homeUrl}`;
+      const shareText=`我完成了台灣蠻野心足生態協會「議題猜猜看」全部 8 個題組：七大議題答對 ${stats.issueRight} / ${stats.issueTotal} 題，綜合題 bonus ${stats.mixRight} / ${stats.mixTotal} 題，獲得稱號「${stats.titleLine}」！\n一起來挑戰：${homeUrl}`;
       if(statusEl)statusEl.textContent='正在產生議題證書…';
       try{
         const blob=await renderCertificateBlob(stats);
@@ -1070,7 +1165,7 @@
         if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
           try{
             await navigator.share({title:'議題猜猜看｜全題組完賽證書',text:shareText,files:[file]});
-            if(statusEl)statusEl.textContent='已完成分享議題證書 ✓';
+            if(statusEl)statusEl.textContent='已分享議題證書 ✓';
             return;
           }catch(err){
             if(err&&err.name==='AbortError'){if(statusEl)statusEl.textContent='';return;}
@@ -1078,13 +1173,58 @@
         }
         triggerDownload(blob,fname);
         const copied=await copyTextSafe(shareText);
-        if(statusEl)statusEl.textContent=copied?'已下載議題證書 JPG 並複製分享文字 ✓':'已下載議題證書 JPG ✓';
+        if(statusEl)statusEl.textContent=copied?'已下載議題證書 JPG，並複製分享文字 ✓':'已下載議題證書 JPG ✓';
       }catch{
         const copied=await copyTextSafe(shareText);
-        if(statusEl)statusEl.textContent=copied?'已複製完賽分享文字 ✓':'請稍後再試或改用瀏覽器截圖分享';
+        if(statusEl)statusEl.textContent=copied?'已複製完賽分享文字 ✓':'目前無法產生圖片，請稍後再試';
       }
     };
   }
+
+  // 分享整個猜猜看頁面
+  const pageShare=document.getElementById('qzSharePage');
+  if(pageShare){
+    pageShare.onclick=async e=>{
+      e.preventDefault();
+      const u=buildQuizHomeUrl();
+      if(navigator.share){try{await navigator.share({title:document.title,url:u});}catch(_){}}
+      else{const ok=await copyTextSafe(u);alert(ok?'已複製連結':u);}
+    };
+  }
+
+  // 證書暱稱：記在本機，下次自動帶入
+  const nickEl=document.getElementById('qzNick');
+  if(nickEl){
+    try{nickEl.value=localStorage.getItem(NICK_KEY)||'';}catch{}
+    nickEl.addEventListener('input',()=>{try{localStorage.setItem(NICK_KEY,nickEl.value.trim().slice(0,16));}catch{}});
+  }
+
+  // 證書旁的分享連結
+  const certLink=document.getElementById('qzCertLink');
+  if(certLink){
+    certLink.onclick=async()=>{
+      const statusEl=document.getElementById('qzCertStatus');
+      const u=buildQuizHomeUrl();
+      if(navigator.share){
+        try{
+          await navigator.share({title:document.title,text:'一起來玩台灣蠻野心足生態協會「議題猜猜看」！',url:u});
+          if(statusEl)statusEl.textContent='已開啟系統分享 ✓';
+          return;
+        }catch(err){if(err&&err.name==='AbortError')return;}
+      }
+      const ok=await copyTextSafe(u);
+      if(statusEl)statusEl.textContent=ok?'已複製猜猜看連結 ✓':u;
+    };
+  }
+
+  // 題組左右切換
+  document.querySelectorAll('.qz-arrows button').forEach(b=>{
+    b.onclick=()=>{
+      const first=catsEl.querySelector('.qz-item');
+      const step=first?first.getBoundingClientRect().width+14:320;
+      catsEl.scrollBy({left:step*Number(b.dataset.dir),behavior:'smooth'});
+    };
+  });
 
   /* 解析網址 ?cat=...&set=... */
   const params=new URLSearchParams(location.search);
@@ -1103,7 +1243,7 @@
         seen.add(id);
         validIds.push(id);
       });
-      if(validIds.length){
+      if(validIds.length>=Math.min(10,(byCat[urlCat]||B).length)){
         const cur=sessions[urlCat];
         if(!cur||cur.qIds.join('-')!==validIds.join('-')){
           sessions[urlCat]=createSessionFromIds(urlCat,validIds.slice(0,10));
@@ -1111,9 +1251,13 @@
         }
       }
     }
-    openCat(urlCat,false);
-  }else{
-    renderGrid();
-    updateCompletionBlock();
+    if(!sessions[urlCat]){sessions[urlCat]=drawFreshSession(urlCat);saveSessions();}
+    openSet.add(urlCat);
+  }
+  renderGrid();
+  updateCompletionBlock();
+  if(urlCat&&metaMap[urlCat]){
+    const el=itemEl(urlCat);
+    if(el)catsEl.scrollLeft=el.offsetLeft-catsEl.firstElementChild.offsetLeft;
   }
 })();
