@@ -9,14 +9,15 @@
 .qz-hd h2{margin:4px 0 0}
 .qz-hd p{margin:6px 0 0;color:var(--ink2);font-size:14.5px}
 
-/* 八區分類版面：單排左右滑動，每個題組框格同寬同高，超出頁面的部分延伸到視窗邊界 */
+/* 八區分類版面：單排左右滑動，左右邊界與下方「支持蠻野」框格對齊；電腦一次兩格、手機一次一格 */
 body{overflow-x:clip}
 .qz-grid{
   display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
-  margin:0 calc(50% - 50vw) -16px;padding:2px calc(50vw - 50%) 26px;scroll-padding-inline:calc(50vw - 50%)
+  margin:0 0 -16px;padding:2px 0 26px;scroll-padding-inline:0
 }
 .qz-grid::-webkit-scrollbar{display:none}
-.qz-grid>.qz-item{flex:0 0 min(84vw,460px);scroll-snap-align:start}
+.qz-grid>.qz-item{flex:0 0 calc((100% - 14px) / 2);min-width:0;scroll-snap-align:start}
+@media(max-width:640px){.qz-grid>.qz-item{flex-basis:100%}}
 .qz-arrows{display:flex;gap:8px}
 .qz-arrows button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--coral);background:var(--salt);color:var(--coral);font-size:17px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
 .qz-arrows button:hover{background:var(--coral);color:#fefefe}
