@@ -20,6 +20,7 @@
 .aw-c{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .aw-c h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;color:var(--th)}
 .aw-c p{margin:0;font-size:14px;line-height:1.72;color:var(--text)}
+.aw-c .aw-cimg{display:block;width:100%;height:auto;margin:0 0 12px;border-radius:10px}
 
 .aw-group{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .aw-group:first-of-type{margin-top:20px}
@@ -28,9 +29,12 @@
 .aw-ghead h3{margin:0 0 6px;font-family:var(--serif);font-size:21px;color:var(--ink);line-height:1.35}
 .aw-ghead p{margin:0;font-size:14.2px;line-height:1.72;color:var(--text);max-width:72ch}
 
-.aw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px;align-items:start}
-.aw-grid.aw-ctx-grid{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
-.aw-grid.aw-solo{grid-template-columns:minmax(260px,440px)}
+/* 每個區塊照片只排一排，固定框格寬度，多的往右滑 */
+.aw-row{display:flex;gap:14px;margin-top:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--thp) 60%,#fefefe) transparent;-webkit-overflow-scrolling:touch}
+.aw-row::-webkit-scrollbar{height:6px}
+.aw-row::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--thp) 60%,#fefefe);border-radius:6px}
+.aw-row>.aw-card{flex:0 0 280px;width:280px;scroll-snap-align:start;box-sizing:border-box}
+@media(max-width:640px){.aw-row>.aw-card{flex-basis:78vw;width:78vw}}
 .aw-card{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column}
 .aw-card .wk-z{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:9px;overflow:hidden}
 .aw-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px;background:#efe4d7;transition:transform .25s ease}
@@ -38,20 +42,15 @@
 .aw-card figcaption{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--th);margin:10px 0 4px;line-height:1.38}
 .aw-card p{margin:0;font-size:13.2px;line-height:1.68;color:var(--text)}
 
-.aw-card.aw-multi{padding:12px;overflow:hidden}
-.aw-mbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--thp) 45%,transparent)}
-.aw-mtitle{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--th);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.aw-mctrl{display:flex;align-items:center;gap:5px;flex:none}
-.aw-cnt{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--th);opacity:.85;margin-right:2px}
-.aw-mp,.aw-mn{width:26px;height:26px;border-radius:50%;border:1px solid color-mix(in srgb,var(--th) 45%,#fefefe);background:#fefefe;color:var(--th);font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,color .15s}
-.aw-mp:hover,.aw-mn:hover{background:var(--th);color:#fefefe}
-.aw-mp:disabled,.aw-mn:disabled{opacity:.3;cursor:default;background:#fefefe;color:var(--th)}
-.aw-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* 多張照片的框格：外觀與單張相同，框內左右滑，圓點疊在照片下緣 */
+.aw-card.aw-multi{position:relative;overflow:hidden}
+.aw-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .aw-track::-webkit-scrollbar{display:none}
 .aw-slide{flex:0 0 100%;width:100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;box-sizing:border-box}
-.aw-dots{display:flex;justify-content:center;gap:5px;margin-top:8px;padding-top:4px}
-.aw-dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:color-mix(in srgb,var(--th) 26%,transparent);cursor:pointer;transition:transform .15s,background .15s}
-.aw-dots button.on{background:var(--th);transform:scale(1.25)}
+.aw-dots{position:absolute;left:12px;right:12px;top:calc(12px + (254px * .75) - 20px);display:flex;justify-content:center;gap:6px;pointer-events:none}
+@media(max-width:640px){.aw-dots{top:calc(12px + ((78vw - 26px) * .75) - 20px)}}
+.aw-dots button{pointer-events:auto;width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(254,254,254,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s,background .15s}
+.aw-dots button.on{background:#fefefe;transform:scale(1.3)}
 
 .aw-story{margin:14px 0 4px;padding:16px 20px;border-radius:12px;background:color-mix(in srgb,var(--thp) 18%,#fefefe);border:1px solid color-mix(in srgb,var(--thp) 50%,#fefefe)}
 .aw-story p{margin:0;font-size:14.2px;line-height:1.75;color:var(--text)}
@@ -70,7 +69,7 @@
     </div>
     <span class="thchip">原住民族權益</span><div class="issue">台灣蠻野心足生態協會 ・ 議題走讀</div>
     <h1>走進德卡倫與澳花：<br><em>和平廠旁的日常</em></h1>
-    <p>從 4 月與海外留學機構 CET Taiwan 合辦的兩天一夜田野訪談，到 11 月蠻野自主帶領的澳花議題走讀，我們沿著鐵道與蘇花廊道走進聚落。本頁將重要判決里程碑、部落歷史紋理與兩場走讀紀錄分區整理，看見工業設施旁的真實生活與地方守護。</p>
+    <p>澳花部落與台泥和平廠只隔一條和平溪。2026 年我們兩度走進這裡：4 月與 CET Taiwan 合辦兩天一夜田野訪談，11 月由蠻野自主帶領議題走讀。先看判決為什麼重要、部落從哪裡來，再照時間順序走一遍兩趟路線。</p>
     <nav class="hnav">
       <a href="#ruling">112 上 487 判決</a>
       <a href="#background">部落脈絡</a>
@@ -87,11 +86,11 @@
     <div class="fact"><b>2<small class="cj">場</small></b><span>2026 年走讀與田野訪談（04.17–18、11.07–08）</span></div>
     <div class="fact"><b>3<small class="cj">公里</small></b><span>澳花聚落與台泥和平廠、和平工業區之間的距離</span></div>
     <div class="fact"><b>1/4<small class="cj">人口</small></b><span>部落中從事砂石與貨運卡車駕駛的就業比例</span></div>
-    <div class="fact"><b>150<small class="cj">公噸/天</small></b><span>台泥和平廠以氣化爐搭配水泥窯代燒的花蓮生活垃圾</span></div>
+    <div class="fact"><b>200<small class="cj">公噸/天</small></b><span>台泥和平廠協同水泥窯焚燒的廢棄物量（最高行政法院判決認定，約數）</span></div>
   </div>
 
   <section id="ruling" class="aw-scope" data-nav="112 上 487 判決">
-    <div class="kicker">重要里程碑</div>
+    <div class="kicker">一｜為什麼關心澳花</div>
     <h2>最高行政法院 112 年度上字第 487 號判決（2025 年 6 月）</h2>
     <p class="lede">2020 年台泥和平廠簽訂 BOO 契約新增氣化爐代燒花蓮垃圾，卻僅經環境差異分析審查通過，未踐行《原住民族基本法》第 21 條諮商同意程序；德卡倫與克尼布部落及民間團體遂於 2021 年提起撤銷環差行政訴訟。</p>
     <div class="aw-ruling">
@@ -105,7 +104,7 @@
         <a href="https://www.wildatheart.org.tw/posts/2633" target="_blank" rel="noopener">蠻野更一審記者會聲明 ↗</a>
       </div>
     </div>
-    <div class="aw-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+    <div class="aw-row">
       <figure class="aw-card">
         <button class="wk-z" type="button" aria-label="看全圖：傳統領域劃設爭議與和平溪沖積扇"><img src="../img/aohua/04-7786.jpg" alt="傳統領域劃設爭議與和平溪沖積扇簡報" loading="lazy"></button>
         <figcaption>傳統領域與 112 上 487 判決脈絡</figcaption>
@@ -119,30 +118,33 @@
       <figure class="aw-card">
         <button class="wk-z" type="button" aria-label="看全圖：「環評還是環差」法規爭點解析"><img src="../img/aohua/04-7789.jpg" alt="環評還是環差的法律爭點解析" loading="lazy"></button>
         <figcaption>環評還是環差：開發性質變更</figcaption>
-        <p>以兩座水泥窯搭配氣化爐代燒每日逾 150 公噸生活垃圾，已涉及廢棄物處理新污染風險，絕非僅以環差即可輕易帶過的既有工廠調整。</p>
+        <p>以水泥窯搭配氣化爐代燒每日約 200 公噸廢棄物，已涉及廢棄物處理新污染風險，絕非僅以環差即可輕易帶過的既有工廠調整。</p>
       </figure>
     </div>
   </section>
 
   <section id="background" class="aw-scope" data-nav="部落脈絡">
-    <div class="kicker">部落脈絡</div>
+    <div class="kicker">二｜部落從哪裡來</div>
     <h2>Klesan 流域上的澳花與德卡倫</h2>
     <p class="lede">澳花村（德卡倫 Rgayung 部落）位於宜蘭縣南澳鄉最南端、和平溪（舊稱大濁水溪）左岸與支流楓溪匯流處北方，轄區包含下村、上村與擁有「Blihun 漢本遺址」的漢本聚落，土地總面積約 1,220.7643 公頃、約 296 戶，近年戶籍人口約千人。三面環山面海的地理位置與跨族群移住史，交織出獨具韌性的生活共同圈。</p>
     <div class="aw-ctx">
       <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="日治時期 kmuyaw、bbukekay、kbbu、klmwan 四社集團移住至澳花，形成宜蘭克里奧爾語"><rect width="240" height="96" rx="10" fill="#f7e8df"/><g font-size="8" fill="#5c2713" text-anchor="middle"><rect x="10" y="9" width="76" height="17" rx="8.5" fill="#fefefe" stroke="#d88a68"/><text x="48" y="20.5">kmuyaw</text><rect x="10" y="30" width="76" height="17" rx="8.5" fill="#fefefe" stroke="#d88a68"/><text x="48" y="41.5">bbukekay</text><rect x="10" y="51" width="76" height="17" rx="8.5" fill="#fefefe" stroke="#d88a68"/><text x="48" y="62.5">kbbu</text><rect x="10" y="72" width="76" height="17" rx="8.5" fill="#fefefe" stroke="#d88a68"/><text x="48" y="83.5">klmwan</text></g><g stroke="#a24c27" stroke-width="1.2" fill="none"><path d="M90 17.5L140 46"/><path d="M90 38.5L140 47"/><path d="M90 59.5L140 49"/><path d="M90 80.5L140 50"/><path d="M137 44L144 48L137 52" stroke-width="1.6"/></g><rect x="150" y="22" width="80" height="44" rx="8" fill="#a24c27"/><text x="190" y="42" font-size="12" font-weight="700" fill="#fefefe" text-anchor="middle">澳花</text><text x="190" y="56" font-size="7.5" fill="#fefefe" text-anchor="middle">Rgayung</text><text x="190" y="84" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">宜蘭克里奧爾語</text></svg>
         <h3>集團移住與「宜蘭克里奧爾語」</h3>
         <p>日治時期殖民政府進入泰雅族 klesan 流域，透過集團移住將 kmuyaw、bbukekay、kbbu 與 klmwan 四社集中遷居至現今澳花位置，奠定 Rgayung 部落的多元群體構成；戰後復有太魯閣、阿美、客家與漢人因工作遷居於此。由於日常交談長期夾雜族語與日語，當地至今仍保有極為罕見的「宜蘭克里奧爾語」。</p>
       </div>
       <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="和平溪一側是部落，約四分之一勞動人口開卡車；對岸是港、廠、電、礦組成的工業區"><rect width="240" height="96" rx="10" fill="#f7e8df"/><path d="M22 62V44L36 32L50 44V62Z" fill="#d88a68"/><path d="M58 62V46L70 36L82 46V62Z" fill="#a24c27"/><text x="52" y="86" font-size="7.5" fill="#5c2713" text-anchor="middle">約 1/4 勞動人口開卡車</text><rect x="110" y="8" width="18" height="66" fill="#cfe0ea"/><text x="119" y="86" font-size="7.5" fill="#224c6a" text-anchor="middle">和平溪</text><path d="M134 26Q119 12 98 26" fill="none" stroke="#a24c27" stroke-width="1" stroke-dasharray="2 2"/><g font-size="11" font-weight="700" fill="#fefefe" text-anchor="middle"><rect x="140" y="12" width="40" height="24" rx="5" fill="#a24c27"/><text x="160" y="28">港</text><rect x="186" y="12" width="40" height="24" rx="5" fill="#a24c27"/><text x="206" y="28">廠</text><rect x="140" y="42" width="40" height="24" rx="5" fill="#a24c27"/><text x="160" y="58">電</text><rect x="186" y="42" width="40" height="24" rx="5" fill="#a24c27"/><text x="206" y="58">礦</text></g><text x="183" y="86" font-size="7.5" fill="#5c2713" text-anchor="middle">和平工業複合區</text></svg>
         <h3>「卡車村」與和平工業複合區</h3>
         <p>戰後政策延伸與 1970 年代礦業東移，使和平溪對岸逐步匯集採礦、水泥廠、火力發電廠與專用港（「港、廠、電、礦」）。部落過去曾盛行枇杷種植與社區楓樹營造，如今則約四分之一勞動人口駕駛砂石或貨運卡車維生；在就業依賴與三公里外的工業粉塵之間，族人每日都在尋求生活與環境的平衡。</p>
       </div>
       <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="部落自治理協會以紅外線相機、狩獵回報、槍枝健檢，與林業單位以契約共管山林"><rect width="240" height="96" rx="10" fill="#f7e8df"/><g font-size="8" fill="#5c2713" text-anchor="middle"><rect x="10" y="14" width="74" height="18" rx="9" fill="#fefefe" stroke="#d88a68"/><text x="47" y="26">紅外線相機</text><rect x="10" y="39" width="74" height="18" rx="9" fill="#fefefe" stroke="#d88a68"/><text x="47" y="51">狩獵回報</text><rect x="10" y="64" width="74" height="18" rx="9" fill="#fefefe" stroke="#d88a68"/><text x="47" y="76">槍枝健檢</text></g><g stroke="#a24c27" stroke-width="1.2" fill="none"><path d="M88 23L100 46"/><path d="M88 48H100"/><path d="M88 73L100 50"/><path d="M97 44L104 48L97 52" stroke-width="1.6"/></g><rect x="108" y="28" width="58" height="40" rx="7" fill="#a24c27"/><g font-size="8" font-weight="700" fill="#fefefe" text-anchor="middle"><text x="137" y="45">部落自治</text><text x="137" y="57">理協會</text></g><g stroke="#a24c27" stroke-width="1.4" fill="none"><path d="M170 48H186"/><path d="M174 44L169 48L174 52"/><path d="M182 44L187 48L182 52"/></g><text x="178" y="38" font-size="7.5" fill="#a24c27" text-anchor="middle">契約</text><rect x="190" y="28" width="42" height="40" rx="7" fill="#fefefe" stroke="#a24c27" stroke-width="1.2"/><g font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle"><text x="211" y="45">林業</text><text x="211" y="57">單位</text></g><text x="170" y="86" font-size="7.5" fill="#5c2713" text-anchor="middle">山林共管</text></svg>
         <h3>契約化山林共管與自我守護</h3>
         <p>面對狩獵文化隨現代法制而式微，部落於 2020 年成立「德卡倫泰雅自然資源暨文化自治理協會」，投入紅外線相機監測、狩獵數量回報與槍枝健檢，與林業單位以契約精神推動山林共管，讓世代獵人與返鄉青年重新建立對土地的話語權。</p>
       </div>
     </div>
-    <div class="aw-grid aw-ctx-grid">
+    <div class="aw-row">
       <figure class="aw-card">
         <button class="wk-z" type="button" aria-label="看全圖：德卡倫部落葉形導覽地圖"><img src="../img/aohua/2604-1.jpg" alt="德卡倫部落葉形導覽地圖" loading="lazy"></button>
         <figcaption>沖積扇上的聚落座標</figcaption>
@@ -154,11 +156,6 @@
         <p>屹立在部落對岸的水泥旋窯預熱塔，也是近年新增氣化爐、投入生活垃圾協同處理的核心爭議設施。</p>
       </figure>
       <figure class="aw-card">
-        <button class="wk-z" type="button" aria-label="看全圖：部落街道建築與山邊聚落的環境對比"><img src="../img/aohua/04-7879.jpg" alt="部落街道日常建築與山邊聚落" loading="lazy"></button>
-        <figcaption>山邊聚落與生活日常</figcaption>
-        <p>聚落巷道裡的低矮民宅與日常車輛緊靠陡峭群山，呈現工業廊道邊緣最樸實的部落街道風景。</p>
-      </figure>
-      <figure class="aw-card">
         <button class="wk-z" type="button" aria-label="看全圖：守護與看顧村民的眼睛圖樣"><img src="../img/aohua/04-7897.jpg" alt="部落牆面上的菱形眼睛圖樣" loading="lazy"></button>
         <figcaption>守護與看顧村民的眼睛</figcaption>
         <p>部落公共牆面上的泰雅菱形「眼睛」圖樣，象徵祖靈與族人彼此看顧、守望聚落平安的文化信念。</p>
@@ -167,22 +164,18 @@
   </section>
 
   <section id="walk-04" class="aw-scope" data-nav="2026.04 田野訪談">
-    <div class="kicker">走讀紀實一</div>
+    <div class="kicker">三｜4 月田野訪談</div>
     <h2>2026.04.17–18｜CET 澳花議題兩天一夜田野訪談團</h2>
-    <p class="lede">與海外留學機構 CET Taiwan 合辦的兩天一夜田野訪談，由退休主任 Hayung Nokan 哈勇諾幹、蠻野研究專員楊純宜、德卡倫狩獵協會獵人與澳花國小石玉凰（Aban）老師共同領路，從部落傳領歷史出發，實地走進工業區海岸與聚落日常。</p>
+    <p class="lede">第一晚在部落餐桌上聽族人講自己的歷史；隔天上午跨過和平溪看工廠與海岸，中午回到部落吃颱風天的午餐，下午跟著獵人與老師認識山林與聚落日常。帶路的有澳花國小退休主任 Hayung Nokan 哈勇諾幹、德卡倫狩獵協會獵人、澳花國小石玉凰（Aban）老師與蠻野研究專員。</p>
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.04.17</span>
-        <h3>迎賓晚宴菜色 ＆ 德卡倫部落的傳領與歷史</h3>
+        <span class="aw-gdate">04.17 晚上</span>
+        <h3>在餐桌上認識德卡倫</h3>
         <p>首夜在 HANA 民宿由部落準備泰雅風味自助晚餐與鹽烤魚展開交流；隨後邀請澳花國小退休主任 Hayung Nokan（哈勇諾幹）主講德卡倫的傳領與經濟變遷，從集團移住史一路談到部落依賴礦業的勞動處境與諮商同意核心，協會創辦人文魯彬亦在場與族人對話。</p>
       </div>
-      <div class="aw-grid">
+      <div class="aw-row">
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">迎賓晚宴菜色</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 3</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：迎賓晚宴自助桌上的部落料理"><img src="../img/aohua/04-7743.jpg" alt="擺滿竹筒飯、蕉葉糯米、香腸與鮮蔬肉品的室內迎賓長桌" loading="lazy"></button>
@@ -208,49 +201,17 @@
       </div>
     </div>
 
-    <div class="aw-group">
-      <div class="aw-ghead">
-        <span class="aw-gdate">2026.04.18</span>
-        <h3>部落的早安現場</h3>
-        <p>隔天清晨大家在部落早餐店用餐，品嚐蛋餅、蘿蔔糕、雞米花與草莓吐司等日常餐點，在出發走讀廠區之前感受和平與澳花早晨的生活節奏。</p>
-      </div>
-      <div class="aw-grid aw-solo">
-        <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">部落早餐店的清晨餐點</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
-          <div class="aw-track">
-            <figure class="aw-slide">
-              <button class="wk-z" type="button" aria-label="看全圖：部落早餐店的蛋餅、蘿蔔糕與飲品"><img src="../img/aohua/04-7782.jpg" alt="擺在部落早餐店桌上的蛋餅、蘿蔔糕、雞米花與飲料" loading="lazy"></button>
-              <figcaption>部落早餐店的早點（一）</figcaption>
-              <p>熱騰騰上桌的煎蛋餅、香酥蘿蔔糕、雞米花與紅茶奶茶，是許多趕早出車與上工居民出發前的日常能量補給。</p>
-            </figure>
-            <figure class="aw-slide">
-              <button class="wk-z" type="button" aria-label="看全圖：早餐店草莓厚片、蛋餅與炸物拼盤"><img src="../img/aohua/04-7783.jpg" alt="擺著草莓果醬吐司、蛋餅與雞米花的早餐盤" loading="lazy"></button>
-              <figcaption>部落早餐店的早點（二）</figcaption>
-              <p>草莓果醬吐司配上一份蛋餅與點心，簡單樸實的台式早點陪伴大家迎接上午的和平廠區與海岸踏查。</p>
-            </figure>
-          </div>
-          <div class="aw-dots"></div>
-        </div>
-      </div>
-    </div>
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.04.18</span>
-        <h3>和平廠區導覽、低碳宣稱與即時監測檢視</h3>
-        <p>上午由蠻野原住民議題研究專員、同時也是本案原告之一的楊純宜帶領走讀團跨過和平溪，介紹工業區成立背景與部落互動關係，實際檢視水泥廠對外的低碳再生能源宣稱展示與 CEMS 煙道即時監測看板。</p>
+        <span class="aw-gdate">04.18 上午</span>
+        <h3>跨過和平溪：工廠怎麼介紹自己</h3>
+        <p>上午由蠻野原住民議題研究專員（也是本案原告之一）帶大家跨過和平溪，介紹工業區的成立背景與部落的關係，再看水泥廠對外展示的低碳宣稱與 CEMS 煙道即時監測看板。</p>
       </div>
-      <div class="aw-grid">
-        <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：研究員楊純宜講解和平產業佈局"><img src="../img/aohua/04-7797.jpg" alt="研究員楊純宜於模型展示牆前講解和平產業佈局" loading="lazy"></button><figcaption>產業佈局與部落關係講解</figcaption><p>研究員楊純宜指著和平工業區空拍示意牆，現場說明水泥與廢棄物處理廠的空間規劃如何緊鄰聚落，並影響居民長年的生活環境。</p></figure>
+      <div class="aw-row">
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：研究員講解和平產業佈局"><img src="../img/aohua/04-7797.jpg" alt="研究員於模型展示牆前講解和平產業佈局" loading="lazy"></button><figcaption>產業佈局與部落關係講解</figcaption><p>研究員指著和平工業區空拍示意牆，現場說明水泥與廢棄物處理廠的空間規劃如何緊鄰聚落，並影響居民長年的生活環境。</p></figure>
         <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：水泥窯"><img src="../img/aohua/04-7779.jpg" alt="雙座並列的水泥旋窯預熱塔設施" loading="lazy"></button><figcaption>水泥窯</figcaption><p>近看高聳的水泥旋窯塔體；部落持續質疑在未重辦環評下導入氣化爐代燒家戶垃圾所帶來的複合風險。</p></figure>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">企業的低碳宣稱</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 3</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：水泥窯協同處理的企業低碳宣稱展板"><img src="../img/aohua/04-7802.jpg" alt="展示「和平廠低碳製程：水泥窯協同處理技術」的廠區展板" loading="lazy"></button>
@@ -271,10 +232,6 @@
           <div class="aw-dots"></div>
         </div>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">台泥即時監測系統看板</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：台泥即時監測系統看板全貌"><img src="../img/aohua/04-7805.jpg" alt="台泥和平環保 CEMS 煙道排放即時監測電子看板" loading="lazy"></button>
@@ -282,7 +239,7 @@
               <p>廠區對外公開煙道與氣化爐排放數據的 CEMS 電子看板，顯示粒狀物、硫氧化物、氮氧化物與氯化氫等即時讀數。</p>
             </figure>
             <figure class="aw-slide">
-              <button class="wk-z" type="button" aria-label="看全圖：研究員指著監測看板解說數據變化"><img src="../img/aohua/04-7806.jpg" alt="研究員楊純宜指著即時監測看板為學員解析排放數值變化" loading="lazy"></button>
+              <button class="wk-z" type="button" aria-label="看全圖：研究員指著監測看板解說數據變化"><img src="../img/aohua/04-7806.jpg" alt="研究員指著即時監測看板為學員解析排放數值變化" loading="lazy"></button>
               <figcaption>台泥即時監測系統看板（二）</figcaption>
               <p>研究員現場解說長期觀察經驗：看板上偶見數值短暫衝高超標、卻隨即迅速跳回合法標準內的現象，更顯外部監督與公開原始紀錄的重要。</p>
             </figure>
@@ -294,11 +251,11 @@
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.04.18</span>
-        <h3>和平工業區海堤、礫石灘與海洋溫差發電爭議</h3>
+        <span class="aw-gdate">04.18 上午</span>
+        <h3>溪口海岸：防風林、礫石灘與礦車</h3>
         <p>接著沿和平火力發電廠旁防風林走上和平溪口礫石灘。近年氣候變遷與上游開發造成河水變黑與水量改變，風飛沙落滿海岸林葉；而發電廠擬在當地推動的「海洋溫差發電」規劃欲砍除既有防風林並另覓異地補植，讓當地對能源轉型溝通過程充滿疑問。</p>
       </div>
-      <div class="aw-grid">
+      <div class="aw-row">
         <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：防風林後的和平電廠煙囪"><img src="../img/aohua/04-7826.jpg" alt="海岸防風林後方聳立的和平火力發電廠彩繪煙囪" loading="lazy"></button><figcaption>防風林後的煙囪</figcaption><p>海岸線上的濃密防風林直接阻擋東北季風與沙塵吹向內陸，林後即是火力發電廠煙囪；新計畫卻擬將部分現存防風林移除。</p></figure>
         <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：和平電廠與台泥廠旁的礫石灘"><img src="../img/aohua/2604-4.jpg" alt="緊鄰和平工業區的礫石灘與海岸線" loading="lazy"></button><figcaption>礫石灘</figcaption><p>開闊卻佈滿灰白風飛沙的溪口礫石灘，見證和平工業區港、廠、電開發帶給海岸與溪流沉積環境的劇烈改變。</p></figure>
         <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：礫石灘的淤泥與足跡"><img src="../img/aohua/04-7819.jpg" alt="礫石之間覆蓋深灰色細泥與踏過痕跡的灘地" loading="lazy"></button><figcaption>礫石灘的淤泥</figcaption><p>石縫與灘面覆蓋著深灰色細泥，乾燥強風吹起即成揚塵，映照出地方口中「黑水與風飛沙」的日常實景。</p></figure>
@@ -308,16 +265,12 @@
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.04.18</span>
-        <h3>部落颱風天的午餐：颱風麵與南澳醃大骨</h3>
-        <p>因地理位置三面環山面海、對外交通遇豪雨強震便容易中斷，家戶常備易保存的魚罐頭煮「颱風麵」，再搭配南澳泰雅族人以小米、鹽巴發酵醃製豬大骨熬出的經典醃大骨湯，讓大家從味覺認識防災與土地生活。</p>
+        <span class="aw-gdate">04.18 中午</span>
+        <h3>颱風天的午餐與獵人的山林</h3>
+        <p>部落三面環山面海，豪雨強震時對外交通容易中斷，家戶常備魚罐頭煮「颱風麵」，再配上以小米、鹽巴發酵醃製豬大骨熬成的南澳醃大骨湯。飯後認識 2020 年成立的德卡倫泰雅自然資源暨文化自治理協會：以紅外線相機調查、狩獵數量回報與槍枝健檢，與林業單位推動山林共管；接著在草地上體驗傳統射箭。</p>
       </div>
-      <div class="aw-grid aw-solo">
+      <div class="aw-row">
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">部落颱風天的午餐</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 4</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：重返民宿享用的部落午餐桌面"><img src="../img/aohua/04-7827.jpg" alt="HANA 民宿黃色帳篷下的豐盛部落午餐桌" loading="lazy"></button>
@@ -342,21 +295,7 @@
           </div>
           <div class="aw-dots"></div>
         </div>
-      </div>
-    </div>
-
-    <div class="aw-group">
-      <div class="aw-ghead">
-        <span class="aw-gdate">2026.04.18</span>
-        <h3>狩獵自主管理分享 ＆ 射箭體驗</h3>
-        <p>2020 年成立的德卡倫泰雅自然資源暨文化自治理協會，透過紅外線相機動物調查、狩獵數量回報與槍枝健檢，與林業單位以契約精神推動山林共管；午後也在草地上實地進行傳統射箭體驗。</p>
-      </div>
-      <div class="aw-grid aw-solo">
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">射箭體驗</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：山霧下的草地射箭體驗場"><img src="../img/aohua/04-7927.jpg" alt="雲霧群山環繞的草地上排列整齊的弓靶與學員進行射箭體驗" loading="lazy"></button>
@@ -376,18 +315,14 @@
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.04.18</span>
-        <h3>部落巡禮、藤編體驗與澳花國小老樟樹</h3>
-        <p>午後壓軸由澳花國小老師、同時也是狩獵協會第一任理事長的石玉凰（Aban）帶領走訪上、下部落。從空拍圖回望枇杷興衰與社區種植楓樹的營造經歷，沿著紅白菱形圍牆走近楓溪溪畔遙望工業區，再回到教室體驗黃藤編織與部落歷史介紹，最後探訪澳花國小老樟樹。</p>
+        <span class="aw-gdate">04.18 下午</span>
+        <h3>跟著 Aban 老師走部落</h3>
+        <p>下午由澳花國小老師、同時也是狩獵協會第一任理事長的石玉凰（Aban）帶領走訪上、下部落。從空拍圖回望枇杷興衰與社區種植楓樹的營造經歷，沿著紅白菱形圍牆走近楓溪溪畔遙望工業區，再回到教室體驗黃藤編織與部落歷史介紹，最後探訪澳花國小老樟樹。</p>
       </div>
-      <div class="aw-grid">
+      <div class="aw-row">
         <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：石玉凰 Aban 老師講解空拍地圖"><img src="../img/aohua/04-7851.jpg" alt="石玉凰 Aban 老師於「澳花 RGAYUNG／漢本 BLIHUN」空拍圖前導覽" loading="lazy"></button><figcaption>石玉凰（Aban）老師室內導覽</figcaption><p>Aban 老師指著空拍地圖回顧返鄉十餘年的社區營造觀察：從枇杷產業興衰、社區種楓樹故事，到青年在卡車貨運與環境正義之間的掙扎。</p></figure>
         <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：Aban 老師於葉形地圖前講解"><img src="../img/aohua/04-7885.jpg" alt="Aban 老師於戶外葉形「Kalan Rgayung」地景碑前解說" loading="lazy"></button><figcaption>從地圖走進聚落巷弄</figcaption><p>走出教室對照聚落入口的葉形地景導覽圖，一步步串聯上村聚落、楓溪支流與對岸工業區的空間距離。</p></figure>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">澳花街區日常與溪畔走讀</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：部落巷道與沿街社區樹木"><img src="../img/aohua/04-7888.jpg" alt="兩側紅白菱形矮牆與綠樹成蔭的部落道路上行走的走讀人群" loading="lazy"></button>
@@ -403,10 +338,6 @@
           <div class="aw-dots"></div>
         </div>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">藤編體驗與部落歷史介紹</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 5</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：講者手持黃藤介紹部落藤編文化"><img src="../img/aohua/04-7943.jpg" alt="講師手持處理好的長條黃藤在「黃藤 RATTAN」投影片前對學員解說" loading="lazy"></button>
@@ -442,23 +373,19 @@
   </section>
 
   <section id="walk-11" class="aw-scope" data-nav="2026.11 澳花走讀">
-    <div class="kicker">走讀紀實二</div>
+    <div class="kicker">四｜11 月議題走讀</div>
     <h2>2026.11.07–08｜蠻野澳花議題走讀</h2>
-    <p class="lede">2026 年 11 月初由蠻野團隊親自帶路，先後檢視台泥即時監測看板、逛進細雨中的和平部落運動會市集與炭火烤肉，品嚐檳榔雞湯與樹豆大骨「勇士湯」；翌日沿台九線步行經過和平村舊校區路線與山坡崩塌點，穿越限高涵洞拜訪和中吾谷子部落黑水虻循環據點、經歷殺豬分享料理、手包香蕉飯與共食午餐，最後走過海岸礫石灘與林蔭路徑回到和平車站。</p>
+    <p class="lede">這一趟由蠻野自主帶領。第一天看監測看板、逛和平部落運動會市集；第二天沿台九線走到和中吾谷子部落，中午手包香蕉飯，下午經過海岸與林蔭小徑，最後走到和平車站。</p>
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.11.07</span>
-        <h3>即時監測現場、和平部落運動會市集與澳花晚餐</h3>
+        <span class="aw-gdate">11.07</span>
+        <h3>監測看板、運動會市集與部落晚餐</h3>
         <p>第一天從和平產業設施與 CEMS 煙道即時監測看板現場解說出發，隨後走進細雨裡的和平部落運動會街邊市集與族人炭火旁話家常；晚上在澳花餐桌上享用檳榔雞湯、樹豆大骨「勇士湯」與多樣山林佳餚。</p>
       </div>
-      <div class="aw-grid">
-        <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：台泥即時監測看板現場解說"><img src="../img/aohua/11-1007.jpg" alt="研究專員楊純宜站在台泥和平廠即時監測看板前向團員逐項解說" loading="lazy"></button><figcaption>台泥即時監測看板現場解說</figcaption><p>研究專員楊純宜於廠區大門旁的電子監測看板前向走讀團說明各項空污數值代表意義，以及實地監督企業即時排放數據時的留意重點。</p></figure>
+      <div class="aw-row">
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：台泥即時監測看板現場解說"><img src="../img/aohua/11-1007.jpg" alt="研究專員站在台泥和平廠即時監測看板前向團員逐項解說" loading="lazy"></button><figcaption>台泥即時監測看板現場解說</figcaption><p>研究專員於廠區大門旁的電子監測看板前向走讀團說明各項空污數值代表意義，以及實地監督企業即時排放數據時的留意重點。</p></figure>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">和平部落運動會街邊市集</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：細雨中熱鬧展開的運動會街道市集"><img src="../img/aohua/11-1014.jpg" alt="撐著雨傘穿梭在紅色帳篷攤販街區的居民與走讀成員" loading="lazy"></button>
@@ -474,10 +401,6 @@
           <div class="aw-dots"></div>
         </div>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">屋簷下的炭火烤肉</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：部落長輩在屋簷炭火桶旁聊天"><img src="../img/aohua/11-1026.jpg" alt="兩位部落長輩坐在鐵皮屋簷下的鐵桶炭火爐旁親切交談" loading="lazy"></button>
@@ -498,16 +421,12 @@
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.11.08</span>
-        <h3>台九線步行、山坡坍塌觀察、黑水虻據點與野地足跡</h3>
+        <span class="aw-gdate">11.08 上午</span>
+        <h3>沿台九線走到和中吾谷子部落</h3>
         <p>翌日早晨沿台九線步行穿梭和平村街區與已停用的舊國小校區路線，舉目可見聚落後方山體滑坡與裸露溝痕；接著穿越限高水泥涵洞走進和平村和中吾谷子部落，實地認識處理有機廢棄物的「黑水虻循環據點」，並在林間荒地觀察山豬翻拱土壤與野生動物足印。</p>
       </div>
-      <div class="aw-grid">
+      <div class="aw-row">
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">山坡坍塌與裸露溝痕</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：民宅後方山體出現長條坍塌痕跡"><img src="../img/aohua/11-1056.jpg" alt="聚落鐵皮屋頂後方高聳霧山坡面上的垂直土石坍塌帶" loading="lazy"></button>
@@ -523,10 +442,6 @@
           <div class="aw-dots"></div>
         </div>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">台九線和平村道路步行</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 3</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：沿台九線和平路街區徒步前進"><img src="../img/aohua/11-1057.jpg" alt="走在台九線和平路邊的走讀成員，身旁緊鄰高聳山壁與省道車流" loading="lazy"></button>
@@ -547,10 +462,6 @@
           <div class="aw-dots"></div>
         </div>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">穿越涵洞・前往和中吾谷子部落</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：走向鐵公路下方限高水泥涵洞"><img src="../img/aohua/11-1062.jpg" alt="走讀成員走向「限高 2.5 公尺」水泥箱涵入口通道" loading="lazy"></button>
@@ -567,10 +478,6 @@
         </div>
         <figure class="aw-card"><button class="wk-z" type="button" aria-label="看全圖：手捧黑水虻幼蟲展示有機分解"><img src="../img/aohua/11-1064.jpg" alt="手心捧著滿滿淡褐色活躍黑水虻幼蟲，下方為藍色養殖層架" loading="lazy"></button><figcaption>黑水虻循環據點：把廚餘變回養分</figcaption><p>在和中吾谷子部落據點近看養殖盤裡活力十足的黑水虻幼蟲；透過小規模生物分解廚餘，能轉化為有機肥與蟲體蛋白，證明廢棄物除了進水泥窯焚燒外還有友善土地的解答。</p></figure>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">野地動物足跡與林邊觀察</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 4</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：族人蹲地指出山豬翻拱過的泥坑"><img src="../img/aohua/11-1072.jpg" alt="在地夥伴與團員蹲在草地泥坑旁察看山豬覓食翻拱的痕跡" loading="lazy"></button>
@@ -600,48 +507,15 @@
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.11.08</span>
-        <h3>殺豬後的料理與分享文化、香蕉飯實作與部落午餐</h3>
-        <p>回到部落正好遇上維繫泰雅社會互助網絡的殺豬與分食日——儀式從長老向祖靈祈禱展開，男性放血火烤、女性細心刷洗切塊，並從每個部位取下一小塊獻給祖靈與過世親人，再盡量將各部位均分給親友鄰家。午後大家跟著研究員一起手包「香蕉飯」，並享用滿桌以刺蔥、馬告、樹豆與山產烹煮的家常午宴。</p>
+        <span class="aw-gdate">11.08 中午</span>
+        <h3>手包香蕉飯與部落午餐</h3>
+        <p>回到部落，大家跟著研究員手包「香蕉飯」，再一起享用以刺蔥、馬告、樹豆與山產烹煮的家常午餐。</p>
       </div>
-      <div class="aw-grid">
+      <div class="aw-row">
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">殺豬後的料理與分享文化</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 4</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
-              <button class="wk-z" type="button" aria-label="看全圖：麻油老薑大火炒出的豬肝與內臟料理"><img src="../img/aohua/11-1095.jpg" alt="鐵盤上熱氣騰騰的薑片炒豬肝與豬腸料理" loading="lazy"></button>
-              <figcaption>祈福獻祭與各部位分享（一）</figcaption>
-              <p>殺豬儀式由長老以族語向祖靈禱告展開，隨後分工處理與取下各部位敬獻祖靈；上桌的麻油薑片爆炒鮮嫩豬肝與內臟，讓全豬每一分食材都不被浪費。</p>
-            </figure>
-            <figure class="aw-slide">
-              <button class="wk-z" type="button" aria-label="看全圖：加入酸菜熬煮的鮮甜大骨豬肉湯"><img src="../img/aohua/11-1096.jpg" alt="大鍋裡滾煮著酸菜、豬肉塊與大骨的清甜高湯" loading="lazy"></button>
-              <figcaption>祈福獻祭與各部位分享（二）</figcaption>
-              <p>切剩下的骨邊肉與大骨加入酸菜滾煮一大鍋熱湯，呼應泰雅分工後共同起鍋照料在場所有親友鄰里的日常精神。</p>
-            </figure>
-            <figure class="aw-slide">
-              <button class="wk-z" type="button" aria-label="看全圖：傳統方式熬煮的豬血與內臟清湯"><img src="../img/aohua/11-1097.jpg" alt="大湯鍋內盛滿血塊與處理乾淨的內臟湯品" loading="lazy"></button>
-              <figcaption>祈福獻祭與各部位分享（三）</figcaption>
-              <p>講究將全豬妥善運用的傳統湯品，集結現宰豬隻的新鮮血塊與內臟慢煮暖身；其餘肉塊則照「均分共享」原則配齊不同部位送給親友鄰家。</p>
-            </figure>
-            <figure class="aw-slide">
-              <button class="wk-z" type="button" aria-label="看全圖：現煎焦香五花肉與鮮切瘦肉塊"><img src="../img/aohua/11-1098.jpg" alt="盤中金黃焦香的現煎五花肉片與軟嫩精肉" loading="lazy"></button>
-              <figcaption>祈福獻祭與各部位分享（四）</figcaption>
-              <p>不加多餘調味直接乾煎得外皮金黃焦脆的五花肉與厚切精肉，當鄰家也分享食物時同樣會回贈這份心意，牽緊整座部落的互助網絡。</p>
-            </figure>
-          </div>
-          <div class="aw-dots"></div>
-        </div>
-        <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">傳統香蕉飯實作體驗</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 4</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
-          <div class="aw-track">
-            <figure class="aw-slide">
-              <button class="wk-z" type="button" aria-label="看全圖：研究員桌邊示範香蕉飯包法"><img src="../img/aohua/11-1104.jpg" alt="研究員楊純宜站在桌邊一邊說解一邊示範傳統香蕉飯做法" loading="lazy"></button>
+              <button class="wk-z" type="button" aria-label="看全圖：研究員桌邊示範香蕉飯包法"><img src="../img/aohua/11-1104.jpg" alt="研究員站在桌邊一邊說解一邊示範傳統香蕉飯做法" loading="lazy"></button>
               <figcaption>研究員示範香蕉飯</figcaption>
               <p>研究員在長桌邊示範傳統上山隨身主食「香蕉飯」的做法，說明香蕉甜度、糯米比例與芭蕉葉包綁訣竅。</p>
             </figure>
@@ -664,10 +538,6 @@
           <div class="aw-dots"></div>
         </div>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">部落家常午餐菜色</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 9</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：擺滿豐盛菜色的部落午宴長桌"><img src="../img/aohua/11-1121.jpg" alt="長桌上擺滿十餘道部落家常料理、湯麵、沙拉與肉品的午宴全景" loading="lazy"></button>
@@ -722,19 +592,15 @@
 
     <div class="aw-group">
       <div class="aw-ghead">
-        <span class="aw-gdate">2026.11.08</span>
-        <h3>太平洋礫石灘、林蔭路徑與和平車站鐵道動線</h3>
+        <span class="aw-gdate">11.08 下午</span>
+        <h3>海岸、林蔭小徑與和平車站</h3>
         <p>午後走回太平洋畔開闊的礫石海岸與綠林遮蔭山徑，感受海浪聲與聚落背後翠綠山谷；行程最終站抵達和平火車站，實地體驗為何在增設多條廠區貨運股道之後，在地住民與長輩出入月台的地下步行路徑會變得如此漫長。</p>
       </div>
       <div class="aw-story">
         <p>原本的地方車站並不需繞行如此遠路；但因台泥增設多條運礦專用股道，旅客與住民進出月台皆必須行經長距離地下穿越道——一般人快步大約五分鐘，對行動較慢的長輩與當地居民卻要走上十五到三十分鐘，甚至讓許多人因此漸漸失去搭火車出門的意願。</p>
       </div>
-      <div class="aw-grid">
+      <div class="aw-row">
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">太平洋礫石灘與石塔</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：太平洋海岸開闊礫石灘"><img src="../img/aohua/11-1145.jpg" alt="白浪拍岸、遠方可見礦業運輸設施與海港輪廓的太平洋開闊礫石灘" loading="lazy"></button>
@@ -750,10 +616,6 @@
           <div class="aw-dots"></div>
         </div>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">林蔭小徑與山間彎道</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 2</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：密林拱衛的鋪面山間通道"><img src="../img/aohua/11-1212.jpg" alt="兩側姑婆芋與熱帶山林植披掩映、走讀隊伍緩步前行的林蔭道路" loading="lazy"></button>
@@ -769,10 +631,6 @@
           <div class="aw-dots"></div>
         </div>
         <div class="aw-card aw-multi">
-          <div class="aw-mbar">
-            <span class="aw-mtitle">和平車站與運礦鐵道空間</span>
-            <div class="aw-mctrl"><span class="aw-cnt">1 / 5</span><button class="aw-mp" type="button" aria-label="上一張">‹</button><button class="aw-mn" type="button" aria-label="下一張">›</button></div>
-          </div>
           <div class="aw-track">
             <figure class="aw-slide">
               <button class="wk-z" type="button" aria-label="看全圖：和平車站地下穿越道"><img src="../img/aohua/11-1225.jpg" alt="筆直延伸於多條鐵軌下方的長距離和平車站地下穿越道" loading="lazy"></button>
@@ -807,9 +665,9 @@
   </section>
 
   <section id="project" data-nav="德卡倫案專案">
-    <div class="kicker">相關議題專案</div>
+    <div class="kicker">延伸閱讀</div>
     <h2>台泥和平廠代燒垃圾（德卡倫案）</h2>
-    <p class="lede">想了解德卡倫部落六年多來從抗爭、環差審查、行政訴訟到最高行政法院 112 年度上字第 487 號判決與更一審的完整訴求、諮商同意圖解及案件時間軸，可點入下方專案頁查看。</p>
+    <p class="lede">德卡倫部落六年多來從抗爭、環差審查、行政訴訟到 112 年度上字第 487 號判決與更一審的完整訴求、諮商同意圖解與案件時間軸，都整理在專案頁。</p>
     <div class="more">
       <a class="th-indig" href="tcc-hoping.html">台泥和平廠代燒垃圾（德卡倫案）<small>看完整訴求、諮商同意圖解與時間軸 →</small></a>
       <a class="th-indig" href="mining.html">礦業法修法・還我土地<small>看礦業法修法與補辦諮商同意追蹤 →</small></a>
@@ -829,7 +687,7 @@
 <script>
 document.querySelectorAll('.aw-multi').forEach(card=>{
   const track=card.querySelector('.aw-track'),slides=[...card.querySelectorAll('.aw-slide')];
-  const cnt=card.querySelector('.aw-cnt'),prev=card.querySelector('.aw-mp'),next=card.querySelector('.aw-mn'),dotsWrap=card.querySelector('.aw-dots');
+  const dotsWrap=card.querySelector('.aw-dots');
   if(!track||!slides.length)return;
   const dots=slides.map((_,i)=>{
     const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`第 ${i+1} 張`);
@@ -840,13 +698,8 @@ document.querySelectorAll('.aw-multi').forEach(card=>{
   const sync=()=>{
     const w=track.clientWidth||1;
     idx=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/w)));
-    if(cnt)cnt.textContent=`${idx+1} / ${slides.length}`;
-    if(prev)prev.disabled=idx<=0;
-    if(next)next.disabled=idx>=slides.length-1;
     dots.forEach((d,k)=>d.classList.toggle('on',k===idx));
   };
-  if(prev)prev.onclick=()=>track.scrollTo({left:track.clientWidth*Math.max(0,idx-1),behavior:'smooth'});
-  if(next)next.onclick=()=>track.scrollTo({left:track.clientWidth*Math.min(slides.length-1,idx+1),behavior:'smooth'});
   track.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});
   window.addEventListener('resize',sync,{passive:true});
   sync();

@@ -48,7 +48,7 @@ window.P={
     ]
    },
    {
-    img:`<svg viewBox="0 0 160 80" role="img" aria-label="水泥窯與氣化爐代燒生活垃圾帶來新增污染類型，應重新辦理環評與諮商"><rect width="160" height="80" fill="#f7e8df"/><rect x="24" y="34" width="22" height="36" rx="2" fill="#d88a68"/><rect x="52" y="26" width="20" height="44" rx="2" fill="#a24c27"/><path d="M56 20C58 14 66 14 68 20" fill="none" stroke="#a24c27" stroke-width="1.5"/><path d="M84 48H100" stroke="#a24c27" stroke-width="2"/><path d="M95 43L102 48L95 53" fill="none" stroke="#a24c27" stroke-width="1.8"/><rect x="110" y="30" width="28" height="40" rx="3" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="124" y="47" font-size="9" font-weight="700" fill="#a24c27" text-anchor="middle">新污染</text><text x="124" y="60" font-size="8.5" fill="#5c2713" text-anchor="middle">重辦環評</text></svg>`,
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="水泥窯與氣化爐代燒生活垃圾帶來新增污染類型，應重新辦理環評與諮商"><rect width="160" height="80" fill="#f7e8df"/><rect x="24" y="34" width="22" height="36" rx="2" fill="#d88a68"/><rect x="52" y="26" width="20" height="44" rx="2" fill="#a24c27"/><path d="M56 20C58 14 66 14 68 20" fill="none" stroke="#a24c27" stroke-width="1.5"/><path d="M84 48H100" stroke="#a24c27" stroke-width="2"/><path d="M95 43L102 48L95 53" fill="none" stroke="#a24c27" stroke-width="1.8"/><text x="126" y="28" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">重辦環評</text><rect x="106" y="36" width="40" height="34" rx="5" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="126" y="56" font-size="7.5" font-weight="700" fill="#a24c27" text-anchor="middle">新污染</text></svg>`,
     h:"變更性質與風險時，應重辦環評與諮商",
     p:"台泥和平廠從採礦製水泥轉為以氣化爐搭配水泥窯代燒每日 150 公噸以上生活垃圾，增加戴奧辛與揮發性有機物等未知風險，與最初設廠核准的污染類型不同，不能只靠「環差」過關而免除部落的再同意。",
     s:[
