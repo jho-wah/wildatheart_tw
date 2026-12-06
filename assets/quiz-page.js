@@ -533,22 +533,16 @@
     const winners=issueStats.filter(s=>s.right===best);
     const top=winners[0];
 
+    // 只給一個稱號；並列時改用總稱，並列的議題用單字圓圈標示
     let titleLine=top.badge;
-    let subLine=`「${top.name}」答對 ${top.right} / ${top.total} 題，表現最突出`;
-    if(winners.length===ISSUES.length){
-      titleLine='全領域環境守護者';
-      subLine=`七個議題都答對 ${best} 題，獲得全部七項議題稱號`;
-    }else if(winners.length>1&&winners.length<=3){
-      titleLine=winners.map(w=>w.badge).join('・');
-      subLine=`並列最多：${winners.map(w=>w.name).join('、')}（各答對 ${best} 題）`;
-    }else if(winners.length>=4){
-      titleLine=`${top.badge} 等 ${winners.length} 項稱號`;
-      subLine=`並列稱號：${winners.map(w=>w.badge).join('、')}（各答對 ${best} 題）`;
-    }
+    if(winners.length===ISSUES.length)titleLine='全領域環境守護者';
+    else if(winners.length===2)titleLine=winners.map(w=>w.badge).join('・');
+    else if(winners.length>2)titleLine='多領域環境守護者';
+    if(winners.length===2&&titleLine.length>14)titleLine='多領域環境守護者';
 
     const issueRight=issueStats.reduce((s,x)=>s+x.right,0);
     const issueTotal=issueStats.reduce((s,x)=>s+x.total,0);
-    return{issueStats,winners,titleLine,subLine,issueRight,issueTotal,mixRight:mix.right,mixTotal:mix.total};
+    return{issueStats,winners,titleLine,issueRight,issueTotal,mixRight:mix.right,mixTotal:mix.total};
   };
 
   const radarPt=(cx,cy,R,n)=>(i,ratio)=>{
@@ -585,8 +579,11 @@
       const [x,y]=pt(i,1+32/R);
       const right=x>=cx-1;
       const px=right?x+21:x-21;
+      // 用同一字型實測字形邊界，把字的正中心放在圓心
+      measureCtx.font=`900 17px ${SERIF_FONT}`;
+      const [dx,dy]=inkOffset(measureCtx,s.short);
       return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="${tint(s.thp,.1)}" stroke="${s.thp}" stroke-width="1.5"/>
-        <text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="900" fill="${s.hex}">${esc(s.short)}</text>
+        <text x="${(x+dx).toFixed(2)}" y="${(y+dy).toFixed(2)}" text-anchor="middle" font-family='${SERIF_FONT}' font-size="17" font-weight="900" fill="${s.hex}">${esc(s.short)}</text>
         <text x="${px.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${right?'start':'end'}" dominant-baseline="central" font-size="14" font-weight="700" fill="${s.hex}">${Math.round(s.ratio*100)}%</text>`;
     }).join('');
 
@@ -602,69 +599,162 @@
     return (el?el.value:'').trim().slice(0,16);
   };
 
+  // 彩色無字 Logo，給證書當淡色浮水印
+  let logoColorP=null;
+  const loadLogoColor=()=>logoColorP||(logoColorP=new Promise(res=>{
+    const im=new Image();
+    im.onload=()=>res(im);
+    im.onerror=()=>res(null);
+    im.src=new URL('img/logo/logo-color.png',location.href).href;
+  }));
+
+  // 字形墨跡的中心點相對於「置中錨點＋字母基線」的位移，讓字落在圓圈正中央
+  const inkOffset=(ctx,text)=>{
+    ctx.textAlign='center';
+    ctx.textBaseline='alphabetic';
+    const m=ctx.measureText(text);
+    const a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent;
+    const l=m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight;
+    return [(l-r)/2,(a||d)?(a-d)/2:ctx.measureText('M').width*.37];
+  };
+  const fillTextMid=(ctx,text,x,y)=>{
+    const [dx,dy]=inkOffset(ctx,text);
+    ctx.fillText(text,x+dx,y+dy);
+  };
+  const measureCtx=document.createElement('canvas').getContext('2d');
+
+  // 答對率：各議題各自計算；總答對率＝七大議題答對率＋綜合題每答對一題加 1%（最多 +10%），上限 100%
+  const pctOf=(r,t)=>t?Math.round(r/t*100):0;
+  const totalPct=s=>Math.min(100,Math.round((s.issueTotal?s.issueRight/s.issueTotal*100:0)+s.mixRight));
+  const scoreParts=s=>[`七大議題答對 ${s.issueRight}/${s.issueTotal}題（${pctOf(s.issueRight,s.issueTotal)}%）`,`綜合題 bonus ${s.mixRight}/${s.mixTotal}題（+${s.mixRight}%）`];
+
   const renderCertificateBlob=async stats=>{
-    const W=1080,H=1480;
     const nick=getNick();
+    // 上部區塊：左頭銜（每個最高分議題一行，前面放單字圓圈）、中頒給暱稱、右總答對率
+    const ws=stats.winners;
+    const TR=ws.length>4?50:62;
+    const bandTop=290,bandH=Math.max(ws.length*TR,150);
+    // 雷達圖（含單字圓圈）放在上部區塊與答對題數區塊的正中間
+    const RG=70,rz=radarPt(0,0,175,stats.issueStats.length),rys=stats.issueStats.map((_,i)=>rz(i,1+50/175)[1]);
+    const RTOP=-Math.min(...rys)+28,RBOT=Math.max(...rys)+28;
+    const RCY=bandTop+bandH+RG+RTOP;
+    const GY=RCY+RBOT+RG;
+    const W=1080,H=GY+460;
     const canvas=document.createElement('canvas');
     canvas.width=W;
     canvas.height=H;
     const ctx=canvas.getContext('2d');
+    const INK='#572e10',ACC='#a26736';
 
-    // 暖紙背景與外框
+    // 暖紙背景與雙線外框
     ctx.fillStyle='#f8f1e9';
     ctx.fillRect(0,0,W,H);
     drawRoundRect(ctx,28,28,W-56,H-56,22);
     ctx.fillStyle='#fefefe';
     ctx.fill();
     ctx.lineWidth=4;
-    ctx.strokeStyle='#a26736';
+    ctx.strokeStyle=ACC;
     ctx.stroke();
-
     drawRoundRect(ctx,42,42,W-84,H-84,16);
     ctx.lineWidth=1.5;
     ctx.strokeStyle='#e8dccd';
     ctx.stroke();
 
-    ctx.textAlign='center';
-    ctx.fillStyle='#a26736';
-    ctx.font=`700 22px ${SANS_FONT}`;
-    ctx.fillText('台灣蠻野心足生態協會 ・ 議題猜猜看',W/2,118);
-
-    ctx.fillStyle='#572e10';
-    ctx.font=`900 50px ${SERIF_FONT}`;
-    ctx.fillText('全題組完賽議題證書',W/2,192);
-
-    if(nick){
-      ctx.fillStyle='#a24c27';
-      ctx.font=`900 34px ${SERIF_FONT}`;
-      ctx.fillText(`頒給　${nick}`,W/2,252);
+    // 大型淡色 Logo 浮水印，偏右上、部分出框
+    const logo=await loadLogoColor();
+    if(logo&&logo.naturalWidth){
+      const lw=560,lh=lw*logo.naturalHeight/logo.naturalWidth;
+      ctx.save();
+      drawRoundRect(ctx,42,42,W-84,H-84,16);
+      ctx.clip();
+      ctx.globalAlpha=.07;
+      ctx.drawImage(logo,W-lw+90,10,lw,lh);
+      ctx.restore();
     }
-    ctx.fillStyle='#7a4a28';
-    ctx.font=`500 21px ${SANS_FONT}`;
-    ctx.fillText('你對台灣環境現場的關注與理解令人敬佩',W/2,nick?296:262);
 
-    // 稱號卡片
-    drawRoundRect(ctx,84,330,W-168,150,16);
-    ctx.fillStyle='#fbf6f0';
-    ctx.fill();
-    ctx.lineWidth=2;
-    ctx.strokeStyle='#a26736';
-    ctx.stroke();
+    ctx.textAlign='center';
+    ctx.textBaseline='alphabetic';
 
-    ctx.fillStyle='#a26736';
-    ctx.font=`700 18px ${SANS_FONT}`;
-    ctx.fillText('獲頒專屬議題稱號',W/2,370);
+    // 抬頭：協會名稱（字距拉開）、證書名稱、細線中間菱形
+    ctx.fillStyle=ACC;
+    ctx.font=`700 22px ${SANS_FONT}`;
+    if('letterSpacing' in ctx)ctx.letterSpacing='8px';
+    ctx.fillText('台灣蠻野心足生態協會',W/2+4,128);
+    if('letterSpacing' in ctx)ctx.letterSpacing='0px';
 
-    ctx.fillStyle='#572e10';
-    ctx.font=`900 ${stats.titleLine.length>14?34:42}px ${SERIF_FONT}`;
-    ctx.fillText(stats.titleLine,W/2,424);
+    ctx.fillStyle=INK;
+    ctx.font=`900 52px ${SERIF_FONT}`;
+    ctx.fillText('全題組議題完賽證書',W/2,208);
 
-    ctx.fillStyle='#7a4a28';
-    ctx.font=`500 19px ${SANS_FONT}`;
-    ctx.fillText(stats.subLine,W/2,460);
+    ctx.strokeStyle=ACC;
+    ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(W/2-150,250);ctx.lineTo(W/2-14,250);ctx.moveTo(W/2+14,250);ctx.lineTo(W/2+150,250);ctx.stroke();
+    ctx.save();ctx.translate(W/2,250);ctx.rotate(Math.PI/4);ctx.fillStyle=ACC;ctx.fillRect(-5,-5,10,10);ctx.restore();
+
+    const bandMid=bandTop+bandH/2;
+
+    // 左：頭銜，靠左；圓圈與該行文字水平置中對齊
+    const LX=120,CR=ws.length>4?18:21,TF=ws.length>4?28:34;
+    const rowsTop=bandMid-ws.length*TR/2;
+    let leftEnd=LX;
+    ws.forEach((w,i)=>{
+      const ym=rowsTop+i*TR+TR/2;
+      ctx.beginPath();ctx.arc(LX+CR,ym,CR,0,Math.PI*2);
+      ctx.fillStyle=tint(w.thp,.1);ctx.fill();
+      ctx.lineWidth=2;ctx.strokeStyle=w.thp;ctx.stroke();
+      ctx.fillStyle=w.hex;
+      ctx.font=`900 ${Math.round(CR*1.05)}px ${SERIF_FONT}`;
+      fillTextMid(ctx,w.short,LX+CR,ym);
+      ctx.fillStyle=INK;
+      ctx.font=`900 ${TF}px ${SERIF_FONT}`;
+      const [,dy]=inkOffset(ctx,w.badge);
+      ctx.textAlign='left';
+      ctx.fillText(w.badge,LX+CR*2+14,ym+dy);
+      leftEnd=Math.max(leftEnd,LX+CR*2+14+ctx.measureText(w.badge).width);
+    });
+
+    // 右：總答對率。標籤與數字靠左對齊；% 縮放到和數字同高、上下緣對齊
+    const RX=W-120,PF=78;
+    ctx.textAlign='left';
+    ctx.font=`900 ${PF}px ${SERIF_FONT}`;
+    const numTxt=String(totalPct(stats));
+    const nm=ctx.measureText(numTxt),numW=nm.width;
+    const pm0=ctx.measureText('%');
+    const pScale=(nm.actualBoundingBoxAscent+nm.actualBoundingBoxDescent)/((pm0.actualBoundingBoxAscent+pm0.actualBoundingBoxDescent)||1);
+    const pF=PF*pScale;
+    ctx.font=`900 ${pF}px ${SERIF_FONT}`;
+    const pm=ctx.measureText('%');
+    const blockW=numW+4+pm.width;
+    const BX=RX-blockW,numY=bandMid+44;
+    ctx.fillStyle=ACC;
+    ctx.font=`700 20px ${SANS_FONT}`;
+    ctx.textAlign='center';
+    ctx.fillText('總答對率',BX+blockW/2,bandMid-34);
+    ctx.textAlign='left';
+    ctx.fillStyle=INK;
+    ctx.font=`900 ${PF}px ${SERIF_FONT}`;
+    ctx.fillText(numTxt,BX,numY);
+    ctx.font=`900 ${pF}px ${SERIF_FONT}`;
+    ctx.fillText('%',BX+numW+4,numY+nm.actualBoundingBoxDescent-pm.actualBoundingBoxDescent);
+    const rightStart=BX;
+
+    // 中：頒給與暱稱，對齊頁面中線
+    if(nick){
+      ctx.textAlign='center';
+      ctx.fillStyle=ACC;
+      ctx.font=`700 20px ${SANS_FONT}`;
+      ctx.fillText('頒給',W/2,bandMid-34);
+      const maxW=2*Math.min(W/2-leftEnd-30,rightStart-W/2-30);
+      let nf=54;
+      ctx.font=`900 ${nf}px ${SERIF_FONT}`;
+      while(nf>22&&ctx.measureText(nick).width>maxW){nf-=2;ctx.font=`900 ${nf}px ${SERIF_FONT}`;}
+      ctx.fillStyle=INK;
+      ctx.fillText(nick,W/2,bandMid+32);
+    }
+    ctx.textAlign='center';
 
     // 七大議題雷達圖
-    const cx=W/2,cy=770,R=175,n=stats.issueStats.length;
+    const cx=W/2,cy=RCY,R=175,n=stats.issueStats.length;
     const pt=radarPt(cx,cy,R,n);
 
     [1,0.8,0.6,0.4,0.2].forEach(r=>{
@@ -728,16 +818,17 @@
       ctx.fillStyle=s.hex;
       ctx.textAlign='center';
       ctx.font=`900 29px ${SERIF_FONT}`;
-      ctx.fillText(s.short,x,y+1);
+      fillTextMid(ctx,s.short,x,y);
+      ctx.textBaseline="middle";
       const right=x>=cx-1;
       ctx.textAlign=right?'left':'right';
       ctx.font=`700 24px ${SANS_FONT}`;
       ctx.fillText(`${Math.round(s.ratio*100)}%`,right?x+36:x-36,y+1);
     });
 
-    // 分項成績：同寬膠囊（答對題數）接合白底細框
+    // 分項成績：整圈外框用次淺議題色，數字膠囊為最淺議題色底＋深色議題色字，議題名稱蠻野深色
     ctx.textAlign='left';
-    const gx=84,gy=1050,colW=(W-168-20)/2,rowH=52,gap=14,pw=108;
+    const gx=84,gy=GY,colW=(W-168-20)/2,rowH=52,gap=14,pw=108;
     const cells=[
       ...stats.issueStats.map(s=>({label:s.name,val:`${s.right}/${s.total}`,th:s.hex,thp:s.thp})),
       {label:'綜合題 bonus',val:`${stats.mixRight}/${stats.mixTotal}`,th:THEME_HEX.mix.th,thp:THEME_HEX.mix.thp}
@@ -748,37 +839,42 @@
       const x=gx+col*(colW+20);
       const y=gy+row*(rowH+gap);
       drawRoundRect(ctx,x,y,colW,rowH,rowH/2);
-      ctx.fillStyle='#fefefe';
+      ctx.fillStyle="#fefefe";
       ctx.fill();
+      drawRoundRect(ctx,x,y,pw,rowH,rowH/2);
+      ctx.fillStyle=tint(cell.thp,.1);
+      ctx.fill();
+      drawRoundRect(ctx,x,y,colW,rowH,rowH/2);
       ctx.lineWidth=2;
       ctx.strokeStyle=cell.thp;
       ctx.stroke();
 
-      drawRoundRect(ctx,x,y,pw,rowH,rowH/2);
-      ctx.fillStyle=cell.thp;
-      ctx.fill();
       ctx.fillStyle=cell.th;
       ctx.textAlign='center';
       ctx.font=`800 23px ${SANS_FONT}`;
       ctx.fillText(cell.val,x+pw/2,y+rowH/2+1);
 
+      ctx.fillStyle=INK;
       ctx.textAlign='left';
       ctx.font=`700 22px ${SANS_FONT}`;
       ctx.fillText(cell.label,x+pw+16,y+rowH/2+1);
     });
     ctx.textBaseline='alphabetic';
 
-    // 總成績與日期
+    // 答對題數與日期：一行放不下時，從「綜合題 bonus」換行
     const d=new Date();
     const dateStr=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
     ctx.textAlign='center';
-    ctx.fillStyle='#572e10';
-    ctx.font=`900 28px ${SERIF_FONT}`;
-    ctx.fillText(`七大議題答對 ${stats.issueRight} / ${stats.issueTotal} 題　綜合題 bonus ${stats.mixRight} / ${stats.mixTotal} 題`,W/2,1358);
+    ctx.fillStyle=ACC;
+    ctx.font=`500 20px ${SANS_FONT}`;
+    const [sl1,sl2]=scoreParts(stats);
+    let ty=gy+320;
+    if(ctx.measureText(sl1+sl2).width<=W-168)ctx.fillText(sl1+sl2,W/2,ty);
+    else{ctx.fillText(sl1,W/2,ty);ty+=32;ctx.fillText(sl2,W/2,ty);}
 
     ctx.fillStyle='#8c7666';
-    ctx.font=`500 20px ${SANS_FONT}`;
-    ctx.fillText(`完賽日期：${dateStr}`,W/2,1402);
+    ctx.font=`500 18px ${SANS_FONT}`;
+    ctx.fillText(`完賽日期：${dateStr}`,W/2,ty+38);
     ctx.textAlign='left';
 
     return canvasToJpegBlob(canvas);
@@ -797,15 +893,37 @@
     const totalEl=document.getElementById('qzCompTotal');
     const listEl=document.getElementById('qzCompList');
 
-    if(titleEl)titleEl.textContent=stats.titleLine;
-    if(subEl)subEl.textContent=stats.subLine;
-    if(totalEl)totalEl.textContent=`七大議題答對 ${stats.issueRight} / ${stats.issueTotal} 題`;
+    // 頭銜：每個最高分議題一行，前面放該議題的單字圓圈
+    if(titleEl)titleEl.innerHTML=stats.winners.map(w=>
+      `<span class="qz-tline"><i style="--th:${w.hex};--thp:${w.thp};--tt:${tint(w.thp,.1)}" title="${esc(w.name)}">${esc(w.short)}</i>${esc(w.badge)}</span>`
+    ).join('');
+    // 與頭銜同一個區塊的右側：總答對率
+    if(subEl){
+      subEl.innerHTML=`<span>總答對率</span><b>${totalPct(stats)}<i>%</i></b>`;
+      // % 縮放到和數字同高，下緣對齊數字底部（依字形實際邊界）
+      const fitPct=()=>{
+        const b=subEl.querySelector('b'),p=b&&b.querySelector('i');
+        if(!p)return;
+        const cs=getComputedStyle(b),px=parseFloat(cs.fontSize);
+        measureCtx.font=`${cs.fontWeight} ${px}px ${cs.fontFamily}`;
+        const n=measureCtx.measureText(String(totalPct(stats))),q=measureCtx.measureText('%');
+        const nh=n.actualBoundingBoxAscent+n.actualBoundingBoxDescent,qh=q.actualBoundingBoxAscent+q.actualBoundingBoxDescent;
+        if(!nh||!qh)return;
+        const s=nh/qh;
+        p.style.fontSize=(px*s)+'px';
+        p.style.top=(n.actualBoundingBoxDescent-q.actualBoundingBoxDescent*s)+'px';
+      };
+      fitPct();
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPct);
+    }
+    if(totalEl)totalEl.innerHTML=scoreParts(stats).map(t=>`<span>${t}</span>`).join("");
     if(listEl){
       listEl.innerHTML=stats.issueStats.map(s=>
         `<li class="th-${s.cid}"><b>${s.right}/${s.total}</b><span>${esc(s.name)}</span></li>`
       ).join('')+`<li class="th-mix is-mix"><b>${stats.mixRight}/${stats.mixTotal}</b><span>綜合題 bonus</span></li>`;
     }
     renderRadarSVG(stats);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>renderRadarSVG(stats));
     compEl.hidden=false;
   };
 

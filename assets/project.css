@@ -34,9 +34,13 @@ h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,32px);margin:6px 0 10px;l
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:-30px;position:relative;align-items:stretch}
 .fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
 .fact b{font-family:var(--serif);font-size:39px;line-height:1;display:block;text-box:trim-both cap alphabetic}
-.fact b small{font-size:15px;margin-left:2px}
+.fact b small{font-size:15px;margin-left:2px;white-space:nowrap}
+.fact b sup{font-size:.5em;vertical-align:top;position:relative;top:-.05em;margin-left:1px}
 .fact b small.cj{position:relative;top:-.05em}
-.fact b small.cjb{position:relative;top:0}
+.fact b small.cjb{position:relative;top:-.08em}
+/* 數字後的萬、億：縮到和數字同高、底部對齊 */
+.fact b i.u,.evn b i.u{font-style:normal;font-size:.84em;position:relative;top:-.07em;margin-left:1px;display:inline;color:inherit}
+.evn b sup{font-size:.5em;vertical-align:top;position:relative;top:.05em;margin-left:1px}
 .fact span{font-size:13px;color:var(--muted);margin-top:auto;padding-top:8px;line-height:1.45;display:block;text-box:trim-end text}
 
 .stages{display:grid;gap:4px;margin-top:16px}
@@ -230,7 +234,7 @@ body .filters .cfil button.on{background:var(--th);color:#fefefe}
 .evt p{margin:0;font-size:14px;line-height:1.7}
 .evt .s{margin-top:6px;font-size:12px;opacity:.8}.evt .s a{color:var(--th)}
 .eva{align-self:flex-start;margin:4px 0 2px 64px;font-size:22px;color:var(--thp)}
-@media(max-width:560px){.evi{grid-template-columns:1fr;gap:4px}.evn{text-align:left}.evn b{display:inline;font-size:28px;margin-right:6px}}
+@media(max-width:560px){.evi{grid-template-columns:1fr;gap:4px;padding:14px 16px}.evn{text-align:left}.evn b{display:inline;font-size:28px;margin-right:6px}}
 .deck{position:relative;margin:14px 0 6px}
 .dk-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .dk-track::-webkit-scrollbar{display:none}

@@ -128,6 +128,17 @@ ${P.asks?`
   document.getElementById('shareBtn').onclick=async e=>{e.preventDefault();const u=location.href;if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(_){}}else{await navigator.clipboard.writeText(u);alert('已複製連結')}};
   document.querySelectorAll('.crumb .cm').forEach(c=>{const E=44,V=2.2;let t=0,d=0;const w=c.parentNode,st=()=>{const m=c.scrollWidth-c.clientWidth;c.classList.toggle('fit',m<=2);w.classList.toggle('l',m>2&&c.scrollLeft>1);w.classList.toggle('r',m>2&&c.scrollLeft<m-1)};const run=()=>{t=0;if(!d)return;c.scrollLeft+=d;st();const m=c.scrollWidth-c.clientWidth;if((d>0&&c.scrollLeft<m)||(d<0&&c.scrollLeft>0))t=requestAnimationFrame(run)};const set=v=>{if(v===d)return;d=v;if(d&&!t)t=requestAnimationFrame(run)};c.addEventListener('mousemove',e=>{if(c.classList.contains('fit'))return;const r=c.getBoundingClientRect(),x=e.clientX;set(x>r.right-E?V:x<r.left+E?-V:0)});c.addEventListener('mouseleave',()=>set(0));c.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()});
 
+  // 大數字旁的中文字（萬、億、單位）：依字形實際邊界，下緣對齊數字底部；萬、億的高度對齊數字
+  {const cv=document.createElement('canvas').getContext('2d');
+   const ink=(el,t,px)=>{const cs=getComputedStyle(el);cv.font=`${cs.fontWeight} ${px}px ${cs.fontFamily}`;const m=cv.measureText(t);return[m.actualBoundingBoxAscent,m.actualBoundingBoxDescent];};
+   const CJ=/[㐀-鿿]/g;
+   const fit=()=>document.querySelectorAll('.fact b, .evn b').forEach(b=>{
+    const [capA]=ink(b,"1",parseFloat(getComputedStyle(b).fontSize));
+    b.querySelectorAll('i.u').forEach(u=>{const[a,d]=ink(u,u.textContent,100);if(!(a+d)||!capA)return;const s=capA*100/(a+d);u.style.fontSize=s+'px';u.style.top=-(d*s/100)+'px';});
+    b.querySelectorAll('small').forEach(sm=>{const t=(sm.textContent.match(CJ)||[]).join('');if(!t)return;const[,d]=ink(sm,t,parseFloat(getComputedStyle(sm).fontSize));sm.style.position='relative';sm.style.top=-d+'px';});
+   });
+   fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}
+
   // 時間軸
   const kinds=["全部",...new Set(P.tl.map(x=>x.k))];
   const CN=Object.fromEntries((P.cases||[]).map(c=>[c.id,c.n]));

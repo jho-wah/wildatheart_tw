@@ -146,4 +146,9 @@ document.querySelectorAll('.track button').forEach(b=>b.onclick=()=>{const t=b.p
 if(M.quiz) renderQuiz(document.getElementById('quizList'),M.quiz,prl);
 if(F.widget) F.widget($('#wg'));
 $('#shareBtn').onclick=async e=>{e.preventDefault();const u=location.href;if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(_){}}else{await navigator.clipboard.writeText(u);alert('已複製連結')}};
+ // 大數字旁的中文單位：依字形實際邊界，下緣對齊數字底部
+ {const cv=document.createElement('canvas').getContext('2d');
+  const desc=(el,t)=>{const cs=getComputedStyle(el);cv.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;return cv.measureText(t).actualBoundingBoxDescent;};
+  const fit=()=>document.querySelectorAll('.stat b small').forEach(sm=>{const t=(sm.textContent.match(/[㐀-鿿]/g)||[]).join('');if(t){sm.style.position='relative';sm.style.top=-desc(sm,t)+'px';}});
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}
 })();
