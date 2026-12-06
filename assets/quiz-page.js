@@ -99,23 +99,36 @@
     done:false
   });
 
+  // 綜合題與七大議題不出同一題：抽題時避開「另一邊」目前題組裡的題目
+  const takenBy=ids=>{
+    const s=new Set();
+    ids.forEach(id=>{const x=sessions[id];if(x)x.qIds.forEach(q=>s.add(q));});
+    return s;
+  };
   const drawFreshSession=catId=>{
     if(catId==='mix'){
+      const taken=takenBy(ISSUES);
       const picked=[];
       const used=new Set();
       ISSUES.forEach(cid=>{
-        const pool=byCat[cid]||[];
+        const all=byCat[cid]||[];
+        const free=all.filter(q=>!taken.has(q._id));
+        const pool=free.length?free:all;
         if(pool.length){
           const pick=pool[Math.floor(Math.random()*pool.length)];
           picked.push(pick);
           used.add(pick._id);
         }
       });
-      const rest=shuffle(B.filter(q=>!used.has(q._id))).slice(0,Math.max(0,10-picked.length));
+      const need=Math.max(0,10-picked.length);
+      let rest=shuffle(B.filter(q=>!used.has(q._id)&&!taken.has(q._id))).slice(0,need);
+      if(rest.length<need)rest=rest.concat(shuffle(B.filter(q=>!used.has(q._id)&&taken.has(q._id))).slice(0,need-rest.length));
       return createSessionFromIds(catId,shuffle(picked.concat(rest)).map(q=>q._id));
     }
     const pool=byCat[catId]||B;
-    const chosen=shuffle(pool).slice(0,10).map(q=>q._id);
+    const taken=takenBy(['mix']);
+    const free=shuffle(pool.filter(q=>!taken.has(q._id)));
+    const chosen=free.concat(shuffle(pool.filter(q=>taken.has(q._id)))).slice(0,10).map(q=>q._id);
     return createSessionFromIds(catId,chosen);
   };
 
@@ -623,9 +636,9 @@
   };
   const measureCtx=document.createElement('canvas').getContext('2d');
 
-  // 答對率：各議題各自計算；總答對率＝七大議題答對率＋綜合題每答對一題加 1%（最多 +10%），上限 100%
+  // 總答對率（滿分 110%）＝七大議題答對率（70 題為分母，滿分 100%）＋綜合題 bonus 每答對一題加 1%（最多 +10%）
   const pctOf=(r,t)=>t?Math.round(r/t*100):0;
-  const totalPct=s=>Math.min(100,Math.round((s.issueTotal?s.issueRight/s.issueTotal*100:0)+s.mixRight));
+  const totalPct=s=>Math.round((s.issueTotal?s.issueRight/s.issueTotal*100:0)+s.mixRight);
   const scoreParts=s=>[`七大議題答對 ${s.issueRight}/${s.issueTotal}題（${pctOf(s.issueRight,s.issueTotal)}%）`,`綜合題 bonus ${s.mixRight}/${s.mixTotal}題（+${s.mixRight}%）`];
 
   const renderCertificateBlob=async stats=>{
