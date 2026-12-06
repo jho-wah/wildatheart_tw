@@ -18,16 +18,16 @@ window.WINS=[
 
  {c:"ocean",y:2007,w:0,g:"台灣白海豚",t:"台灣媽祖魚保育聯盟成立，蠻野是六個發起團體之一",u:"../projects/dolphin.html",e:["Taiwanese white dolphin","Matsu’s Fish Conservation Union, Taiwan founded; we are one of six founding groups"]},
  {c:"ocean",y:2011,w:1,g:"台灣白海豚",t:"國光石化撤案，白海豚棲地暫時保住",u:"../projects/dolphin.html",e:["Taiwanese white dolphin","Kuokuang Petrochemical project withdrawn; dolphin habitat spared"]},
- {c:"ocean",y:2018,w:0,g:"藻礁・三接",t:"居民提起三接海岸利用許可行政訴訟",u:"https://www.wildatheart.org.tw/posts/2616",e:["Algal reef & LNG terminal","Residents sue over the third LNG terminal’s coastal use permit"]},
+ {c:"ocean",y:2018,w:0,g:"藻礁・三接",t:"居民提起三接海岸利用許可行政訴訟",u:"https://www.wildatheart.org.tw/posts/2616",e:["Algal reef & fossil gas terminal","Residents sue over the third fossil gas terminal’s coastal use permit"]},
  {c:"ocean",y:2020,w:1,g:"台灣白海豚",t:"中華白海豚野生動物重要棲息環境公告生效",u:"../projects/dolphin.html",e:["Taiwanese white dolphin","Major wildlife habitat for the white dolphin officially designated"]},
  {c:"ocean",y:2025,w:1,g:"台灣白海豚",t:"法院首度肯認公民團體可為白海豚提告",u:"https://taeanimal.org.tw/model_action.php?sn=1768",e:["Taiwanese white dolphin","Court recognises for the first time that conservation groups can sue on the dolphin’s behalf"]},
- {c:"ocean",y:2026,w:1,g:"藻礁・三接",t:"三接 95.4 公頃海岸利用許可撤銷確定",u:"../projects/reef.html",e:["Algal reef & LNG terminal","Final ruling revokes the LNG terminal’s 95.4-hectare coastal use permit"]},
+ {c:"ocean",y:2026,w:1,g:"藻礁・三接",t:"三接 95.4 公頃海岸利用許可撤銷確定",u:"../projects/reef.html",e:["Algal reef & fossil gas terminal","Final ruling revokes the fossil gas terminal’s 95.4-hectare coastal use permit"]},
  {c:"ocean",y:2026,w:0,g:"台灣白海豚",t:"提告環境部，聲請台中港南填方區停工",u:"https://www.wildatheart.org.tw/posts/2621",e:["Taiwanese white dolphin","We sue the Ministry of Environment to halt the Taichung Port land reclamation"]},
 
  {c:"energy",y:2012,w:0,g:"非核家園",t:"協助 25 位原告提起撤銷核二 1 號機重新啟動的行政爭訟",u:"../projects/nuclear.html",e:["Nuclear-free homeland","We help 25 plaintiffs challenge the restart of Kuosheng Unit 1"]},
  {c:"energy",y:2024,w:0,g:"中火擴建",t:"燃氣二期通過一階環評，居民委由專職律師提告",u:"../projects/taichung-power.html",e:["Taichung Power Plant","Residents sue over the gas phase II EIA, represented by our staff lawyer"]},
  {c:"energy",y:2026,w:1,g:"中火擴建",t:"燃氣二期環評結論撤銷",u:"https://www.wildatheart.org.tw/posts/2626",e:["Taichung Power Plant","Court revokes the gas phase II EIA approval"]},
- {c:"energy",y:2026,w:0,g:"協和電廠・四接",t:"提起撤銷四接環評訴訟並聲請停止執行",u:"../projects/kehe.html",e:["Hsieh-ho Power Plant & 4th LNG terminal","We file suit to revoke the EIA and seek a suspension"]},
+ {c:"energy",y:2026,w:0,g:"協和電廠・四接",t:"提起撤銷四接環評訴訟並聲請停止執行",u:"../projects/kehe.html",e:["Hsieh-ho Power Plant & 4th fossil gas terminal","We file suit to revoke the EIA and seek a suspension"]},
  {c:"energy",y:2026,w:0,g:"陸域風機",t:"受影響居民串聯，要求停止新設陸域風機",u:"../projects/onshore-wind.html",e:["Onshore wind","Affected residents join forces to call for a halt to new onshore turbines"]},
 
  {c:"degrowth",y:2007,w:0,g:"蘇花高",t:"對蘇花高政策環評提出意見",u:"https://www.wildatheart.org.tw/posts/258",e:["Suhua Freeway","We comment on the Suhua Freeway policy EIA"]},
