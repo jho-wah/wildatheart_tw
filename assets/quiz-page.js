@@ -636,14 +636,14 @@
   };
   const measureCtx=document.createElement('canvas').getContext('2d');
 
-  // 總答對率（滿分 110%）＝七大議題答對率（70 題為分母，滿分 100%）＋綜合題 bonus 每答對一題加 1%（最多 +10%）
+  // 總分（滿分 110%）＝七大議題答對率（70 題為分母，滿分 100%）＋綜合題 bonus 每答對一題加 1%（最多 +10%）
   const pctOf=(r,t)=>t?Math.round(r/t*100):0;
   const totalPct=s=>Math.round((s.issueTotal?s.issueRight/s.issueTotal*100:0)+s.mixRight);
   const scoreParts=s=>[`七大議題答對 ${s.issueRight}/${s.issueTotal}題（${pctOf(s.issueRight,s.issueTotal)}%）`,`綜合題 bonus ${s.mixRight}/${s.mixTotal}題（+${s.mixRight}%）`];
 
   const renderCertificateBlob=async stats=>{
     const nick=getNick();
-    // 上部區塊：左頭銜（每個最高分議題一行，前面放單字圓圈）、中頒給暱稱、右總答對率
+    // 上部區塊：左頭銜（每個最高分議題一行，前面放單字圓圈）、中頒給暱稱、右總分
     const ws=stats.winners;
     const TR=ws.length>4?50:62;
     const bandTop=290,bandH=Math.max(ws.length*TR,150);
@@ -726,7 +726,7 @@
       leftEnd=Math.max(leftEnd,LX+CR*2+14+ctx.measureText(w.badge).width);
     });
 
-    // 右：總答對率。標籤與數字靠左對齊；% 縮放到和數字同高、上下緣對齊
+    // 右：總分。標籤與數字靠左對齊；% 縮放到和數字同高、上下緣對齊
     const RX=W-120,PF=78;
     ctx.textAlign='left';
     ctx.font=`900 ${PF}px ${SERIF_FONT}`;
@@ -742,7 +742,7 @@
     ctx.fillStyle=ACC;
     ctx.font=`700 20px ${SANS_FONT}`;
     ctx.textAlign='center';
-    ctx.fillText('總答對率',BX+blockW/2,bandMid-34);
+    ctx.fillText('總分',BX+blockW/2,bandMid-34);
     ctx.textAlign='left';
     ctx.fillStyle=INK;
     ctx.font=`900 ${PF}px ${SERIF_FONT}`;
@@ -910,9 +910,9 @@
     if(titleEl)titleEl.innerHTML=stats.winners.map(w=>
       `<span class="qz-tline"><i style="--th:${w.hex};--thp:${w.thp};--tt:${tint(w.thp,.1)}" title="${esc(w.name)}">${esc(w.short)}</i>${esc(w.badge)}</span>`
     ).join('');
-    // 與頭銜同一個區塊的右側：總答對率
+    // 與頭銜同一個區塊的右側：總分
     if(subEl){
-      subEl.innerHTML=`<span>總答對率</span><b>${totalPct(stats)}<i>%</i></b>`;
+      subEl.innerHTML=`<span>總分</span><b>${totalPct(stats)}<i>%</i></b>`;
       // % 縮放到和數字同高，下緣對齊數字底部（依字形實際邊界）
       const fitPct=()=>{
         const b=subEl.querySelector('b'),p=b&&b.querySelector('i');
