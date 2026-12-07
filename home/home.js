@@ -101,7 +101,7 @@ const EN=/^en/.test(document.documentElement.lang);
   nx.onclick=()=>n.scrollBy({left:step(),behavior:"smooth"});
   n.addEventListener("scroll",st,{passive:true});addEventListener("resize",st);st();
 })();
-/* 成果時間軸：依 wins.js 產生；同類別同年份合併；年距等比例，間距自動放大到不重疊 */
+/* 成果時間軸：依 wins.js 產生；同類別同年份合併；年距等比例，間距自動放大到不重疊；支援手動拖曳調整顯示高度 */
 (()=>{
   const box=document.querySelector(".wtl-in");if(!box||!window.WINS)return;
   const W=window.WINS,C=window.WCOLS,ys=W.map(x=>x.y),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -118,14 +118,95 @@ const EN=/^en/.test(document.documentElement.lang);
   });
   h+=`<div class="whd" aria-hidden="true"><span></span>${C.map(([c,zh,en])=>`<h3 class="th-${c}">${EN?en:zh}</h3>`).join("")}</div>`;
   box.innerHTML=h;
+
+  const wtl=box.closest(".wtl"),wrap=wtl&&wtl.closest(".wtl-wrap");
+  const drag=wrap&&wrap.querySelector(".wtl-drag"),tog=wrap&&wrap.querySelector(".wtl-tog");
+  const DEF_H=320,MIN_H=200;
+  const getMaxH=()=>Math.max(360,box.scrollHeight+12);
+
+  const syncUi=()=>{
+    if(!wtl)return;
+    const atEnd=wtl.scrollTop+wtl.clientHeight>=wtl.scrollHeight-4;
+    wtl.classList.toggle("at-end",atEnd);
+    const maxH=getMaxH();
+    const cur=Math.round(wtl.offsetHeight||DEF_H);
+    const isFull=cur>=maxH-16;
+    if(drag){
+      drag.setAttribute("aria-valuemax",String(maxH));
+      drag.setAttribute("aria-valuenow",String(cur));
+    }
+    if(tog){
+      const label=EN?(isFull?"Default height":"Expand all"):(isFull?"收合預設":"展開全部");
+      tog.setAttribute("aria-label",label);
+      tog.title=label;
+      tog.setAttribute("aria-expanded",String(isFull));
+    }
+  };
+
+  const setH=px=>{
+    if(!wtl)return;
+    const clamped=Math.max(MIN_H,Math.min(Math.round(px),getMaxH()));
+    wtl.style.height=clamped+"px";
+    syncUi();
+  };
+
   const lay=()=>{
     let py=72;
     box.querySelectorAll(".wcol").forEach(col=>{const ns=[...col.querySelectorAll(".wn")];for(let i=1;i<ns.length;i++){const dy=+ns[i-1].style.getPropertyValue("--y")-+ns[i].style.getPropertyValue("--y");py=Math.max(py,(ns[i-1].offsetHeight+16)/dy)}});
     box.style.setProperty("--py",Math.ceil(py)+"px");
     let tail=0;box.querySelectorAll(".wn").forEach(n=>{if(+n.style.getPropertyValue("--y")===y0)tail=Math.max(tail,n.offsetHeight)});
     box.style.setProperty("--tail",tail+24+"px");
+    if(wtl&&wtl.style.height){
+      const cur=parseInt(wtl.style.height,10);
+      if(cur>getMaxH())wtl.style.height=getMaxH()+"px";
+    }
+    syncUi();
   };
-  lay();addEventListener("resize",lay);
+
+  lay();
+  addEventListener("resize",lay);
+  document.fonts&&document.fonts.ready.then(lay);
+  if(wtl)wtl.addEventListener("scroll",syncUi,{passive:true});
+
+  if(drag&&wtl&&wrap){
+    let pid=null,sy=0,sh=0;
+    const stop=()=>{
+      if(pid===null)return;
+      pid=null;
+      wrap.classList.remove("is-resizing");
+    };
+    drag.addEventListener("pointerdown",e=>{
+      if(e.button&&e.button!==0)return;
+      pid=e.pointerId;sy=e.clientY;sh=wtl.offsetHeight;
+      wrap.classList.add("is-resizing");
+      try{drag.setPointerCapture(pid);}catch(_){}
+      e.preventDefault();
+    });
+    drag.addEventListener("pointermove",e=>{
+      if(e.pointerId!==pid)return;
+      setH(sh+(e.clientY-sy));
+    });
+    drag.addEventListener("pointerup",e=>{if(e.pointerId===pid)stop();});
+    drag.addEventListener("pointercancel",e=>{if(e.pointerId===pid)stop();});
+    drag.addEventListener("dblclick",()=>{
+      const isFull=wtl.offsetHeight>=getMaxH()-16;
+      setH(isFull?DEF_H:getMaxH());
+    });
+    drag.addEventListener("keydown",e=>{
+      const cur=wtl.offsetHeight||DEF_H;
+      if(e.key==="ArrowDown"){e.preventDefault();setH(cur+60);}
+      else if(e.key==="ArrowUp"){e.preventDefault();setH(cur-60);}
+      else if(e.key==="Home"){e.preventDefault();setH(DEF_H);}
+      else if(e.key==="End"){e.preventDefault();setH(getMaxH());}
+    });
+  }
+
+  if(tog&&wtl){
+    tog.addEventListener("click",()=>{
+      const isFull=wtl.offsetHeight>=getMaxH()-16;
+      setH(isFull?DEF_H:getMaxH());
+    });
+  }
 })();
 /* 跑馬燈：複製一份接在後面，循環不中斷 */
 (()=>{const t=document.querySelector(".tk-track");if(t){const c=t.cloneNode(true);c.setAttribute("aria-hidden","true");c.querySelectorAll("a").forEach(a=>a.tabIndex=-1);t.parentNode.appendChild(c)}})();
