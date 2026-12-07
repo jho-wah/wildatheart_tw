@@ -239,3 +239,22 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
     addEventListener('resize',run,{passive:true});
   }catch(_){}
 })();
+
+/* 網頁縮圖：蠻野白圓底＋蠻野淺色 Logo，由 logo-color.png 即時繪製；img/logo/favicon.png 上傳後也可直接使用 */
+(function(){
+  const base=new URL('../',document.currentScript.src).href;
+  const img=new Image();
+  img.onload=()=>{
+    const N=128,s=N*.8,o=(N-s)/2;
+    const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+    x.fillStyle='#fefefe';x.beginPath();x.arc(N/2,N/2,N/2,0,Math.PI*2);x.fill();
+    const t=document.createElement('canvas');t.width=t.height=s;const y=t.getContext('2d');
+    y.drawImage(img,0,0,s,s);y.globalCompositeOperation='source-in';y.fillStyle='#a26736';y.fillRect(0,0,s,s);
+    x.drawImage(t,o,o);
+    let u;try{u=c.toDataURL('image/png')}catch(e){return}
+    let ln=document.querySelector('link[rel="icon"]');
+    if(!ln){ln=document.createElement('link');ln.rel='icon';document.head.appendChild(ln)}
+    ln.type='image/png';ln.href=u;
+  };
+  img.src=`${base}img/logo/logo-color.png`;
+})();
