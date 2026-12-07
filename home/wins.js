@@ -20,11 +20,13 @@ window.WINS=[
  {c:"ocean",y:2011,w:1,g:"台灣白海豚",t:"國光石化撤案，白海豚棲地暫時保住",u:"../projects/dolphin.html",e:["Taiwanese white dolphin","Kuokuang Petrochemical project withdrawn; dolphin habitat spared"]},
  {c:"ocean",y:2018,w:0,g:"藻礁・三接",t:"居民提起三接海岸利用許可行政訴訟",u:"https://www.wildatheart.org.tw/posts/2616",e:["Algal reef & fossil gas terminal","Residents sue over the third fossil gas terminal’s coastal use permit"]},
  {c:"ocean",y:2020,w:1,g:"台灣白海豚",t:"中華白海豚野生動物重要棲息環境公告生效",u:"../projects/dolphin.html",e:["Taiwanese white dolphin","Major wildlife habitat for the white dolphin officially designated"]},
+  {c:"ocean",y:2024,w:1,g:"海洋保育法",t:"立法院三讀通過《海洋保育法》",u:"https://www.greenpeace.org/taiwan/update/41607/3%E5%88%86%E9%90%98%E5%85%A8%E7%90%83%E7%92%B0%E5%A2%83%E7%84%A6%E9%BB%9E%EF%BC%9A2024%E5%B9%B47%E6%9C%88%EF%BC%9A%E8%87%BA%E7%81%A3%E4%B8%89%E8%AE%80%E9%80%9A%E9%81%8E%E3%80%8A%E6%B5%B7%E6%B4%8B/",e:["Ocean Conservation Act","The Legislative Yuan passes the Ocean Conservation Act"]},
  {c:"ocean",y:2025,w:1,g:"台灣白海豚",t:"法院首度肯認公民團體可為白海豚提告",u:"https://taeanimal.org.tw/model_action.php?sn=1768",e:["Taiwanese white dolphin","Court recognises for the first time that conservation groups can sue on the dolphin’s behalf"]},
  {c:"ocean",y:2026,w:1,g:"藻礁・三接",t:"三接 95.4 公頃海岸利用許可撤銷確定",u:"../projects/reef.html",e:["Algal reef & fossil gas terminal","Final ruling revokes the fossil gas terminal’s 95.4-hectare coastal use permit"]},
  {c:"ocean",y:2026,w:0,g:"台灣白海豚",t:"提告環境部，聲請台中港南填方區停工",u:"https://www.wildatheart.org.tw/posts/2621",e:["Taiwanese white dolphin","We sue the Ministry of Environment to halt the Taichung Port land reclamation"]},
 
  {c:"energy",y:2012,w:0,g:"非核家園",t:"協助 25 位原告提起撤銷核二 1 號機重新啟動的行政爭訟",u:"../projects/nuclear.html",e:["Nuclear-free homeland","We help 25 plaintiffs challenge the restart of Kuosheng Unit 1"]},
+  {c:"energy",y:2018,w:1,g:"深澳電廠",t:"行政院宣布深澳燃煤電廠停建",u:"https://www.wildatheart.org.tw/posts/1518",e:["Shenao Power Plant","The Executive Yuan announces the Shenao coal-fired power plant will not be built"]},
  {c:"energy",y:2024,w:0,g:"中火擴建",t:"燃氣二期通過一階環評，居民委由專職律師提告",u:"../projects/taichung-power.html",e:["Taichung Power Plant","Residents sue over the gas phase II EIA, represented by our staff lawyer"]},
  {c:"energy",y:2026,w:1,g:"中火擴建",t:"燃氣二期環評結論撤銷",u:"https://www.wildatheart.org.tw/posts/2626",e:["Taichung Power Plant","Court revokes the gas phase II EIA approval"]},
  {c:"energy",y:2026,w:0,g:"協和電廠・四接",t:"提起撤銷四接環評訴訟並聲請停止執行",u:"../projects/kehe.html",e:["Hsieh-ho Power Plant & 4th fossil gas terminal","We file suit to revoke the EIA and seek a suspension"]},
@@ -51,6 +53,10 @@ window.WINS=[
  {c:"wild",y:2026,w:0,g:"遊蕩犬貓",t:"記者會：小穿山甲過半數來不及長大，遭遊蕩犬殺",u:"https://www.wildatheart.org.tw/posts/2599",e:["Free-roaming dogs and cats","Press conference: over half of young pangolins are killed by free-roaming dogs"]},
 
  {c:"lit",y:2010,w:1,g:"中科三期",t:"95 年環評撤銷確定，台灣第一件居民撤銷環評勝訴",u:"https://erf.org.tw/20230224p/",e:["Central Taiwan Science Park III","Taiwan’s first final ruling in which residents overturned an EIA approval"]},
+  {c:"lit",y:2010,w:1,g:"林內焚化廠",t:"居民撤銷環評勝訴確定，確認環評結論屬行政處分",u:"https://news.ltn.com.tw/news/life/paper/415214",e:["Linnei incinerator","Residents win a final ruling against the EIA, confirming that an EIA conclusion is an administrative decision"]},
+  {c:"lit",y:2011,w:1,g:"元利都更",t:"最高行政法院裁定：都更範圍外的周邊居民也有訴訟資格",u:"https://www.wildatheart.org.tw/posts/576",e:["Yuanli urban renewal","Supreme Administrative Court rules that neighbours outside an urban renewal area also have standing to sue"]},
+  {c:"lit",y:2012,w:1,g:"美麗灣",t:"最高行政法院首度撤銷美麗灣環評確定",u:"https://news.ltn.com.tw/news/life/breakingnews/1650867",e:["Miramar Resort","Supreme Administrative Court issues its first final ruling revoking the Miramar Resort EIA"]},
+  {c:"lit",y:2012,w:1,g:"中科四期",t:"法院撤銷二林園區開發許可，全國首例",u:"https://e-info.org.tw/node/81133",e:["Central Taiwan Science Park IV","Court revokes the Erlin park development permit, the first such ruling in Taiwan"]},
  {c:"lit",y:2014,w:1,g:"中科三期",t:"訴訟上和解，促成環境權保障基金會設立",u:"https://www.wildatheart.org.tw/posts/908",e:["Central Taiwan Science Park III","Court settlement leads to the founding of the Environmental Rights Foundation"]},
  {c:"lit",y:2022,w:1,g:"中科三期",t:"二階環評結論撤銷，最高行政法院裁定停止執行",u:"https://erf.org.tw/20230224p/",e:["Central Taiwan Science Park III","Second-stage EIA revoked; Supreme Administrative Court orders a suspension"]},
  {c:"lit",y:2023,w:0,g:"樂生療養院",t:"院民持監察院糾正文，要求院舍空間平等協商",u:"https://www.wildatheart.org.tw/posts/2018",e:["Losheng Sanatorium","Residents deliver the Control Yuan’s censure and demand equal negotiation"]}
