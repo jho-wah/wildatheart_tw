@@ -91,15 +91,32 @@ const EN=/^en/.test(document.documentElement.lang);
   grid.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
   draw();
 })();
-/* 新聞稿：左右切換 */
+/* 頁首詳細介紹收合（手機版預設收合，展開後只留左側向上三角形；電腦版維持展開） */
 (()=>{
-  const s=document.getElementById("news");if(!s)return;
-  const n=s.querySelector(".news"),pv=s.querySelector(".nprev"),nx=s.querySelector(".nnext");
-  const step=()=>{const c=n.querySelector(".nw");return c?c.offsetWidth+14:300};
-  const st=()=>{pv.disabled=n.scrollLeft<=2;nx.disabled=n.scrollLeft>=n.scrollWidth-n.clientWidth-2};
-  pv.onclick=()=>n.scrollBy({left:-step(),behavior:"smooth"});
-  nx.onclick=()=>n.scrollBy({left:step(),behavior:"smooth"});
-  n.addEventListener("scroll",st,{passive:true});addEventListener("resize",st);st();
+  const hero=document.querySelector(".hero"),tog=hero&&hero.querySelector(".mis-tog");
+  if(!hero||!tog)return;
+  const openLbl=EN?"Collapse details":"收合介紹";
+  const closeLbl=EN?"Our clients & “Wild at Heart”":"我們的客戶與「蠻野・心足」";
+  tog.addEventListener("click",()=>{
+    const open=hero.classList.toggle("is-open");
+    tog.setAttribute("aria-expanded",String(open));
+    tog.setAttribute("aria-label",open?openLbl:closeLbl);
+  });
+})();
+/* 新聞稿與影響力月報：左右切換 */
+(()=>{
+  const bind=(secId,trackCls,itemCls)=>{
+    const s=document.getElementById(secId);if(!s)return;
+    const n=s.querySelector(trackCls),pv=s.querySelector(".cal-nav button:first-child"),nx=s.querySelector(".cal-nav button:last-child");
+    if(!n||!pv||!nx)return;
+    const step=()=>{const c=n.querySelector(itemCls);return c?c.offsetWidth+14:300};
+    const st=()=>{pv.disabled=n.scrollLeft<=2;nx.disabled=n.scrollLeft>=n.scrollWidth-n.clientWidth-2};
+    pv.onclick=()=>n.scrollBy({left:-step(),behavior:"smooth"});
+    nx.onclick=()=>n.scrollBy({left:step(),behavior:"smooth"});
+    n.addEventListener("scroll",st,{passive:true});addEventListener("resize",st);st();
+  };
+  bind("news",".news",".nw");
+  bind("reports",".reports",".rp");
 })();
 /* 成果時間軸：依 wins.js 產生；同類別同年份合併；年距等比例，間距自動放大到不重疊；支援手動拖曳調整顯示高度 */
 (()=>{

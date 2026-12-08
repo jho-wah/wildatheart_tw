@@ -3,14 +3,24 @@ html{font-variant-numeric:tabular-nums lining-nums}
 /* 官網首頁樣稿：沿用月報網站的色票與元件 */
 .hero{padding:24px 0 0}
 .mnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 38px;font-size:15px;font-weight:700}
+body[data-hnav] .mnav{display:none}
+body[data-hnav] .hero .wlogo-row{margin-bottom:28px}
 .mnav a{color:#fefefe;text-decoration:none;opacity:.92;padding:3px 0;border-bottom:2px solid transparent;transition:opacity .15s,border-color .15s}
 .mnav a:hover{opacity:1;border-bottom-color:#fefefe}
 .hero .say{font-size:12.5px;letter-spacing:.2em;font-weight:700;opacity:.82;margin:0 0 10px}
 .hero h1{margin:0 0 14px;text-wrap:balance}
 .hero .mis{max-width:64ch;font-size:17px;line-height:1.78;margin:0}
-.hero .mis-list{list-style:none;margin:12px 0 0;padding:0;max-width:64ch;display:grid;gap:6px;font-size:16.5px;line-height:1.75}
+.hero .mis-tog{display:none;align-items:center;gap:6px;margin:12px 0 0;padding:4px 0;border:0;border-radius:0;background:none;color:rgba(254,254,254,.94);font:700 14.5px/1.4 var(--sans);cursor:pointer;transition:opacity .15s}
+.hero .mis-tog:hover{opacity:.85}
+.hero .mis-tog svg{flex:none;transition:transform .18s cubic-bezier(.16,1,.3,1)}
+.hero.is-open .mis-tog{margin-bottom:4px}
+.hero.is-open .mis-tog svg{transform:rotate(180deg)}
+.hero.is-open .mis-tog span{display:none}
+.hero .mis-more{margin:14px 0 0;max-width:64ch;border-left:3px solid rgba(254,254,254,.68);background:rgba(254,254,254,.11);border-radius:0 12px 12px 0;padding:13px 16px}
+.hero .mis-clients{margin:0;font-size:15.5px;line-height:1.72;color:#fefefe}
+.hero .mis-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:15.5px;line-height:1.72}
 .hero .mis-list li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;align-items:start}
-.hero .mis-list .mis-ico{width:16px;height:16px;margin-top:6px;color:var(--coral-soft);opacity:.95}
+.hero .mis-list .mis-ico{width:16px;height:16px;margin-top:5px;color:var(--coral-soft);opacity:.95}
 .hero .mis-list span{min-width:0}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .cta a{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
@@ -80,16 +90,24 @@ section{scroll-margin-top:20px}
 .clist .lk{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--coral);border:1.5px solid var(--coral);border-radius:999px;padding:3px 12px;text-decoration:none}
 .clist .lk:hover{background:var(--coral);color:#fefefe}
 .clist .none{display:block;border-left-color:var(--line);color:var(--muted);font-size:14px}
-/* 最新消息 */
-.news{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px) / 3);gap:14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.news::-webkit-scrollbar{display:none}
-.nw{scroll-snap-align:start}
-.nw{display:flex;flex-direction:column;background:var(--salt);border:1px solid var(--line);border-top:5px solid var(--thp);border-radius:16px;padding:18px}
+/* 最新消息 & 影響力月報（左右滑動軌道共用） */
+.news,.reports{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px) / 3);gap:14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.news::-webkit-scrollbar,.reports::-webkit-scrollbar{display:none}
+.nw,.rp{scroll-snap-align:start;display:flex;flex-direction:column;border-radius:16px;padding:18px}
+.nw{background:var(--salt);border:1px solid var(--line);border-top:5px solid var(--thp)}
 .nw .tg{align-self:flex-start;font-size:12px;font-weight:700;border-radius:4px;padding:1px 8px;background:var(--thp);color:color-mix(in srgb,var(--th) 55%,#000)}
 .nw time{font-size:13px;color:var(--muted);margin-top:10px}
 .nw h3{font-size:17px;line-height:1.5;margin:4px 0 8px;color:var(--th)}
 .nw p{font-size:14px;color:var(--ink2);margin:0 0 14px;flex:1}
 .nw a{align-self:flex-start;font-size:14px;font-weight:700;text-decoration:none;color:#fefefe;background:var(--th);border-radius:8px;padding:7px 14px}
+/* 影響力月報：暖杏底卡片（風格乙） */
+.rp{background:color-mix(in srgb,var(--coral-soft) 58%,#fefefe);border:1px solid color-mix(in srgb,var(--coral) 26%,var(--line));border-top:5px solid var(--coral)}
+.rp small{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--coral);background:#fefefe;border:1px solid color-mix(in srgb,var(--coral) 24%,var(--line));border-radius:4px;padding:2px 8px}
+.rp h3{font-family:var(--serif);font-size:20px;line-height:1.35;margin:12px 0 8px;color:var(--ink);font-weight:900}
+.rp p{font-size:14px;line-height:1.65;color:var(--ink2);margin:0 0 16px;flex:1}
+.rp a{align-self:flex-start;font-size:13.5px;font-weight:700;text-decoration:none;color:#fefefe;background:var(--coral);border-radius:8px;padding:7px 14px;transition:background .15s}
+.rp a:hover{background:var(--ink)}
+.sec-sub{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--ink2);max-width:68ch}
 /* 議題 */
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .cat{min-width:0;background:color-mix(in srgb,var(--thp) 22%,#fefefe);border-radius:16px;padding:18px}
@@ -142,12 +160,13 @@ section{scroll-margin-top:20px}
 .give dt{opacity:.7}.give dd{margin:0}
 .src{font-size:12.5px;color:var(--muted);margin-top:28px}
 .src a{color:inherit}
-@media(max-width:900px){.spot,.give,.cal{grid-template-columns:1fr}.give .cta{justify-self:start}.cwrap{height:440px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.news{grid-auto-columns:calc((100% - 14px) / 2)}.ways,.nums{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.mnav{gap:6px 16px;font-size:14px;margin-bottom:32px}.hero .mis,.hero .mis-list{font-size:15.5px}.hero .mis-list .mis-ico{margin-top:5px}.cats{grid-template-columns:minmax(0,1fr)}.news{grid-auto-columns:86%}.nums b{font-size:36px}.cgrid{padding:8px;gap:2px}.cgrid .dy{font-size:13px;border-radius:8px}.clist li{grid-template-columns:1fr;gap:4px}.clist .d{display:flex;gap:8px;align-items:baseline}.clist .d small{margin:0}.sec-h .cal-nav{width:100%;justify-content:space-between}.mnav .lang{margin-left:0}.spot .tx,.give{padding:22px}}
-/* 頁首大綱 */
+@media(max-width:900px){.spot,.give,.cal{grid-template-columns:1fr}.give .cta{justify-self:start}.cwrap{height:440px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.news,.reports{grid-auto-columns:calc((100% - 14px) / 2)}.ways,.nums{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){body[data-hnav] .hero .wlogo-row{margin-bottom:22px}.mnav{gap:6px 16px;font-size:14px;margin-bottom:32px}.hero .say{font-size:11px;letter-spacing:.12em}.hero .mis{font-size:15.5px;line-height:1.68}.hero .mis-tog{display:inline-flex}.hero .mis-more{margin:4px 0 0 4px;padding:11px 14px}.hero .mis-clients,.hero .mis-list{font-size:14.5px;line-height:1.68}.hero:not(.is-open) .mis-more{display:none}.hero .mis-list .mis-ico{margin-top:4px}.cats{grid-template-columns:minmax(0,1fr)}.news,.reports{grid-auto-columns:86%}.nums b{font-size:36px}.cgrid{padding:8px;gap:2px}.cgrid .dy{font-size:13px;border-radius:8px}.clist li{grid-template-columns:1fr;gap:4px}.clist .d{display:flex;gap:8px;align-items:baseline}.clist .d small{margin:0}.sec-h .cal-nav{width:100%;justify-content:space-between}.mnav .lang{margin-left:0}.spot .tx,.give{padding:22px}}
+/* 頁首大綱：電腦維持展開，手機改單行水平左右滑動 */
 .outl{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
-.outl a{border:1px solid rgba(254,254,254,.45);padding:6px 14px;border-radius:999px;text-decoration:none;font-size:13px;color:#fefefe;transition:background .15s,color .15s,border-color .15s}
+.outl a{border:1px solid rgba(254,254,254,.45);padding:6px 14px;border-radius:999px;text-decoration:none;font-size:13px;color:#fefefe;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .outl a:hover{background:#fefefe;color:var(--ink);border-color:#fefefe}
+@media(max-width:600px){.outl{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:18px -24px 0;padding:0 24px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.outl::-webkit-scrollbar{display:none}.outl a{flex:none;padding:6px 13px}}
 /* 頁首底部跑馬燈 */
 .hero .ticker{margin-top:24px}
 .tk-win{overflow:hidden}
