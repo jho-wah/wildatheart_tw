@@ -242,3 +242,19 @@ html[lang="en"] .wm .tx>span::-webkit-scrollbar{display:none}
 @media(max-width:700px){.wk-h{grid-template-columns:minmax(0,1fr)}.wbar{height:80px}.wbar i{height:calc(var(--h) * 58px)}}
 html[lang="en"] .wm li{grid-template-columns:56px minmax(0,1fr)}
 .sec-note{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+/* 焦點行動輪播：每一則依議題換色（在 .spot 加上 th-ocean、th-energy 等議題 class） */
+.spot[class*="th-"] .art{background:var(--thp)}
+.spot[class*="th-"] .chip{background:var(--th)}
+.spot[class*="th-"] h3{color:var(--th)}
+.spot[class*="th-"] .cta .p{background:var(--th)}
+.spot[class*="th-"] .cta .s{border-color:var(--th);color:var(--th)}
+.sc-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.sc-track::-webkit-scrollbar{display:none}
+.sc-track>.spot{scroll-snap-align:start;scroll-snap-stop:always}
+.sc-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.sc-nav[hidden]{display:none}
+.sc-p,.sc-n{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--salt);color:var(--coral);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sc-p:hover,.sc-n:hover{border-color:var(--coral)}
+.sc-dots{display:flex;align-items:center;gap:8px}
+.sc-dots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--coral) 28%,var(--line));cursor:pointer;transition:width .25s cubic-bezier(.16,1,.3,1),background .25s}
+.sc-dots button[aria-current="true"]{width:28px;background:var(--coral)}

@@ -249,3 +249,27 @@ document.addEventListener("touchstart",()=>{},{passive:true});
  const k=document.querySelector('#impact .kicker');const EN=/^en/.test(document.documentElement.lang);
  const ME=['','January','February','March','April','May','June','July','August','September','October','November','December'];
  if(k)k.textContent=EN?`January–${ME[W.last]} 2026`:`2026 年 1 月至 ${W.last} 月`})();
+
+/* 焦點行動輪播：自動換下一則；滑鼠移入、手指觸碰或鍵盤操作時暫停 */
+(()=>{const c=document.querySelector('.spot-car');if(!c)return;
+ const t=c.querySelector('.sc-track'),S=[...t.children],nav=c.querySelector('.sc-nav'),d=c.querySelector('.sc-dots'),pv=c.querySelector('.sc-p'),nx=c.querySelector('.sc-n');
+ if(S.length<2){nav.hidden=true;return}
+ pv.setAttribute('aria-label',EN?'Previous':'上一則');nx.setAttribute('aria-label',EN?'Next':'下一則');
+ S.forEach((s,i)=>{s.setAttribute('role','group');s.setAttribute('aria-roledescription',EN?'slide':'焦點');s.setAttribute('aria-label',`${i+1} / ${S.length}`)});
+ d.innerHTML=S.map((s,i)=>`<button type="button" aria-label="${EN?`Slide ${i+1}`:`第 ${i+1} 則`}"></button>`).join('');
+ const B=[...d.children];let cur=0,tm=0,hold=false;
+ const step=()=>S[1].offsetLeft-S[0].offsetLeft;
+ const mark=()=>B.forEach((b,i)=>b.setAttribute('aria-current',String(i===cur)));
+ const go=i=>{cur=(i+S.length)%S.length;t.scrollTo({left:cur*step(),behavior:'smooth'});mark()};
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const play=()=>{clearInterval(tm);if(!RM&&!hold)tm=setInterval(()=>{if(!document.hidden)go(cur+1)},7000)};
+ const stop=()=>{hold=true;clearInterval(tm)},resume=()=>{hold=false;play()};
+ pv.onclick=()=>{go(cur-1);play()};nx.onclick=()=>{go(cur+1);play()};
+ B.forEach((b,i)=>b.onclick=()=>{go(i);play()});
+ let sc=0;t.addEventListener('scroll',()=>{cancelAnimationFrame(sc);sc=requestAnimationFrame(()=>{const k=Math.round(t.scrollLeft/step());if(k!==cur){cur=k;mark()}})},{passive:true});
+ c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',resume);
+ c.addEventListener('focusin',stop);c.addEventListener('focusout',resume);
+ t.addEventListener('touchstart',stop,{passive:true});t.addEventListener('touchend',()=>setTimeout(resume,4000),{passive:true});
+ addEventListener('resize',()=>t.scrollTo({left:cur*step()}));
+ mark();play();
+})();
