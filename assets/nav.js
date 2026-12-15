@@ -123,11 +123,11 @@
   const base=new URL('../',document.currentScript.src).href,L=f=>`${base}img/logo/${f}`;
   const s=document.createElement('style');
   s.textContent=`.wlogo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.wlogo{display:block;min-width:0}.wlogo img{display:block;height:28px;width:auto;max-width:100%}
-.wlogo-row.has-act{align-items:flex-start}.wl-act{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.wl-act .lang{margin:0;font-size:13px;font-weight:700;line-height:1.5;padding:4.5px 12px;color:#fefefe;text-decoration:none}
-body[data-hnav] .wlogo-row.has-act{align-items:center;position:relative;z-index:40}
-body[data-hnav] .wl-act{flex-direction:row;align-items:center;gap:8px}
-body[data-hnav] .wl-act .lang{display:inline-flex;align-items:center;justify-content:center;padding:5px 12px;line-height:1.35}
-body[data-hnav] .wl-act .lang .lang-s{display:none}
+.wlogo-row.has-act{align-items:center;position:relative;z-index:40}.wl-act{flex:none;display:flex;flex-direction:row;align-items:center;gap:8px}.wl-act .lang,.wl-lang{display:inline-flex;align-items:center;justify-content:center;margin:0;font-size:13px;font-weight:700;line-height:1.35;padding:5px 12px;color:#fefefe;text-decoration:none;border:1.5px solid rgba(254,254,254,.75);border-radius:999px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.wl-act .lang:hover,.wl-lang:hover{background:#fefefe;color:var(--coral);border-color:#fefefe;text-decoration:none}
+body[class*="th-"] .wl-lang{color:color-mix(in srgb,var(--th) 75%,#000);border-color:color-mix(in srgb,var(--th) 45%,transparent)}
+body[class*="th-"] .wl-lang:hover{background:var(--th);color:#fefefe;border-color:var(--th)}
+.wl-act .lang .lang-s,.wl-lang .lang-s{display:none}
 .wl-menu-wrap{position:relative}
 .wl-menu-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid rgba(254,254,254,.75);background:transparent;color:#fefefe;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .wl-menu-btn:hover,.wl-menu-btn[aria-expanded="true"]{background:#fefefe;color:var(--coral);border-color:#fefefe}
@@ -135,9 +135,9 @@ body[data-hnav] .wl-act .lang .lang-s{display:none}
 .wl-drawer[hidden]{display:none}
 .wl-drawer a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:9px;color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 .wl-drawer a:hover,.wl-drawer a:focus-visible{background:var(--coral-soft);color:var(--coral)}
-@media(max-width:600px){.wl-act{flex-direction:row;align-items:center}.wl-act .lang{font-size:12px;padding:3.5px 10px}body[data-hnav] .wl-act{gap:6px}body[data-hnav] .wl-act .lang{padding:4.5px 10px;line-height:1.3}body[data-hnav] .wl-act .lang .lang-l{display:none}body[data-hnav] .wl-act .lang .lang-s{display:inline}body[data-hnav] .wl-menu-btn{width:30px;height:30px}}
+@media(max-width:600px){.wl-act{flex-direction:row;align-items:center;gap:6px}.wl-act .lang,.wl-lang{font-size:12px;padding:4.5px 10px;line-height:1.3}.wl-act .lang .lang-l,.wl-lang .lang-l{display:none}.wl-act .lang .lang-s,.wl-lang .lang-s{display:inline}body[data-hnav] .wl-menu-btn{width:30px;height:30px}}
 .wl-sup{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:999px;background:#fefefe;color:var(--coral)}.wl-sup:hover{background:var(--ink);color:#fefefe}
-.hero .wrap.wl-r{position:relative}.wl-r .wlogo-row{position:absolute;top:0;right:24px;margin:0}.wl-r .crumb{padding-right:0}@media(min-width:601px){.wl-r .topnav{padding-right:250px}}@media(max-width:900px) and (min-width:601px){.wl-r .crumb{max-width:calc(100% - 250px)}}
+.hero .wrap.wl-r{position:relative}.wl-r .wlogo-row{position:absolute;top:0;right:24px;margin:0;gap:10px}.wl-r .crumb{padding-right:0}@media(min-width:601px){.wl-r .topnav{padding-right:250px}}@media(max-width:900px) and (min-width:601px){.wl-r .crumb{max-width:calc(100% - 290px)}}
 @media(max-width:600px){.wlogo img{height:22px}.wl-sup{font-size:12px;padding:5px 10px}.wl-r .wlogo-row{position:static;justify-content:flex-end;margin:0 0 18px}.wl-r .crumb{padding-right:0;row-gap:8px}.wl-r .topnav{row-gap:10px;line-height:1.9}}
 .site-ft{background:var(--coral);color:#fefefe;margin-top:48px;padding:40px 0 24px;font:14px/1.7 var(--sans)}
 .site-ft .in{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -181,9 +181,22 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
   const hw=document.querySelector('.hero .wrap');
   if(hw&&hw.querySelector(".crumb,.topnav,a.home"))hw.classList.add("wl-r");
   if(hw&&!hw.querySelector('.wlogo'))hw.insertAdjacentHTML("afterbegin",`<div class="wlogo-row"><a class="wlogo" href="${HOME}"><img src="${L(document.body.className.includes("th-")?"logo-black-text.png":"logo-white-text.png")}" alt="${ORG}" onerror="this.parentNode.remove()"></a>${document.body.dataset.home!==undefined?`<div class="wl-act"><a class="wl-sup" href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">${W.sup}</a></div>`:""}</div>`);
-  // 首頁：語言切換移到「支持蠻野」旁；有 data-hnav 的首頁再附上 ≡ 收納選單（認識蠻野、環境教育、白海豚媽祖宮）
+  // 首頁與對應雙語頁：語言切換按鈕；有 data-hnav 的首頁再附上 ≡ 收納選單（認識蠻野、環境教育、白海豚媽祖宮）
   const wa=hw&&hw.querySelector('.wl-act'),lg=document.querySelector('.mnav .lang');
   if(wa&&lg){wa.appendChild(lg);wa.parentNode.classList.add('has-act')}
+  else{
+    const alt=document.querySelector(`head link[rel="alternate"][hreflang="${EN?'zh-Hant':'en'}"]`);
+    const lr=hw&&hw.querySelector('.wlogo-row');
+    if(alt&&alt.getAttribute('href')){
+      const a=document.createElement('a');
+      a.href=alt.getAttribute('href');
+      a.lang=EN?'zh-Hant':'en';a.hreflang=a.lang;
+      a.setAttribute('aria-label',EN?'中文版':'English version');
+      a.innerHTML=EN?'<span class="lang-l">中文</span><span class="lang-s">中</span>':'<span class="lang-l">English</span><span class="lang-s">EN</span>';
+      if(wa){a.className='lang';wa.appendChild(a);lr.classList.add('has-act')}
+      else if(lr){a.className='wl-lang';lr.insertBefore(a,lr.firstChild)}
+    }
+  }
   if(wa&&document.body.dataset.hnav!==undefined){
     const mLinks=[...document.querySelectorAll('.mnav a:not(.lang)')];
     if(mLinks.length){
