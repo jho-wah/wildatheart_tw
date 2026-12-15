@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="../img/logo/favicon.png">
+<link rel="apple-touch-icon" href="../img/logo/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking Dekalun &amp; Aohua: Field Notes Beside the Cement Plant | Wild at Heart</title>
+<link rel="alternate" hreflang="zh-Hant" href="aohua-walk.html">
+<link rel="stylesheet" href="../assets/project.css">
+<style>
+.aw-ruling{margin-top:16px;padding:20px 22px;border-radius:14px;background:color-mix(in srgb,var(--thp) 18%,#fefefe);border:1px solid color-mix(in srgb,var(--thp) 50%,#fefefe)}
+.aw-ruling-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.aw-ruling-top b{font-size:12px;letter-spacing:.08em;color:var(--th)}
+.aw-ruling h3{margin:0 0 8px;font-family:var(--serif);font-size:21px;color:var(--th);line-height:1.35}
+.aw-ruling p{margin:0;font-size:14.5px;line-height:1.78;color:var(--text)}
+.aw-ruling p+p{margin-top:8px}
+.aw-rlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.aw-rlinks a{font-size:13px;font-weight:700;padding:6px 14px;border-radius:8px;border:1px solid var(--th);color:var(--th);background:#fefefe;text-decoration:none;transition:background .15s,color .15s}
+.aw-rlinks a:hover{background:var(--th);color:#fefefe}
+
+.aw-ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.aw-c{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.aw-c h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;color:var(--th)}
+.aw-c p{margin:0;font-size:14px;line-height:1.72;color:var(--text)}
+.aw-c .aw-cimg{display:block;width:100%;height:auto;margin:0 0 12px;border-radius:10px}
+
+.aw-group{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.aw-group:first-of-type{margin-top:20px}
+.aw-ghead{margin-bottom:14px}
+.aw-gdate{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--th);margin-bottom:4px}
+.aw-ghead h3{margin:0 0 6px;font-family:var(--serif);font-size:21px;color:var(--ink);line-height:1.35}
+.aw-ghead p{margin:0;font-size:14.2px;line-height:1.72;color:var(--text);max-width:72ch}
+
+.aw-row{display:flex;gap:14px;margin-top:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--thp) 60%,#fefefe) transparent;-webkit-overflow-scrolling:touch}
+.aw-row::-webkit-scrollbar{height:6px}
+.aw-row::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--thp) 60%,#fefefe);border-radius:6px}
+.aw-row>.aw-card{flex:0 0 280px;width:280px;scroll-snap-align:start;box-sizing:border-box}
+@media(max-width:640px){.aw-row>.aw-card{flex-basis:78vw;width:78vw}}
+.aw-card{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column}
+.aw-card .wk-z{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:9px;overflow:hidden}
+.aw-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px;background:#efe4d7;transition:transform .25s ease}
+.aw-card .wk-z:hover img{transform:scale(1.02)}
+.aw-card figcaption{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--th);margin:10px 0 4px;line-height:1.38}
+.aw-card p{margin:0;font-size:13.2px;line-height:1.68;color:var(--text)}
+
+.aw-card.aw-multi{position:relative;overflow:hidden}
+.aw-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.aw-track::-webkit-scrollbar{display:none}
+.aw-slide{flex:0 0 100%;width:100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;box-sizing:border-box}
+.aw-dots{position:absolute;left:12px;right:12px;top:calc(12px + (254px * .75) - 20px);display:flex;justify-content:center;gap:6px;pointer-events:none}
+@media(max-width:640px){.aw-dots{top:calc(12px + ((78vw - 26px) * .75) - 20px)}}
+.aw-dots button{pointer-events:auto;width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(254,254,254,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s,background .15s}
+.aw-dots button.on{background:#fefefe;transform:scale(1.3)}
+
+.aw-story{margin:14px 0 4px;padding:16px 20px;border-radius:12px;background:color-mix(in srgb,var(--thp) 18%,#fefefe);border:1px solid color-mix(in srgb,var(--thp) 50%,#fefefe)}
+.aw-story p{margin:0;font-size:14.2px;line-height:1.75;color:var(--text)}
+.aw-story p+p{margin-top:8px}
+</style>
+</head>
+<body class="th-indig">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">
+      <a href="../home/en.html">← Wild at Heart Home</a>
+      <a href="../en.html">Reports &amp; Issue Projects</a>
+      <a href="taigi-lectures-en.html">Taiwanese Lecture Series</a>
+      <a href="tcc-hoping.html" title="TCC Hoping Case (in Chinese)">TCC Hoping Case (ZH)</a>
+      <a href="../2026-10.html" title="Oct 2026 Report (in Chinese)">Oct 2026 (ZH)</a>
+      <a href="../2026-11.html" title="Nov 2026 Report (in Chinese)">Nov 2026 (ZH)</a>
+    </div>
+    <span class="thchip">Indigenous Rights</span><div class="issue">Taiwan Wild at Heart Legal Defense Association · Field Walk</div>
+    <h1>Walking Dekalun &amp; Aohua:<br><em>Daily Life Beside the Plant</em></h1>
+    <p>Only the Heping River separates Aohua (Dekalun) village from the Taiwan Cement (TCC) Hoping Plant. In 2026 we visited twice: in April for a two-day field interview trip co-hosted with CET Taiwan, and in November for an issue walk led by Wild at Heart. Look first at why the court ruling matters and where the community comes from, then walk both routes in chronological order.</p>
+    <nav class="hnav">
+      <a href="#ruling">Supreme Court Ruling</a>
+      <a href="#background">Community Context</a>
+      <a href="#walk-04">Apr 2026 Interviews</a>
+      <a href="#walk-11">Nov 2026 Field Walk</a>
+      <a href="#bsf">BSF Food Waste</a>
+      <a href="#project">Dekalun Case</a>
+      <a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">Support Us</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="facts">
+    <div class="fact"><b>2<small> visits</small></b><span>2026 field walks and interview trips (Apr 17–18 &amp; Nov 07–08)</span></div>
+    <div class="fact"><b>3<small> km</small></b><span>Distance between Aohua settlement and the TCC Hoping Plant &amp; Industrial Park</span></div>
+    <div class="fact"><b>1/4<small> workforce</small></b><span>Share of village workers driving gravel or freight trucks</span></div>
+    <div class="fact"><b>200<small> t/day</small></b><span>Waste co-incinerated in TCC Hoping cement kilns (approx., cited in Supreme Administrative Court ruling)</span></div>
+  </div>
+
+  <section id="ruling" class="aw-scope" data-nav="Supreme Court Ruling">
+    <div class="kicker">01 · Why Aohua Matters</div>
+    <h2>Supreme Administrative Court Judgment 112-Shang-487 (June 2025)</h2>
+    <p class="lede">In 2020, TCC Hoping signed a BOO contract to add a gasifier co-incinerating Hualien’s household waste. Approved through an environmental difference analysis alone without Free, Prior and Informed Consent (FPIC) under Article 21 of the Indigenous Peoples Basic Law, the decision was challenged in a 2021 lawsuit by the Dekalun and Knibu communities alongside civic groups.</p>
+    <div class="aw-ruling">
+      <div class="aw-ruling-top"><b>TRADITIONAL TERRITORY COVERS BOTH PUBLIC &amp; PRIVATE LAND · REMANDED</b></div>
+      <h3>Indigenous jurisdiction over traditional territory does not vanish when land becomes privately owned</h3>
+      <p>Past Council of Indigenous Peoples regulations restricted recognized traditional territory to “public land,” letting private factory developments next to Indigenous settlements sidestep community consent. In June 2025, Supreme Administrative Court <strong>Judgment 112-Shang-487</strong> ruled that Indigenous jurisdiction over traditional territory must not distinguish between public and private land—overturning the lower ruling and remanding the case to the Taipei High Administrative Court.</p>
+      <p>Although the judiciary set a clear standard, the Council of Indigenous Peoples has yet to amend the rules. The Dekalun and Knibu communities continue pressing through the remanded hearings and public field walks for a full environmental impact assessment (EIA) and procedural justice.</p>
+      <div class="aw-rlinks">
+        <a href="tcc-hoping.html#fpic">About FPIC &amp; research (in Chinese) →</a>
+        <a href="https://www.cna.com.tw/news/asoc/202506250392.aspx" target="_blank" rel="noopener">CNA ruling report (ZH) ↗</a>
+        <a href="https://www.wildatheart.org.tw/posts/2633" target="_blank" rel="noopener">Remand press statement (ZH) ↗</a>
+      </div>
+    </div>
+    <div class="aw-row">
+      <figure class="aw-card">
+        <button class="wk-z" type="button" aria-label="Zoom: Traditional territory dispute and Heping River alluvial fan"><img src="../img/aohua/04-7786.jpg" alt="Presentation slide on traditional territory delineation dispute and Heping River alluvial fan" loading="lazy"></button>
+        <figcaption>Traditional territory &amp; ruling context</figcaption>
+        <p>Field briefing slides trace the dispute between Art. 21 of the Basic Law and the public-land-only rule, showing how the judgment affirms full participation rights.</p>
+      </figure>
+      <figure class="aw-card">
+        <button class="wk-z" type="button" aria-label="Zoom: Dekalun community's long-running struggle and demands"><img src="../img/aohua/04-7787.jpg" alt="Record of Dekalun community's six-year advocacy demands" loading="lazy"></button>
+        <figcaption>Six years of demands on the ground</figcaption>
+        <p>From filing suit in 2021 to remand proceedings, residents have consistently demanded a new EIA and prior, full, accessible information.</p>
+      </figure>
+      <figure class="aw-card">
+        <button class="wk-z" type="button" aria-label="Zoom: Legal analysis comparing full EIA vs. difference analysis"><img src="../img/aohua/04-7789.jpg" alt="Legal briefing slide comparing EIA versus environmental difference analysis" loading="lazy"></button>
+        <figcaption>EIA vs. difference analysis: project shift</figcaption>
+        <p>Co-burning roughly 200 metric tons of municipal waste per day via gasifier and cement kilns introduces new pollution risks—far beyond a minor operational tweak.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="background" class="aw-scope" data-nav="Community Context">
+    <div class="kicker">02 · Where the Community Comes From</div>
+    <h2>Aohua &amp; Dekalun along the Klesan Basin</h2>
+    <p class="lede">Aohua Village (Dekalun / Rgayung community) sits at the southernmost tip of Nan’ao Township, Yilan County, just north of where the Feng River meets the Heping River’s left bank. Spanning Lower Village, Upper Village, and Hanben (home to the Blihun archaeological site), the village covers ~1,220.7643 ha across ~296 households and ~1,000 residents. Framed by mountains and sea, its multi-ethnic migration history shaped a resilient shared lifeworld.</p>
+    <div class="aw-ctx">
+      <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="Japanese-era relocation merged kmuyaw, bbukekay, kbbu and klmwan into Aohua, giving rise to Yilan Creole"><rect width="240" height="96" rx="10" fill="#f7e8df"/><g font-size="8" fill="#5c2713" text-anchor="middle"><rect x="10" y="9" width="76" height="17" rx="8.5" fill="#fefefe" stroke="#d88a68"/><text x="48" y="20.5">kmuyaw</text><rect x="10" y="30" width="76" height="17" rx="8.5" fill="#fefefe" stroke="#d88a68"/><text x="48" y="41.5">bbukekay</text><rect x="10" y="51" width="76" height="17" rx="8.5" fill="#fefefe" stroke="#d88a68"/><text x="48" y="62.5">kbbu</text><rect x="10" y="72" width="76" height="17" rx="8.5" fill="#fefefe" stroke="#d88a68"/><text x="48" y="83.5">klmwan</text></g><g stroke="#a24c27" stroke-width="1.2" fill="none"><path d="M90 17.5L138 46"/><path d="M90 38.5L138 47"/><path d="M90 59.5L138 49"/><path d="M90 80.5L138 50"/><path d="M135 44L142 48L135 52" stroke-width="1.6"/></g><rect x="148" y="22" width="84" height="44" rx="8" fill="#a24c27"/><text x="190" y="42" font-size="11.5" font-weight="700" fill="#fefefe" text-anchor="middle">Aohua</text><text x="190" y="56" font-size="7.5" fill="#fefefe" text-anchor="middle">Rgayung</text><text x="190" y="84" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">Yilan Creole</text></svg>
+        <h3>Forced Relocation &amp; “Yilan Creole”</h3>
+        <p>During Japanese rule, colonial authorities pushed into the Atayal klesan river basin and relocated four groups—kmuyaw, bbukekay, kbbu, and klmwan—into present-day Aohua, forming Rgayung’s diverse community. Postwar work later drew Truku, Amis, Hakka, and Han neighbors. Blending Atayal and Japanese in daily speech gave rise to Taiwan’s rare “Yilan Creole.”</p>
+      </div>
+      <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="On one side of the Heping River is the village where about one quarter of workers drive trucks; across the river stands the port, plant, power station and mines"><rect width="240" height="96" rx="10" fill="#f7e8df"/><path d="M20 62V44L34 32L48 44V62Z" fill="#d88a68"/><path d="M56 62V46L68 36L80 46V62Z" fill="#a24c27"/><text x="50" y="86" font-size="7.2" fill="#5c2713" text-anchor="middle">~1/4 drive trucks</text><rect x="106" y="8" width="18" height="66" fill="#cfe0ea"/><text x="115" y="86" font-size="7.2" fill="#224c6a" text-anchor="middle">Heping R.</text><path d="M130 26Q115 12 94 26" fill="none" stroke="#a24c27" stroke-width="1" stroke-dasharray="2 2"/><g font-size="9" font-weight="700" fill="#fefefe" text-anchor="middle"><rect x="136" y="12" width="44" height="24" rx="5" fill="#a24c27"/><text x="158" y="27.5">Port</text><rect x="186" y="12" width="44" height="24" rx="5" fill="#a24c27"/><text x="208" y="27.5">Plant</text><rect x="136" y="42" width="44" height="24" rx="5" fill="#a24c27"/><text x="158" y="57.5">Power</text><rect x="186" y="42" width="44" height="24" rx="5" fill="#a24c27"/><text x="208" y="57.5">Mine</text></g><text x="183" y="86" font-size="7.2" fill="#5c2713" text-anchor="middle">Heping Industrial Park</text></svg>
+        <h3>“Truck Village” &amp; Heping Industrial Complex</h3>
+        <p>Postwar policy and Taiwan’s 1970s eastward mining shift concentrated quarries, a cement plant, a thermal power station, and a dedicated port across the river. Once known for loquat orchards and maple tree planting, Aohua now sees roughly a quarter of its workforce driving gravel or freight trucks—balancing livelihoods against industrial dust three kilometers away.</p>
+      </div>
+      <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="Tribal self-governance council conducts camera-trap surveys, harvest reporting and firearm checks in contractual forest co-management with forestry authorities"><rect width="240" height="96" rx="10" fill="#f7e8df"/><g font-size="7.2" fill="#5c2713" text-anchor="middle"><rect x="6" y="14" width="84" height="18" rx="9" fill="#fefefe" stroke="#d88a68"/><text x="48" y="25.5">Camera traps</text><rect x="6" y="39" width="84" height="18" rx="9" fill="#fefefe" stroke="#d88a68"/><text x="48" y="50.5">Harvest logs</text><rect x="6" y="64" width="84" height="18" rx="9" fill="#fefefe" stroke="#d88a68"/><text x="48" y="75.5">Firearm checks</text></g><g stroke="#a24c27" stroke-width="1.2" fill="none"><path d="M92 23L104 46"/><path d="M92 48H104"/><path d="M92 73L104 50"/><path d="M101 44L107 48L101 52" stroke-width="1.6"/></g><rect x="108" y="28" width="56" height="40" rx="7" fill="#a24c27"/><g font-size="7.8" font-weight="700" fill="#fefefe" text-anchor="middle"><text x="136" y="45">Tribal</text><text x="136" y="57">Council</text></g><g stroke="#a24c27" stroke-width="1.4" fill="none"><path d="M168 48H186"/><path d="M172 44L167 48L172 52"/><path d="M182 44L187 48L182 52"/></g><text x="177" y="38" font-size="7.2" fill="#a24c27" text-anchor="middle">MoU</text><rect x="190" y="28" width="44" height="40" rx="7" fill="#fefefe" stroke="#a24c27" stroke-width="1.2"/><g font-size="7.2" font-weight="700" fill="#a24c27" text-anchor="middle"><text x="212" y="45">Forestry</text><text x="212" y="57">Agency</text></g><text x="170" y="86" font-size="7.2" fill="#5c2713" text-anchor="middle">Forest co-management</text></svg>
+        <h3>Contractual Forest Co-Management</h3>
+        <p>As modern hunting laws eroded customary practices, residents formed the Dekalun Atayal Natural Resources &amp; Culture Self-Governance Association in 2020. Through infrared camera monitoring, harvest reporting, and firearm safety checks, hunters and returning youth partner with forestry authorities under formal co-management agreements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="walk-04" class="aw-scope" data-nav="Apr 2026 Interviews">
+    <div class="kicker">03 · April Field Interviews</div>
+    <h2>2026.04.17–18 | CET Two-Day Field Interview Trip in Aohua</h2>
+    <p class="lede">On the first night, residents shared their history around the dinner table. Next morning we crossed the Heping River to see the factories and coast, returned for “typhoon lunch,” and spent the afternoon learning forest and village life alongside hunters and teachers—guided by retired Aohua Elementary director Hayung Nokan, Dekalun hunters, teacher Shih Yu-huang (Aban), and Wild at Heart’s researcher.</p>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">04.17 EVENING</span>
+        <h3>Getting to Know Dekalun Over Dinner</h3>
+        <p>Our first night opened at HANA Guesthouse with an Atayal buffet and salt-baked fish prepared by the community. Retired Aohua Elementary director Hayung Nokan then walked us through Dekalun’s traditional territory, forced relocation history, mining-dependent labor, and the core meaning of FPIC, joined in dialogue by Wild at Heart founder Robin Winkler.</p>
+      </div>
+      <div class="aw-row">
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Welcome buffet table with tribal dishes"><img src="../img/aohua/04-7743.jpg" alt="Long indoor welcome table laden with bamboo-tube rice, leaf-wrapped sticky rice, sausage, stir-fried mountain pork and greens, and fruit" loading="lazy"></button>
+              <figcaption>Welcome dinner buffet (I)</figcaption>
+              <p>A long table set with bamboo-tube rice, leaf-wrapped sticky rice, sausage, stir-fried greens with wild meat, and seasonal fruit.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Courtyard prep table with banana rice and local produce"><img src="../img/aohua/04-7756.jpg" alt="Outdoor buffet table displaying bamboo-tube rice, banana rice, roasted corn, sweet potatoes, cabbage and leaf-wrapped snacks" loading="lazy"></button>
+              <figcaption>Welcome dinner buffet (II)</figcaption>
+              <p>Courtyard platters offered bamboo-tube rice, sweet banana rice, corn, sweet potatoes, and vegetable dishes for both meat and plant-based eaters.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Atayal-style salt-crusted whole fish"><img src="../img/aohua/04-7765.jpg" alt="Whole roasted fish encased in a thick salt crust beside home-style stir-fries" loading="lazy"></button>
+              <figcaption>Welcome dinner (III): salt-baked fish</figcaption>
+              <p>A whole fish roasted under a coarse salt crust, served alongside pan-seared pork, zucchini, and mountain greens.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Hayung Nokan and Robin Winkler discussing Dekalun history"><img src="../img/aohua/04-7768.jpg" alt="Director Hayung Nokan (left) and Robin Winkler (right) discussing Dekalun traditional territory" loading="lazy"></button><figcaption>Dekalun’s territory &amp; origins</figcaption><p>Director Hayung Nokan (left) traced Atayal origin lore (Pinsbkan) and basin migrations, conversing with Wild at Heart founder Robin Winkler (right).</p></figure>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Hayung Nokan sharing socioeconomic shifts"><img src="../img/aohua/04-7770.jpg" alt="Hayung Nokan presenting archival records on Klesan basin migrations and community history" loading="lazy"></button><figcaption>Oral memory &amp; archival change</figcaption><p>Drawing on oral history and fieldwork, he explained how Klesan migrations reshaped land tenure and labor conditions in Aohua.</p></figure>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Three core pillars of Indigenous consent"><img src="../img/aohua/04-7776.jpg" alt="Hayung Nokan explaining consent, agency and benefit-sharing in FPIC" loading="lazy"></button><figcaption>Three pillars of FPIC consent</figcaption><p>Consent goes far beyond checking a ballot or signature—it rests on genuine agreement, community agency, and fair benefit-sharing.</p></figure>
+      </div>
+    </div>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">04.18 MORNING</span>
+        <h3>Across the Heping River: How the Plant Presents Itself</h3>
+        <p>Wild at Heart’s Indigenous issues researcher (also a plaintiff in the case) led participants across the river to introduce the industrial zone’s origins, followed by the cement plant’s low-carbon exhibition panels and live CEMS stack monitoring display.</p>
+      </div>
+      <div class="aw-row">
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Researcher briefing on industrial layout"><img src="../img/aohua/04-7797.jpg" alt="Researcher explaining the Heping industrial park layout in front of a display wall" loading="lazy"></button><figcaption>Industrial layout &amp; village proximity</figcaption><p>Against an aerial map of Heping Industrial Park, the researcher pointed out how close cement kilns and waste facilities sit to homes.</p></figure>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Twin cement rotary kiln preheater towers"><img src="../img/aohua/04-7779.jpg" alt="Twin preheater towers of the cement rotary kilns" loading="lazy"></button><figcaption>The cement kilns</figcaption><p>Up close at the rotary kiln towers—where residents challenge adding a municipal-waste gasifier without a full new EIA.</p></figure>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Corporate panel claiming low-carbon kiln co-processing"><img src="../img/aohua/04-7802.jpg" alt="Display board titled Heping Plant Low-Carbon Process: Cement Kiln Co-Processing" loading="lazy"></button>
+              <figcaption>Corporate “low-carbon” claims (I)</figcaption>
+              <p>Display boards frame replacing partial coal with waste gasification as a “low-carbon co-processing” achievement.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Low-carbon mining and electric haulage board"><img src="../img/aohua/04-7803.jpg" alt="Exhibition wall showing vertical ore shafts, conveyor belts and electric dump trucks" loading="lazy"></button>
+              <figcaption>Corporate “low-carbon” claims (II)</figcaption>
+              <p>Panels highlight ore transport via vertical shafts, enclosed conveyors, and electric haul trucks.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Portland limestone cement display"><img src="../img/aohua/04-7793.jpg" alt="Concrete mixer truck models and low-carbon Portland limestone cement wall" loading="lazy"></button>
+              <figcaption>Corporate “low-carbon” claims (III)</figcaption>
+              <p>While the showroom promotes low-carbon cement products, communities across the river still await a full EIA.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: TCC real-time emissions display board"><img src="../img/aohua/04-7805.jpg" alt="TCC Hoping electronic CEMS stack emissions monitor" loading="lazy"></button>
+              <figcaption>Live CEMS monitoring board (I)</figcaption>
+              <p>The public gate display shows live readings for particulates, sulfur oxides, nitrogen oxides, and hydrogen chloride.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Researcher pointing out emissions data patterns"><img src="../img/aohua/04-7806.jpg" alt="Researcher pointing at CEMS monitor readings while briefing participants" loading="lazy"></button>
+              <figcaption>Live CEMS monitoring board (II)</figcaption>
+              <p>From long-term tracking, brief spikes occasionally exceed limits before dropping back—making full raw data disclosure vital.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">04.18 MORNING</span>
+        <h3>River Mouth Coast: Windbreaks, Shingle Beach &amp; Ore Cars</h3>
+        <p>We walked past the Heping Coal-Fired Power Plant’s coastal windbreak forest onto the river mouth gravel shore. Climate shifts and upstream works have darkened runoff and dusted coastal foliage with windblown sand; meanwhile, a proposed Ocean Thermal Energy Conversion (OTEC) pilot plans to fell existing windbreak trees and replant elsewhere—raising sharp community questions over transition consultation.</p>
+      </div>
+      <div class="aw-row">
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Power plant chimney behind coastal windbreak"><img src="../img/aohua/04-7826.jpg" alt="Painted chimney of Heping Power Plant rising behind coastal windbreak trees" loading="lazy"></button><figcaption>Chimney behind the windbreak</figcaption><p>Coastal trees block northeast monsoon winds and dust; a proposed project would clear sections of this windbreak.</p></figure>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Shingle beach beside power and cement plants"><img src="../img/aohua/2604-4.jpg" alt="Gravel coastline bordering Heping Industrial Park" loading="lazy"></button><figcaption>Coastal shingle beach</figcaption><p>The river-mouth pebble shore sits right below the power and cement plants, coated in pale grey windblown dust.</p></figure>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Fine silt between beach pebbles"><img src="../img/aohua/04-7819.jpg" alt="Dark grey fine silt covering beach pebbles with footprints" loading="lazy"></button><figcaption>Silt &amp; dust on the shore</figcaption><p>Dark fine silt settles between stones; once dry in strong winds, it lifts as what locals call “black water and flying dust.”</p></figure>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: 30-ton mineral freight railcar"><img src="../img/aohua/04-7813.jpg" alt="Black 30-ton mineral railcar parked beside the plant" loading="lazy"></button><figcaption>Mineral freight car</figcaption><p>Thirty-ton ore railcars shuttle back and forth on dedicated tracks linking the quarry, cement plant, and Heping Port.</p></figure>
+      </div>
+    </div>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">04.18 NOON</span>
+        <h3>Typhoon-Day Lunch &amp; the Hunters’ Forest</h3>
+        <p>Hemmed in by mountains and sea, Aohua is easily cut off by landslides and typhoons. Households keep canned mackerel ready for “typhoon noodles,” paired with Nan’ao fermented pork-bone soup cured with millet and salt. After lunch we learned how the Dekalun Self-Governance Association runs camera surveys, harvest logs, and firearm checks under forest co-management—followed by traditional archery on the lawn.</p>
+      </div>
+      <div class="aw-row">
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Community lunch under guesthouse canopy"><img src="../img/aohua/04-7827.jpg" alt="Courtyard lunch spread under the yellow canopy at HANA Guesthouse" loading="lazy"></button>
+              <figcaption>Community lunch back at base</figcaption>
+              <p>Returning from the industrial zone, hot soup pots, fresh fruit, and side dishes awaited in the HANA courtyard.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Shared table stories"><img src="../img/aohua/04-7844.jpg" alt="Participants and hosts seated together enjoying hot soup under the canopy" loading="lazy"></button>
+              <figcaption>Food stories across the table</figcaption>
+              <p>Over steaming bowls of broth, elders recounted how villages shared supplies whenever storms washed out highways.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Steaming typhoon noodles"><img src="../img/aohua/04-7845.jpg" alt="Red tomato-mackerel broth with noodles and greens" loading="lazy"></button>
+              <figcaption>Typhoon noodles</figcaption>
+              <p>When roads close, families boil pantry canned mackerel in tomato broth with greens and noodles for quick comfort.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Nan'ao fermented pork-bone soup"><img src="../img/aohua/04-7846.jpg" alt="Milky broth simmered with fermented pork bones, daikon radish, tofu and noodles" loading="lazy"></button>
+              <figcaption>Fermented pork-bone soup</figcaption>
+              <p>Pork bones cured with steamed millet and salt, simmered with daikon and tofu—long a vital preserved protein source.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <figure class="aw-card">
+          <button class="wk-z" type="button" aria-label="Zoom: Atayal diamond eye motif watching over the village"><img src="../img/aohua/04-7897.jpg" alt="Diamond-shaped eye motifs painted along a village wall" loading="lazy"></button>
+          <figcaption>Eyes watching over the village</figcaption>
+          <p>The Atayal diamond motif on village walls represents the “eyes of the ancestors,” keeping watch over residents.</p>
+        </figure>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Mountain-mist archery lawn"><img src="../img/aohua/04-7927.jpg" alt="Targets lined up on a misty mountain lawn with participants practicing archery" loading="lazy"></button>
+              <figcaption>Traditional archery (I)</figcaption>
+              <p>Stepping up to the line on a mist-wrapped lawn to draw the bow and take aim.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Instructor guiding grip and draw"><img src="../img/aohua/04-7928.jpg" alt="Instructor helping a first-time archer adjust bow grip and draw angle" loading="lazy"></button>
+              <figcaption>Traditional archery (II)</figcaption>
+              <p>With hands-on guidance on wrist alignment and release, even first-timers quickly found their aim.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">04.18 AFTERNOON</span>
+        <h3>Walking the Village with Teacher Aban</h3>
+        <p>Aohua Elementary teacher Shih Yu-huang (Aban), first chair of the hunting association, guided us through Upper and Lower Village. Looking over aerial maps, we traced the rise and fall of loquat orchards and community maple planting, followed the red-and-white diamond wall down to the Feng River looking toward the kilns, tried rattan weaving indoors, and closed beneath the school’s old camphor tree.</p>
+      </div>
+      <div class="aw-row">
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Teacher Aban briefing on aerial village map"><img src="../img/aohua/04-7851.jpg" alt="Teacher Shih Yu-huang (Aban) lecturing beside the Aohua Rgayung / Hanben Blihun aerial map" loading="lazy"></button><figcaption>Indoor briefing with Teacher Aban</figcaption><p>Using an aerial map, Aban shared the story of loquat farming, maple tree drives, and youth torn between trucking jobs and clean air.</p></figure>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Teacher Aban at the leaf-shaped stone map"><img src="../img/aohua/04-7885.jpg" alt="Aban speaking beside the Kalan Rgayung leaf-shaped outdoor map monument" loading="lazy"></button><figcaption>From map into village lanes</figcaption><p>Reading the leaf-shaped community map at the entrance to trace Upper Village, the Feng River, and the plant across the water.</p></figure>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Walkers along maple-lined village street"><img src="../img/aohua/04-7888.jpg" alt="Participants walking along tree-lined village road bordered by red-and-white diamond walls" loading="lazy"></button>
+              <figcaption>Ancestral walls &amp; maple avenue</figcaption>
+              <p>Walking past red-and-white Atayal walls and street trees planted by residents during earlier community greening efforts.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Cement plant viewed from Feng riverbed"><img src="../img/aohua/04-7891.jpg" alt="Looking along the stony Feng River bed toward the Suhua highway bridge and cement plant towers" loading="lazy"></button>
+              <figcaption>Facing the kilns from Feng River</figcaption>
+              <p>Looking down the stony Feng River valley toward the highway bridge, the cement preheater towers dominate the skyline.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Instructor holding prepared rattan strip"><img src="../img/aohua/04-7943.jpg" alt="Instructor holding stripped rattan cane in front of a Rattan presentation slide" loading="lazy"></button>
+              <figcaption>Harvesting &amp; preparing rattan</figcaption>
+              <p>Holding a de-spined cane of wild rattan while walking through how strips are split and cured for weaving.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Spiny wild rattan vine in forest understory"><img src="../img/aohua/04-7944.jpg" alt="Slide photograph of spiny wild rattan growing in Taiwan forest" loading="lazy"></button>
+              <figcaption>Wild rattan in the forest</figcaption>
+              <p>Wild rattan climbs through the understory armored in backward hooks—gathering it demands deep forest knowledge.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Archival photo of traditional Atayal woven backpack"><img src="../img/aohua/04-7948.jpg" alt="Black-and-white archival photograph of Atayal rattan carrying baskets" loading="lazy"></button>
+              <figcaption>Woven baskets in historical photos</figcaption>
+              <p>Archival images capture Atayal carriers hauling firewood and harvests in sturdy handwoven rattan packs.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Building split-bamboo mountain huts"><img src="../img/aohua/04-7951.jpg" alt="Slide showing community members roofing a mountain shelter with split bamboo tiles" loading="lazy"></button>
+              <figcaption>Mountain huts &amp; forest craft</figcaption>
+              <p>Photos of Elders laying split-bamboo roof tiles illustrate how forest materials built shelters and everyday tools.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Close-up instruction on rattan knot charm"><img src="../img/aohua/04-7952.jpg" alt="Projected close-up diagram guiding participants weaving a rattan loop charm" loading="lazy"></button>
+              <figcaption>Weaving a rattan loop charm</figcaption>
+              <p>Following enlarged step-by-step weave diagrams on screen, everyone tightened their own handwoven rattan knot.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Old camphor tree at Aohua Elementary School"><img src="../img/aohua/04-7954.jpg" alt="Old camphor tree draped in epiphytic ferns and braced by wooden supports at Aohua Elementary School" loading="lazy"></button><figcaption>Old camphor tree at Aohua School</figcaption><p>Braced by wooden posts and draped in epiphytic ferns, Aohua Elementary’s old camphor tree marked our final stop.</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="walk-11" class="aw-scope" data-nav="Nov 2026 Field Walk">
+    <div class="kicker">04 · November Issue Walk</div>
+    <h2>2026.11.07–08 | Wild at Heart Aohua Field Walk</h2>
+    <p class="lede">Led directly by Wild at Heart, Day 1 examined the plant’s emissions display and visited the Heping community sports fair market; Day 2 followed Provincial Highway 9 to the Hezhong Wuguzi black soldier fly hub, wrapped banana rice at noon, walked the Pacific shore and shaded trail, and ended at Heping Train Station.</p>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">11.07</span>
+        <h3>Emissions Display, Sports Fair Market &amp; Village Dinner</h3>
+        <p>Day 1 started outside the plant’s CEMS emissions board, stepped into a drizzling street market alongside the Heping community sports day, and heard Hayung Nokan unpack Aohua’s local history—closing around dinner with betel-flower chicken soup, pigeon-pea pork-bone “warrior soup,” and charcoal-grilled mountain pork.</p>
+      </div>
+      <div class="aw-row">
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Briefing at TCC live emissions monitor"><img src="../img/aohua/11-1007.jpg" alt="Researcher explaining real-time stack readings in front of the TCC Hoping monitor" loading="lazy"></button><figcaption>Live CEMS briefing at the gate</figcaption><p>Standing beneath the public display board, our researcher walked participants through each pollutant indicator and oversight gap.</p></figure>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Street stalls in light rain at sports day market"><img src="../img/aohua/11-1014.jpg" alt="Residents and walkers under umbrellas browsing red-and-white market tents" loading="lazy"></button>
+              <figcaption>Sports day street market (I)</figcaption>
+              <p>Coinciding with Heping’s community sports meet, rows of red-and-white stalls drew neighbors chatting under umbrellas.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Hot food vendors under market canopies"><img src="../img/aohua/11-1015.jpg" alt="Street food stalls selling hot snacks in the rain" loading="lazy"></button>
+              <figcaption>Sports day street market (II)</figcaption>
+              <p>From freshly cooked snacks to everyday household goods, rain didn’t dampen the steady neighborhood turnout.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Hayung Nokan and elder recounting Aohua history"><img src="../img/aohua/11-1026.jpg" alt="Hayung Nokan and a retired Air Force village elder speaking beside a wood fire" loading="lazy"></button>
+              <figcaption>Fireside history of Aohua</figcaption>
+              <p>Hayung Nokan and a local elder—a former air force pilot—recounted how Aohua evolved beside a crackling fire.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Slow-roasting mountain pork over wood embers"><img src="../img/aohua/11-1030.jpg" alt="Thick strips of mountain pork sizzling over glowing wood embers on an iron grate" loading="lazy"></button>
+              <figcaption>Wood-fire grilled mountain pork</figcaption>
+              <p>Strips of cured pork sizzling slowly on a wire grate above glowing hardwood embers.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Nov 7 dinner featuring betel-flower chicken and warrior soup"><img src="../img/aohua/11-1036.jpg" alt="Two simmering hotpots—betel-flower chicken soup and pigeon-pea pork-bone warrior soup—with grilled vegetables and pork" loading="lazy"></button><figcaption>Betel-flower chicken &amp; warrior soup</figcaption><p>Our Nov 7 dinner: betel-flower chicken soup on the left, pigeon-pea pork-bone “warrior soup” on the right, with wild greens and grilled meat.</p></figure>
+      </div>
+    </div>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">11.08 MORNING</span>
+        <h3>Walking Highway 9 to Hezhong Wuguzi</h3>
+        <p>Next morning we walked along Provincial Highway 9 past Heping shops and the closed old elementary school, noting exposed landslide scars looming behind houses. Ducking through a low concrete culvert brought us to the Hezhong Wuguzi community’s black soldier fly (BSF) organic waste station, and wild boar wallows behind the old campus.</p>
+      </div>
+      <div class="aw-row">
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Exposed landslide chute behind village houses"><img src="../img/aohua/11-1056.jpg" alt="Vertical landslide scar on steep misty mountainside directly behind tin-roofed homes" loading="lazy"></button>
+              <figcaption>Landslide scars above homes (I)</figcaption>
+              <p>Bare vertical rock-and-soil scars cut down the slope behind houses, keeping slope stability top of mind for residents.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Eroded gullies high on misty cliff face"><img src="../img/aohua/11-1058.jpg" alt="Exposed stone slope and vertical erosion gullies emerging from mountain mist" loading="lazy"></button>
+              <figcaption>Landslide scars above homes (II)</figcaption>
+              <p>From another angle, fractured rock faces and runoff gullies stand out starkly against the mist.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Walking along Highway 9 beside cliff and truck traffic"><img src="../img/aohua/11-1057.jpg" alt="Walkers stepping single-file along Highway 9 in Heping Village beside towering slopes" loading="lazy"></button>
+              <figcaption>Highway 9 in Heping Village (I)</figcaption>
+              <p>Walking the Heping stretch of Highway 9: small storefronts line one side while heavy freight trucks rumble past on the other.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Passing roadside shops under Highway 9 sign"><img src="../img/aohua/11-1059.jpg" alt="Highway 9 road sign beside village stores and passing cargo trucks" loading="lazy"></button>
+              <figcaption>Highway 9 in Heping Village (II)</figcaption>
+              <p>Right outside front doors stands the Highway 9 marker—where daily errands share asphalt with industrial haulers.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Passing the closed former elementary school"><img src="../img/aohua/11-1066.jpg" alt="Road running past the closed former school campus toward green mountains" loading="lazy"></button>
+              <figcaption>Past the closed old school</figcaption>
+              <p>Along the route stands the quiet campus of the closed former elementary school.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: 2.5m-clearance concrete underpass"><img src="../img/aohua/11-1062.jpg" alt="Concrete culvert underpass marked 2.5m height clearance" loading="lazy"></button>
+              <figcaption>Toward Hezhong Wuguzi BSF hub (I)</figcaption>
+              <p>On the path into Hezhong Wuguzi, walkers duck through a low 2.5-meter concrete culvert underpass.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Vine-draped concrete culvert entrance"><img src="../img/aohua/11-1063.jpg" alt="Vine-covered opening of the concrete culvert leading into Wuguzi" loading="lazy"></button>
+              <figcaption>Toward Hezhong Wuguzi BSF hub (II)</figcaption>
+              <p>Wild vines and shrubs frame the culvert opening into the community’s hillside plots.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <figure class="aw-card"><button class="wk-z" type="button" aria-label="Zoom: Handful of black soldier fly larvae over rearing racks"><img src="../img/aohua/11-1064.jpg" alt="Black soldier fly larvae held in palm above indoor breeding trays" loading="lazy"></button><figcaption>Black soldier fly circular hub</figcaption><p>At Hezhong Wuguzi, black soldier fly larvae break down food waste into organic fertilizer and protein-rich feed.</p></figure>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Local guide pointing out wild boar rooting pit"><img src="../img/aohua/11-1072.jpg" alt="Local guide and participants crouching beside mud wallow dug up by wild boar" loading="lazy"></button>
+              <figcaption>Tracking wild boar signs (I)</figcaption>
+              <p>Beside the old schoolyard, a local tracker showed participants how to read freshly rooted mud pits left by wild boars.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Inspecting tracks and soil moisture"><img src="../img/aohua/11-1073.jpg" alt="Walkers bending close to inspect damp soil and snapped grass stems" loading="lazy"></button>
+              <figcaption>Tracking wild boar signs (II)</figcaption>
+              <p>Checking soil moisture and snapped grass blades reveals how recently an animal passed through.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Clear cloven hoofprint in wet mud"><img src="../img/aohua/11-1074.jpg" alt="Close-up of a crisp two-toed wildlife hoofprint pressed in mud" loading="lazy"></button>
+              <figcaption>Hoofprint in wet mud</figcaption>
+              <p>A crisp cloven wildlife track stamped cleanly in the damp earth.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Bamboo clump toppled by typhoon winds"><img src="../img/aohua/11-1075.jpg" alt="Uprooted clump of bamboo knocked over by storm winds" loading="lazy"></button>
+              <figcaption>Typhoon-toppled bamboo</figcaption>
+              <p>A whole bamboo clump wrenched roots-up from the ground by past typhoon gales.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">11.08 NOON</span>
+        <h3>Wrapping Banana Rice &amp; Home-Style Lunch</h3>
+        <p>Back in the village, our researcher showed everyone how to wrap traditional “banana rice” before sitting down to a homemade spread seasoned with prickly ash, makauy pepper, pigeon peas, and forest ingredients.</p>
+      </div>
+      <div class="aw-row">
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Researcher demonstrating banana rice wrapping"><img src="../img/aohua/11-1104.jpg" alt="Researcher standing beside prep table demonstrating how to wrap banana rice" loading="lazy"></button>
+              <figcaption>Making traditional banana rice</figcaption>
+              <p>Demonstrating this classic mountain trail food: balancing banana ripeness, glutinous rice ratio, and banana-leaf wrapping.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Wooden tub of sticky rice mixed with mashed banana"><img src="../img/aohua/11-1106.jpg" alt="Wooden tub filled with glutinous rice thoroughly blended with ripe mashed banana" loading="lazy"></button>
+              <figcaption>Glutinous rice &amp; mashed banana</figcaption>
+              <p>Steamed sticky rice folded with ripe mashed banana in a wooden tub—all natural sweetness, zero added sugar.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Softened green banana leaves on tray"><img src="../img/aohua/11-1107.jpg" alt="Trimmed and softened green banana leaves spread flat on a white tray" loading="lazy"></button>
+              <figcaption>Softened banana leaves</figcaption>
+              <p>Trimmed and softened banana leaves laid out ready to parcel the rice before steaming.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Tied cylindrical banana rice parcels"><img src="../img/aohua/11-1109.jpg" alt="Cylindrical banana-leaf rice bundles tied snugly with cotton twine" loading="lazy"></button>
+              <figcaption>Plain &amp; minced-pork styles</figcaption>
+              <p>Tied tightly with cotton string—classic sweet bundles, plus our researcher’s family variation stuffed with minced pork.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Full community lunch table"><img src="../img/aohua/11-1121.jpg" alt="Long table filled with over a dozen home-cooked tribal dishes, noodle soup, salad and meats" loading="lazy"></button>
+              <figcaption>Community lunch spread</figcaption>
+              <p>Home-style dishes cooked with local staples like prickly ash, makauy mountain pepper, and pigeon peas.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Golden omelette with prickly ash and dried radish"><img src="../img/aohua/11-1122.jpg" alt="Thick golden omelette fried with prickly ash leaves and preserved radish" loading="lazy"></button>
+              <figcaption>Prickly ash &amp; radish omelette</figcaption>
+              <p>Preserved radish folded with tender prickly-ash leaves—giving the omelette a bright citrus aroma.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Pan-seared zucchini with scrambled egg"><img src="../img/aohua/11-1123.jpg" alt="Sliced green zucchini lightly blistered and tossed with fluffy egg" loading="lazy"></button>
+              <figcaption>Seared zucchini &amp; egg</figcaption>
+              <p>Sliced zucchini pan-seared until golden at the edges and folded together with egg.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Steamed pigeon-pea pork rice"><img src="../img/aohua/11-1124.jpg" alt="Pot of fluffy white rice studded with black pigeon peas and savory diced pork" loading="lazy"></button>
+              <figcaption>Pigeon-pea pork rice</figcaption>
+              <p>Savory rice steamed directly with hearty black pigeon peas and diced pork belly.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Crispy sliced makauy-marinated pork"><img src="../img/aohua/11-1125.jpg" alt="Crisp-seared slices of pork belly marinated with crushed makauy mountain pepper" loading="lazy"></button>
+              <figcaption>Makauy-marinated pork</figcaption>
+              <p>Pork belly cured with crushed makauy (mountain pepper) and pan-seared for a bright lemongrass-citrus kick.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Big pot of community noodle soup"><img src="../img/aohua/11-1126.jpg" alt="Hearty noodle soup loaded with pork balls, sausage slices, leafy greens and oil noodles" loading="lazy"></button>
+              <figcaption>Community noodle pot</figcaption>
+              <p>A generous pot brimming with meatballs, sausage slices, fresh greens, and yellow noodles.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Fresh romaine salad with cracked black pepper"><img src="../img/aohua/11-1128.jpg" alt="Platter of romaine lettuce, red and yellow bell peppers, red onion and coarsely cracked black pepper" loading="lazy"></button>
+              <figcaption>Black-pepper garden salad</figcaption>
+              <p>Crisp romaine tossed with sweet bell peppers, red onion slivers, and coarse black pepper.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Braised pork with tender pumpkin"><img src="../img/aohua/11-1131.jpg" alt="Skin-on golden pumpkin chunks braised slowly with soy-simmered pork" loading="lazy"></button>
+              <figcaption>Pumpkin-braised pork</figcaption>
+              <p>Sweet pumpkin chunks braised slowly with pork until tender and rich.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Scallion stir-fried Reeves' muntjac"><img src="../img/aohua/11-1133.jpg" alt="Dark muntjac slices wok-seared over high heat with abundant scallions" loading="lazy"></button>
+              <figcaption>Scallion-seared muntjac</figcaption>
+              <p>Quick high-heat stir-fry of muntjac meat tossed with heaps of fresh green scallion.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aw-group">
+      <div class="aw-ghead">
+        <span class="aw-gdate">11.08 AFTERNOON</span>
+        <h3>Pacific Coast, Shaded Forest Path &amp; Heping Station</h3>
+        <p>In the afternoon we walked back out to the open Pacific shingle beach and shaded green hillside paths. Our final stop was Heping Train Station—experiencing firsthand why adding multiple industrial freight sidings turned a short platform entry into a long underground detour for local elders and residents.</p>
+      </div>
+      <div class="aw-story">
+        <p>The local station never used to require such a detour. Once TCC added multiple dedicated mineral freight tracks, passengers and residents had to walk a long underground tunnel just to reach the platform—around five minutes briskly for younger visitors, yet 15 to 30 minutes for elders or slower walkers, discouraging many locals from riding the train at all.</p>
+      </div>
+      <div class="aw-row">
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Open Pacific pebble beach"><img src="../img/aohua/11-1145.jpg" alt="White surf breaking on Pacific pebble beach with distant port and ore facilities" loading="lazy"></button>
+              <figcaption>Pacific shingle shore</figcaption>
+              <p>An open pebble coast facing the Pacific, with ore conveyors and port infrastructure visible down the shoreline.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Stacked pebble cairns along the beach"><img src="../img/aohua/11-1162.jpg" alt="Small balanced stone cairns stacked from grey and white beach cobbles" loading="lazy"></button>
+              <figcaption>Coastal stone cairns</figcaption>
+              <p>Balanced stacks of sea-smoothed pebbles left along the shoreline against the white surf.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Walkers along shaded mountain road"><img src="../img/aohua/11-1212.jpg" alt="Walkers following a paved hillside lane framed by giant elephant-ear foliage and forest canopy" loading="lazy"></button>
+              <figcaption>Canopy-shaded lane</figcaption>
+              <p>A quiet lane fringed with giant taro leaves and overarching branches meeting overhead.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Hillside cabin and motorbike at forest bend"><img src="../img/aohua/11-1217.jpg" alt="Peaceful bend in hillside trail with timber cabin and parked scooter" loading="lazy"></button>
+              <figcaption>Hillside bend &amp; cabin</figcaption>
+              <p>A small timber cabin tucked at a quiet forest bend with a scooter parked beside it.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+        <div class="aw-card aw-multi">
+          <div class="aw-track">
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Long pedestrian underpass at Heping Station"><img src="../img/aohua/11-1225.jpg" alt="Long straight underground pedestrian tunnel running beneath multiple rail tracks at Heping Station" loading="lazy"></button>
+              <figcaption>Heping Station underpass</figcaption>
+              <p>The mandatory underground passage crossing beneath multiple freight sidings—a long trek for village elders.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Heping Station platform and parallel freight sidings"><img src="../img/aohua/11-1227.jpg" alt="Parallel freight rail tracks outside Heping Station platform backed by steep green cliffs" loading="lazy"></button>
+              <figcaption>Heping Station platform</figcaption>
+              <p>Looking from the passenger platform across banks of freight tracks wedged right against the steep mountainside.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Distant view of Heping Station building across rail yard"><img src="../img/aohua/11-1229.jpg" alt="Heping Station building visible in bottom right across wide rows of parallel cargo tracks" loading="lazy"></button>
+              <figcaption>View toward station hall (I)</figcaption>
+              <p>Looking back from the outer platform: the main station sits at bottom right, separated by rows of freight tracks.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: TCC mineral tracks beside cement towers"><img src="../img/aohua/11-1230.jpg" alt="Mineral freight tracks running right beside TCC cement plant towers" loading="lazy"></button>
+              <figcaption>Ore sidings &amp; cement towers</figcaption>
+              <p>TCC’s dedicated ore tracks and tall cement towers sit immediately alongside the passenger platform.</p>
+            </figure>
+            <figure class="aw-slide">
+              <button class="wk-z" type="button" aria-label="Zoom: Station hall seen beyond freight train"><img src="../img/aohua/11-1231.jpg" alt="Station hall seen past an orange shunting locomotive and freight cars" loading="lazy"></button>
+              <figcaption>View toward station hall (II)</figcaption>
+              <p>Beyond the freight train lies the station entrance—every commuter must walk underneath all these tracks to board.</p>
+            </figure>
+          </div>
+          <div class="aw-dots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bsf" class="aw-scope" data-nav="BSF Food Waste">
+    <div class="kicker">05 · Community Food-Waste Loop</div>
+    <h2>Black Soldier Flies: Turning Food Waste into Feed &amp; Fertilizer</h2>
+    <p class="lede">On our November walk we visited Hezhong Wuguzi, where black soldier fly (BSF) larvae digest food waste. Taiwan generates ~2,000 metric tons of food waste daily, and the Cabinet plans a full ban on pig-swill feeding starting January 2027. Without safe handling, transporting, dumping, or incinerating food scraps risks odor, greenhouse gases, and water pollution.</p>
+    <div class="aw-ctx">
+      <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="Food waste fed to black soldier fly larvae drops sharply in volume"><rect width="240" height="96" rx="10" fill="#f7e8df"/><rect x="8" y="30" width="60" height="32" rx="8" fill="#fefefe" stroke="#d88a68"/><text x="38" y="44" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">Food</text><text x="38" y="55" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">waste</text><g stroke="#a24c27" stroke-width="1.4" fill="none"><path d="M71 46H89"/><path d="M85 42L90 46L85 50"/><path d="M149 46H167"/><path d="M163 42L168 46L163 50"/></g><ellipse cx="119" cy="44" rx="24" ry="9" fill="#d88a68"/><g stroke="#f7e8df" stroke-width="1.2"><path d="M105 36V52"/><path d="M113 35V53"/><path d="M121 35V53"/><path d="M129 35V53"/></g><circle cx="100" cy="43" r="1.6" fill="#5c2713"/><text x="119" y="68" font-size="7.8" fill="#5c2713" text-anchor="middle">BSF larvae</text><rect x="170" y="30" width="62" height="32" rx="8" fill="#a24c27"/><text x="201" y="44" font-size="8" font-weight="700" fill="#fefefe" text-anchor="middle">Sharp drop</text><text x="201" y="55" font-size="8" font-weight="700" fill="#fefefe" text-anchor="middle">in volume</text><text x="120" y="86" font-size="7.2" fill="#a24c27" text-anchor="middle">Breaking down organic waste</text></svg>
+        <h3>Rapid Organic Breakdown</h3>
+        <p>Black soldier fly larvae quickly consume food scraps and other organic waste, shrinking total waste volume dramatically.</p>
+      </div>
+      <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="Mature BSF larvae rich in protein and fat serve as poultry, aquaculture and animal feed"><rect width="240" height="96" rx="10" fill="#f7e8df"/><ellipse cx="52" cy="44" rx="28" ry="10" fill="#d88a68"/><g stroke="#f7e8df" stroke-width="1.2"><path d="M36 35V53"/><path d="M45 34V54"/><path d="M54 34V54"/><path d="M63 35V53"/></g><circle cx="30" cy="43" r="1.8" fill="#5c2713"/><text x="52" y="70" font-size="7.8" fill="#5c2713" text-anchor="middle">Protein · Fat</text><g stroke="#a24c27" stroke-width="1.4" fill="none"><path d="M86 40L125 24"/><path d="M120 22L126 24L123 29"/><path d="M86 48L125 64"/><path d="M123 59L126 64L120 66"/></g><g font-size="8" font-weight="700" text-anchor="middle"><rect x="130" y="10" width="102" height="26" rx="7" fill="#a24c27"/><text x="181" y="26.5" fill="#fefefe">Poultry feed</text><rect x="130" y="52" width="102" height="26" rx="7" fill="#fefefe" stroke="#a24c27" stroke-width="1.2"/><text x="181" y="68.5" fill="#a24c27">Aquaculture &amp; feed</text></g><text x="52" y="86" font-size="7.5" fill="#a24c27" text-anchor="middle">Mature larvae</text></svg>
+        <h3>Larvae as Nutrient-Rich Feed</h3>
+        <p>Rich in protein and lipids, mature larvae serve as feed for poultry, aquaculture, and select livestock; studies also note bioactive compounds like lauric acid beneficial for poultry nutrition.</p>
+      </div>
+      <div class="aw-c">
+        <svg class="aw-cimg" viewBox="0 0 240 96" role="img" aria-label="Frass and residue become organic compost returning to farmland in a circular loop"><rect width="240" height="96" rx="10" fill="#f7e8df"/><g font-size="8" font-weight="700" text-anchor="middle"><rect x="8" y="30" width="62" height="32" rx="8" fill="#fefefe" stroke="#d88a68"/><text x="39" y="44" fill="#5c2713">Frass &amp;</text><text x="39" y="55" fill="#5c2713">residue</text><rect x="89" y="30" width="62" height="32" rx="8" fill="#a24c27"/><text x="120" y="44" fill="#fefefe">Organic</text><text x="120" y="55" fill="#fefefe">compost</text><rect x="170" y="30" width="62" height="32" rx="8" fill="#fefefe" stroke="#a24c27" stroke-width="1.2"/><text x="201" y="44" fill="#a24c27">Back to</text><text x="201" y="55" fill="#a24c27">farmland</text></g><g stroke="#a24c27" stroke-width="1.4" fill="none"><path d="M72 46H86"/><path d="M82 42L87 46L82 50"/><path d="M153 46H167"/><path d="M163 42L168 46L163 50"/><path d="M201 66Q201 82 120 82Q39 82 39 68" stroke-dasharray="3 2"/><path d="M35 72L39 66L43 72"/></g><text x="120" y="78" font-size="7.5" fill="#a24c27" text-anchor="middle">Circular loop</text></svg>
+        <h3>Frass Returns to Farmland</h3>
+        <p>Remaining larval frass and organic residue cure into nutrient-rich compost, returning directly to crops to close the loop.</p>
+      </div>
+    </div>
+    <div class="aw-story">
+      <p>Researchers globally are also refining BSF lipids into biodiesel and sustainable aviation fuel (SAF) as one pathway to cut fossil-fuel dependence and carbon emissions.</p>
+      <p>Black soldier flies are not a silver bullet for every food-waste challenge, but they demonstrate how cutting waste and looping nutrients can replace disposal-only mindsets. Across organic, household, and industrial waste, Taiwan needs systems built to reduce waste and pollution—not merely haul and burn more.</p>
+    </div>
+  </section>
+
+  <section id="project" data-nav="Dekalun Case">
+    <div class="kicker">Further Reading</div>
+    <h2>TCC Hoping Waste Co-Incineration (Dekalun Case)</h2>
+    <p class="lede">Track over six years of community demands, FPIC consent diagrams, EIA appeals, and the timeline leading through Supreme Administrative Court Judgment 112-Shang-487 on our full project pages (currently in Chinese).</p>
+    <div class="more">
+      <a class="th-indig" href="taigi-lectures-en.html">Taiwanese Lecture Series: Environment &amp; Food<small>Read our other 2026 Wild at Heart Events feature →</small></a>
+      <a class="th-indig" href="tcc-hoping.html">TCC Hoping Waste Co-Incineration (in Chinese)<small>Full demands, FPIC diagrams &amp; case timeline →</small></a>
+      <a class="th-indig" href="mining.html">Mining Act Reform &amp; Land Rights (in Chinese)<small>Track Mining Act reform &amp; retroactive FPIC →</small></a>
+    </div>
+  </section>
+
+  <div class="act" id="support">
+    <h2>Help community voices be heard</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">Support Us <svg class="hrt" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+      <a href="#" id="shareBtn">Share <svg class="shr" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path transform="rotate(-28 12 12)" d="M14 4l8.5 7.5L14 19v-4.6c-5.6-.2-9.3 1.6-12 5.6.8-6.3 4.4-10.6 12-11.6z"/></svg></a>
+    </div>
+  </div>
+  <footer>Source: Taiwan Wild at Heart Legal Defense Association 2026 Aohua field walks and community interview records.</footer>
+</main>
+
+<script>
+document.querySelectorAll('.aw-multi').forEach(card=>{
+  const track=card.querySelector('.aw-track'),slides=[...card.querySelectorAll('.aw-slide')];
+  const dotsWrap=card.querySelector('.aw-dots');
+  if(!track||!slides.length)return;
+  const dots=slides.map((_,i)=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Slide ${i+1}`);
+    b.onclick=()=>track.scrollTo({left:track.clientWidth*i,behavior:'smooth'});
+    dotsWrap.appendChild(b);return b;
+  });
+  let idx=0,raf=0;
+  const sync=()=>{
+    const w=track.clientWidth||1;
+    idx=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/w)));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===idx));
+  };
+  track.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});
+  window.addEventListener('resize',sync,{passive:true});
+  sync();
+});
+document.addEventListener('click',e=>{const z=e.target.closest('.wk-z');if(!z)return;
+  const scope=z.closest('.aw-scope')||document;
+  const imgs=[...scope.querySelectorAll('img')];
+  let i=imgs.indexOf(z.querySelector('img'));if(i<0)i=0;
+  const caps=imgs.map(im=>{const f=im.closest('figure');const fc=f&&f.querySelector('figcaption');return fc?fc.textContent.trim():im.alt});
+  const o=document.createElement('div');o.className='dk-lb';o.setAttribute('role','dialog');o.setAttribute('aria-label','Zoom view');
+  o.innerHTML='<img alt=""><span class="dk-c"></span><button class="dk-lp" type="button" aria-label="Previous">‹</button><button class="dk-ln" type="button" aria-label="Next">›</button><button class="dk-x" type="button" aria-label="Close">×</button>';
+  const im=o.querySelector('img'),c=o.querySelector('.dk-c');
+  const show=()=>{im.src=imgs[i].src;im.alt=imgs[i].alt;c.textContent=`${i+1} / ${imgs.length}${caps[i]?` — ${caps[i]}`:''}`};
+  const go=k=>{i=(i+k+imgs.length)%imgs.length;show()};
+  const close=()=>{o.remove();document.removeEventListener('keydown',key)};
+  const key=ev=>{if(ev.key==='Escape')close();else if(ev.key==='ArrowRight')go(1);else if(ev.key==='ArrowLeft')go(-1)};
+  o.onclick=ev=>{if(ev.target.closest('.dk-lp'))go(-1);else if(ev.target.closest('.dk-ln'))go(1);else if(ev.target!==im)close()};
+  document.addEventListener('keydown',key);document.body.appendChild(o);show();o.querySelector('.dk-x').focus()});
+window.FTOC=[
+  ["#ruling","Supreme Court Ruling"],
+  ["#background","Community Context"],
+  ["#walk-04","Apr 2026 Interviews"],
+  ["#walk-11","Nov 2026 Field Walk"],
+  ["#bsf","BSF Food Waste"],
+  ["#project","Dekalun Case"]
+];
+const sb=document.getElementById('shareBtn');
+sb.onclick=async e=>{e.preventDefault();const u=location.href;if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(_){}}else if(navigator.clipboard){await navigator.clipboard.writeText(u);sb.textContent='Copied'}};
+</script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
