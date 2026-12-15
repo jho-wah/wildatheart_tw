@@ -235,10 +235,10 @@ PJ.push({
  issues:["2026-10"],tracks:false,
  extraSrc:"能源與清潔空氣研究中心（CREA）《該被淘汰了：臺灣協和電廠新建燃氣機組的健康與經濟成本》研究報告（2026.12，中文版 posts/2644、英文版 en/posts/2645）",
  facts:[
-  {n:"41、46",u:"年",l:"協和 3、4 號燃油機組的機齡"},
-  {n:"2032",u:"年後",l:"依法定程序，四接陸域開發最快可動工的時間"},
-  {n:"1",u:"級",l:"四接海事工程所在的海岸保護區等級"},
-  {n:"4",u:"能",l:"我們主張的替代：節能、能源管理、儲能、再生能源"}
+  {n:"680",u:"人",l:"預估協和兩部燃氣機組 30 年運轉期造成之過早死亡"},
+  {n:"1,190",u:"億元",l:"預估健康經濟成本（約 38 億美元，不含氣候與海洋損失）"},
+  {n:"260",u:"例",l:"預估新增兒童氣喘病例（另有 10.1 萬天工作缺勤）"},
+  {n:"0.22",u:"元/度",l:"換算發電量之未計入外部健康成本（2032–2068 年）"}
  ],
  stages:["倡議","環評","訴訟","判決"],stage:2,
  blocks:[
@@ -747,7 +747,7 @@ PJ.push({
  id:"reef",
  title:"守護藻礁・反三接",
  h1:"大潭藻礁<br><em>正被淤泥掩埋</em>",
- sub:"中油第三天然氣接收站（三接）蓋在桃園大潭藻礁海域。G2 外海暫置的 18 座沉箱擾動海流，淤泥覆蓋一級保育類柴山多杯孔珊瑚。三接的海岸利用許可已被法院撤銷確定，我們接著聲請停止執行南防波堤。",
+ sub:"中油第三化石氣接收站（三接）蓋在桃園大潭藻礁海域。G2 外海暫置的 18 座沉箱擾動海流，淤泥覆蓋一級保育類柴山多杯孔珊瑚。三接的海岸利用許可已被法院撤銷確定，我們接著聲請停止執行南防波堤。",
  now:"海岸利用許可撤銷確定；南防波堤聲請停止執行中",
  issues:["2026-10","2026-11"],
  facts:[
@@ -883,6 +883,7 @@ PJ.push({
   h:"最高行政法院 112 年度上字第 487 號判決：傳統領域不區分公、私有土地",
   p:"最高行政法院明確指出，原住民族於傳統領域之既有管轄權與《原基法》第 21 條諮商同意權，不應以土地屬於公有或私有加以切割；廢棄原審判決並發回台北高等行政法院更一審審理。然而原民會至今仍未修正《劃設辦法》，德卡倫與克尼布部落持續在司法與政策現場要求實質檢視。",
   links:[
+   ["最高行政法院 112 年度上字第 487 號行政判決（PDF）","https://laws.gov.taipei/law/Judge/JudgeExport/F,112,%E4%B8%8A,487,001?type=7"],
    ["最高行政法院判決報導（中央社）","https://www.cna.com.tw/news/asoc/202506250392.aspx"],
    ["更一審開庭記者會（蠻野）","https://www.wildatheart.org.tw/posts/2633"],
    ["諮商同意辦法修法建言（蠻野）","https://www.wildatheart.org.tw/posts/2458"],
@@ -915,7 +916,7 @@ PJ.push({
     ]
    },
    {
-    img:`<svg viewBox="0 0 160 80" role="img" aria-label="水泥窯與氣化爐代燒生活垃圾帶來新增污染類型，應重新辦理環評與諮商"><rect width="160" height="80" fill="#f7e8df"/><rect x="24" y="34" width="22" height="36" rx="2" fill="#d88a68"/><rect x="52" y="26" width="20" height="44" rx="2" fill="#a24c27"/><path d="M56 20C58 14 66 14 68 20" fill="none" stroke="#a24c27" stroke-width="1.5"/><path d="M84 48H100" stroke="#a24c27" stroke-width="2"/><path d="M95 43L102 48L95 53" fill="none" stroke="#a24c27" stroke-width="1.8"/><rect x="110" y="30" width="28" height="40" rx="3" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="124" y="47" font-size="9" font-weight="700" fill="#a24c27" text-anchor="middle">新污染</text><text x="124" y="60" font-size="8.5" fill="#5c2713" text-anchor="middle">重辦環評</text></svg>`,
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="水泥窯與氣化爐代燒生活垃圾帶來新增污染類型，應重新辦理環評與諮商"><rect width="160" height="80" fill="#f7e8df"/><rect x="17" y="34" width="22" height="36" rx="2" fill="#d88a68"/><rect x="45" y="26" width="20" height="44" rx="2" fill="#a24c27"/><path d="M49 20C51 14 59 14 61 20" fill="none" stroke="#a24c27" stroke-width="1.5"/><path d="M75 48H91" stroke="#a24c27" stroke-width="2"/><path d="M86 43L93 48L86 53" fill="none" stroke="#a24c27" stroke-width="1.8"/><text x="123" y="28" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">重辦環評</text><rect x="103" y="36" width="40" height="34" rx="5" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="123" y="56" font-size="7.5" font-weight="700" fill="#a24c27" text-anchor="middle">新污染</text></svg>`,
     h:"變更性質與風險時，應重辦環評與諮商",
     p:"台泥和平廠從採礦製水泥轉為以氣化爐搭配水泥窯代燒每日 150 公噸以上生活垃圾，增加戴奧辛與揮發性有機物等未知風險，與最初設廠核准的污染類型不同，不能只靠「環差」過關而免除部落的再同意。",
     s:[
@@ -1020,8 +1021,8 @@ const TI={
  tnr:`<svg viewBox="0 0 160 80" role="img" aria-label="遊蕩犬捕捉、絕育後送往收容處，不再放回森林"><rect width="160" height="80" fill="#ece7f2"/><rect y="66" width="160" height="14" fill="#c9bcd9"/><g fill="#a594bf"><circle cx="22" cy="34" r="14"/><rect x="19" y="44" width="6" height="22" fill="#5b4a72"/></g><use href="#dgs" x="44" y="40" width="44" height="25"/><g fill="#a594bf"><rect x="114" y="40" width="34" height="26"/><path d="M108 42L131 26L154 42Z"/></g><path d="M124 66V52H138V66" fill="#ece7f2"/><path d="M90 54H108M102 48L110 54L102 60" stroke="#5b4a72" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M60 36Q46 18 30 22" stroke="#5b4a72" stroke-width="1.8" fill="none" stroke-dasharray="3 3"/><path d="M40 16l8 8M48 16l-8 8" stroke="#5b4a72" stroke-width="2.6" stroke-linecap="round"/></svg>`,
  trap:`<svg viewBox="0 0 160 80" role="img" aria-label="會自己移動的遊蕩犬，像捕獸夾一樣追逐石虎"><rect width="160" height="80" fill="#ece7f2"/><rect y="66" width="160" height="14" fill="#c9bcd9"/><use href="#dgr" x="10" y="30" width="66" height="37"/><path d="M28 22L34 14L40 22L46 14L52 22L58 14L64 22" stroke="#5b4a72" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M26 24H66" stroke="#5b4a72" stroke-width="2.4" stroke-linecap="round"/><g stroke="#a594bf" stroke-width="2" stroke-linecap="round"><path d="M80 44H90M78 52H92"/></g><use href="#lpc" x="96" y="40" width="54" height="27"/></svg>`,
  owner:`<svg viewBox="0 0 160 80" role="img" aria-label="固定拿碗餵食的人，就是這群狗的飼主"><rect width="160" height="80" fill="#ece7f2"/><rect y="68" width="160" height="12" fill="#c9bcd9"/><use href="#hus" x="40" y="10" width="26" height="58"/><path d="M66 60H84Q83 66 75 66Q67 66 66 60Z" fill="#5b4a72"/><g transform="translate(220 0) scale(-1 1)"><use href="#dgs" x="88" y="40" width="44" height="25"/></g><g transform="translate(270 0) scale(-1 1)"><use href="#dgs" x="118" y="46" width="34" height="19"/></g><rect x="10" y="14" width="30" height="16" rx="8" fill="#5b4a72"/><text x="25" y="25.5" font-size="9" fill="#fefefe" text-anchor="middle">飼主</text></svg>`,
- feedok:`<svg viewBox="0 0 160 80" role="img" aria-label="責任餵食的三個條件：避開生態敏感區、避開易衝突地點、全數絕育"><rect width="160" height="80" fill="#ece7f2"/><path d="M14 48H40Q38 58 27 58Q16 58 14 48Z" fill="#5b4a72"/><g fill="#a594bf"><circle cx="20" cy="46" r="2.4"/><circle cx="27" cy="44" r="2.4"/><circle cx="34" cy="46" r="2.4"/></g><g font-size="10" fill="#5b4a72"><text x="70" y="24">不在生態敏感區</text><text x="70" y="44">不在易衝突地點</text><text x="70" y="64">全數絕育</text></g><g fill="none" stroke="#5b4a72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M54 19l4 4 6-8M54 39l4 4 6-8M54 59l4 4 6-8"/></g></svg>`,
- quasi:`<svg viewBox="0 0 160 80" role="img" aria-label="管理遊蕩動物的團體，以虛線從人群連到牠們照顧的犬和貓，一起負責"><rect width="160" height="80" fill="#ece7f2"/><rect y="68" width="160" height="12" fill="#c9bcd9"/><use href="#hus" x="10" y="16" width="22" height="52"/><use href="#hus" x="28" y="10" width="26" height="58"/><use href="#hus" x="50" y="18" width="20" height="50"/><g fill="none" stroke="#5b4a72" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"><path d="M51 21Q80 18 92 44"/><path d="M51 21Q112 20 132 54"/></g><g transform="translate(184 0) scale(-1 1)"><use href="#dgs" x="72" y="42" width="40" height="23"/></g><g transform="translate(268 0) scale(-1 1)"><use href="#ctb" x="116" y="52" width="36" height="18"/></g><path d="M138 8L150 12V22Q150 30 138 34Q126 30 126 22V12Z" fill="#a594bf" stroke="#5b4a72" stroke-width="1.4"/><path d="M133 21l4 4 7-8" stroke="#fefefe" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+ feedok:`<svg viewBox="0 0 160 80" role="img" aria-label="責任餵食的三個條件：避開生態敏感區、避開易衝突地點、全數絕育"><rect width="160" height="80" fill="#ece7f2"/><path d="M14 48H40Q38 58 27 58Q16 58 14 48Z" fill="#5b4a72"/><g fill="#a594bf"><circle cx="20" cy="46" r="2.4"/><circle cx="27" cy="44" r="2.4"/><circle cx="34" cy="46" r="2.4"/></g><g font-size="10" fill="#5b4a72"><text x="70" y="24">不在生態敏感區</text><text x="70" y="44">不在易衝突地點</text><text x="70" y="64">全數絕育</text></g><g fill="none" stroke="#5b4a72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M54 21l4 4 6-8M54 41l4 4 6-8M54 61l4 4 6-8"/></g></svg>`,
+ quasi:`<svg viewBox="0 0 160 80" role="img" aria-label="管理遊蕩動物的團體，以虛線從人群連到牠們照顧的犬和貓，一起負責"><rect width="160" height="80" fill="#ece7f2"/><rect y="68" width="160" height="12" fill="#c9bcd9"/><use href="#hus" x="10" y="19" width="22" height="49.5"/><use href="#hus" x="28" y="10.2" width="26" height="58.5"/><use href="#hus" x="50" y="23.5" width="20" height="45"/><g fill="none" stroke="#5b4a72" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"><path d="M48 16.5Q80 12 92 44"/><path d="M48 16.5Q112 14 132 54"/></g><g transform="translate(184 0) scale(-1 1)"><use href="#dgs" x="72" y="42" width="40" height="23"/></g><g transform="translate(268 0) scale(-1 1)"><use href="#ctb" x="116" y="52" width="36" height="18"/></g><path d="M138 8L150 12V22Q150 30 138 34Q126 30 126 22V12Z" fill="#a594bf" stroke="#5b4a72" stroke-width="1.4"/><path d="M133 21l4 4 7-8" stroke="#fefefe" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
  vet:`<svg viewBox="0 0 160 80" role="img" aria-label="獸醫拿著評估表，評估重病、傷殘的動物"><rect width="160" height="80" fill="#ece7f2"/><rect y="62" width="160" height="18" fill="#c9bcd9"/><rect x="50" y="56" width="90" height="6" rx="2" fill="#a594bf"/><use href="#dgl" x="56" y="30" width="72" height="29"/><use href="#hus" x="12" y="6" width="26" height="58"/><rect x="36" y="20" width="16" height="21" rx="2" fill="#fefefe" stroke="#5b4a72" stroke-width="1.6"/><rect x="40" y="18" width="8" height="4" rx="1" fill="#5b4a72"/><g stroke="#a594bf" stroke-width="1.4" stroke-linecap="round"><path d="M39 27H49M39 31H49M39 35H45"/></g><path d="M140 14v14M133 21h14" stroke="#5b4a72" stroke-width="4" stroke-linecap="round"/></svg>`,
  edge:`<svg viewBox="0 0 160 80" role="img" aria-label="設施切進森林後，邊緣地帶出現外來種與干擾"><rect width="160" height="80" fill="#ece7f2"/><g fill="#a594bf"><circle cx="14" cy="30" r="14"/><circle cx="36" cy="24" r="16"/><circle cx="124" cy="24" r="16"/><circle cx="146" cy="30" r="14"/><circle cx="20" cy="54" r="14"/><circle cx="140" cy="54" r="14"/></g><rect x="54" y="0" width="52" height="80" fill="#c9bcd9" opacity=".7"/><g fill="#5b4a72"><rect x="64" y="36" width="32" height="26"/><path d="M60 38L80 24L100 38Z"/></g><rect x="76" y="48" width="8" height="14" fill="#ece7f2"/><g fill="#5b4a72"><circle cx="54" cy="18" r="2"/><circle cx="50" cy="40" r="2"/><circle cx="55" cy="66" r="2"/><circle cx="106" cy="16" r="2"/><circle cx="110" cy="44" r="2"/><circle cx="105" cy="68" r="2"/></g><path d="M44 30H52M44 30l3-3M44 30l3 3M116 50H108M116 50l-3-3M116 50l-3 3" stroke="#5b4a72" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
  alien:`<svg viewBox="0 0 160 80" role="img" aria-label="家犬的家在人身邊，不在野外"><rect width="160" height="80" fill="#ece7f2"/><rect y="66" width="160" height="14" fill="#c9bcd9"/><g fill="#a594bf"><rect x="16" y="36" width="54" height="30"/><path d="M8 38L43 14L78 38Z"/></g><rect x="38" y="48" width="12" height="18" fill="#ece7f2"/><use href="#dgs" x="58" y="45" width="38" height="21"/><g fill="#c9bcd9"><circle cx="138" cy="34" r="16"/><rect x="135" y="44" width="6" height="22" fill="#a594bf"/></g></svg>`,
@@ -1038,8 +1039,8 @@ PJ.push({
  facts:[
   {n:"8",u:"成",l:"已知死因的追蹤幼年穿山甲，死於犬隻攻擊"},
   {n:"4",u:"成",l:"已知死亡的追蹤石虎，死於或高度疑似死於犬攻擊"},
-  {n:"16",u:"萬隻",l:"長期遊蕩在野外的犬隻"},
-  {n:"2,500+",u:"件/年",l:"撞擊動物造成人員受傷的交通事故"}
+  {n:"16<i class=\"u\">萬</i>",u:"隻",l:"長期遊蕩在野外的犬隻"},
+  {n:"2,500<sup>+</sup>",u:"件/年",l:"撞擊動物造成人員受傷的交通事故"}
  ],
  home:{
   kicker:"牠們在哪裡",
@@ -1104,14 +1105,14 @@ PJ.push({
    items:[
     {g:"國際",n:"33",u:"種滅絕",h:"島嶼上的貓，促成 33 種動物滅絕",p:"在島嶼上，貓造成或促成了紅皮書記錄中 33 種鳥類、哺乳類與爬行類的滅絕。國際自然保育聯盟（IUCN）也將家貓列入「世界百大外來入侵種」。",s:[["IUCN 全球入侵種資料庫","https://www.iucngisd.org/gisd/species.php?sc=24"],["Loss 等 2013","https://www.nature.com/articles/ncomms2380"]]},
     {g:"國際",n:"188",u:"種",h:"家犬威脅至少 188 種受威脅物種",p:"依 IUCN 紅皮書資料，家犬已促成 11 種脊椎動物滅絕，並是至少 188 種受威脅物種的已知或潛在威脅。",s:[["Doherty 等 2017，Biological Conservation","https://researchoutput.csu.edu.au/en/publications/the-global-impacts-of-domestic-dogs-on-threatened-vertebrates/"]]},
-    {g:"國際",n:"13–40",u:"億隻鳥",h:"美國的貓一年殺死的鳥",p:"在美國本土，戶外的貓每年殺死 13 億至 40 億隻鳥、63 億至 223 億隻哺乳類，其中多數由無人飼養的貓造成。",s:[["Loss 等 2013，Nature Communications","https://www.nature.com/articles/ncomms2380"]]},
+    {g:"國際",n:"13-40<i class=\"u\">億</i>",u:"隻鳥",h:"美國的貓一年殺死的鳥",p:"在美國本土，戶外的貓每年殺死 13 億至 40 億隻鳥、63 億至 223 億隻哺乳類，其中多數由無人飼養的貓造成。",s:[["Loss 等 2013，Nature Communications","https://www.nature.com/articles/ncomms2380"]]},
     {g:"台灣",n:"2022",u:"年",h:"臺灣物種名錄列為外來入侵種",p:"中央研究院建置的臺灣物種名錄，2022 年 3 月正式將犬貓更新為「外來入侵種」。課綱的外來入侵種舉例卻只有小花蔓澤蘭、福壽螺。",s:[["窩窩","https://www.threads.com/@wuo.wuo/post/DCOTjN7zPw6?hl=zh-tw"]]},
-    {g:"台灣",n:"16",u:"萬+ 隻犬",h:"學者與官方的看法",p:"台師大林思民教授指出，犬貓在科學上被定義為外來入侵種，希望納入課綱。林保署則指出，全台仍有超過 16 萬隻犬長期遊蕩在野外，成為生態破口。",s:[["公視新聞","https://news.pts.org.tw/article/723507"],["中央社","https://www.cna.com.tw/news/aloc/202512170176.aspx"]]}
+    {g:"台灣",n:"16<i class=\"u\">萬</i><sup>+</sup>",u:"隻犬",h:"學者與官方的看法",p:"台師大林思民教授指出，犬貓在科學上被定義為外來入侵種，希望納入課綱。林保署則指出，全台仍有超過 16 萬隻犬長期遊蕩在野外，成為生態破口。",s:[["公視新聞","https://news.pts.org.tw/article/723507"],["中央社","https://www.cna.com.tw/news/aloc/202512170176.aspx"]]}
    ]},
   {id:"harm",kicker:"為什麼不能放著不管",title:"遊蕩，對牠們和我們都不好",
    lede:"放養也好、在外繁殖也好，讓犬貓遊蕩都不符合動物福利。03.27 記者會列出遊蕩犬貓踩過的幾條「血淚紅線」：",
    items:[
-    {h:"生態紅線",p:"犬群常成群圍攻：壽山曾有 5、6 隻狗圍攻一隻山羌。石虎遭攻擊後並未被取食，屬於追逐、玩弄的非取食性攻擊。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"],["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"],["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"]],
+    {h:"生態紅線",p:"犬群常成群圍攻：壽山曾有 5、6 隻狗圍攻一隻山羌。石虎遭攻擊後並未被取食，屬於追逐、玩弄的非取食性攻擊。馬頭山的觀察則記錄到，犬群已從咬死梅花鹿，變成會啃食。",s:[["03.27 記者會","https://wildatheart.org.tw/posts/2560"],["06.25 新聞稿","https://wildatheart.org.tw/posts/2599"],["報導者","https://www.twreporter.org/a/6-years-after-no-kill-policy-adopted-conflict-with-wildlife"],["公視新聞","https://news.pts.org.tw/article/838902"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="遊蕩犬群追逐石虎"><rect width="240" height="110" fill="#ece7f2"/><rect y="88" width="240" height="22" fill="#c9bcd9"/><use href="#dgr" x="4" y="50" width="64" height="36"/><use href="#dgr" x="60" y="40" width="70" height="39"/><g stroke="#a594bf" stroke-width="2" stroke-linecap="round"><path d="M136 56H146M134 66H148"/></g><use href="#lpc" x="152" y="52" width="72" height="36"/></svg>`},
     {h:"育幼也受影響",p:"一隻穿山甲媽媽的尾巴曾被遊蕩犬咬掉一截。產後寶寶想抓住媽媽的尾巴外出，卻抓不牢、滑落山坡。研究者指出，穿山甲斷尾的主因就是犬攻擊；受影響的不只一隻動物，還有牠的下一代。",s:[["窩窩","https://wuo-wuo.com/report/instantnews/1875-20231210news"]],
      img:`<svg viewBox="0 0 240 110" role="img" aria-label="斷尾的穿山甲媽媽與滑落山坡的寶寶"><rect width="240" height="110" fill="#ece7f2"/><path d="M0 110V52L240 96V110Z" fill="#c9bcd9"/><g transform="translate(150 0) scale(-1 1)"><g transform="rotate(-10 42 55)"><use href="#pgs" x="0" y="32" width="84" height="42"/></g></g><path d="M134 72Q160 68 178 80" stroke="#a594bf" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/><g transform="rotate(130 194 80)"><use href="#pgl" x="178" y="72" width="32" height="16"/></g><path d="M206 66q6 2 8 8M212 62q8 3 10 12" stroke="#5b4a72" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`},
