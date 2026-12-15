@@ -229,6 +229,35 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
   const sr=document.createElement('style');sr.textContent='.site-ft .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';document.head.appendChild(sr);
 })();
 
+/* 頁首連結列：右邊預留 Logo 與語言按鈕的寬度；連結放不下時橫向捲動、邊緣淡出（沒入），不疊到 Logo 與按鈕 */
+(function(){
+  const hw=document.querySelector('.hero .wrap.wl-r');if(!hw)return;
+  const row=hw.querySelector('.wlogo-row'),bar=hw.querySelector('.crumb')||hw.querySelector('.topnav');if(!row||!bar)return;
+  const s=document.createElement('style');
+  s.textContent=`@media(min-width:601px){.wl-r .crumb,.wl-r .topnav{padding-right:var(--wl-res,250px)!important;max-width:none!important}.wl-r .crumb{flex-wrap:nowrap}}
+.crumb>a{flex:none;white-space:nowrap}
+.crumb .cmw{position:relative;flex:1 1 0;min-width:0;display:flex}.crumb .cm{flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none}.crumb .cm::-webkit-scrollbar{display:none}.crumb .cm-in{display:inline-flex;gap:12px;white-space:nowrap;align-items:baseline}
+.crumb .cmw:before,.crumb .cmw:after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none;z-index:1;opacity:0;transition:opacity .2s}.crumb .cmw:before{left:0;background:linear-gradient(90deg,var(--hbg,var(--coral)),transparent)}.crumb .cmw:after{right:0;background:linear-gradient(270deg,var(--hbg,var(--coral)),transparent)}.crumb .cmw.l:before,.crumb .cmw.r:after{opacity:1}`;
+  document.head.appendChild(s);
+  // 依 Logo 列的實際寬度預留空間（含語言按鈕），Logo 圖載入或視窗改變時重算
+  const res=()=>hw.style.setProperty('--wl-res',Math.ceil(row.getBoundingClientRect().width+20)+'px');
+  res();addEventListener('resize',res);
+  const im=row.querySelector('img');if(im&&!im.complete)im.addEventListener('load',res);
+  if(window.ResizeObserver)new ResizeObserver(res).observe(row);
+  // 手寫頁面的連結列：第一個連結以外的放進可捲動的列，和議題頁的月號列同樣做法
+  if(!bar.classList.contains('crumb')||bar.querySelector('.cm'))return;
+  const kids=[...bar.children];if(kids.length<2)return;
+  const w=document.createElement('span');w.className='cmw';w.innerHTML='<span class="cm"><span class="cm-in"></span></span>';
+  const c=w.firstChild,inn=c.firstChild;kids.slice(1).forEach(k=>inn.appendChild(k));bar.appendChild(w);
+  const E=44,V=2.2;let t=0,d=0;
+  const st=()=>{const m=c.scrollWidth-c.clientWidth;c.classList.toggle('fit',m<=2);w.classList.toggle('l',m>2&&c.scrollLeft>1);w.classList.toggle('r',m>2&&c.scrollLeft<m-1)};
+  const run=()=>{t=0;if(!d)return;c.scrollLeft+=d;st();const m=c.scrollWidth-c.clientWidth;if((d>0&&c.scrollLeft<m)||(d<0&&c.scrollLeft>0))t=requestAnimationFrame(run)};
+  const set=v=>{if(v===d)return;d=v;if(d&&!t)t=requestAnimationFrame(run)};
+  c.addEventListener('mousemove',e=>{if(c.classList.contains('fit'))return;const r=c.getBoundingClientRect(),x=e.clientX;set(x>r.right-E?V:x<r.left+E?-V:0)});
+  c.addEventListener('mouseleave',()=>set(0));c.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();
+  if(window.ResizeObserver)new ResizeObserver(st).observe(c);
+})();
+
 /* 數字框大字與小字依實際繪製字符下緣對齊（相容 Songti TC 與 Noto Serif TC） */
 (function(){
   try{
