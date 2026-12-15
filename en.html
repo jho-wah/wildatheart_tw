@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="img/logo/favicon.png">
+<link rel="apple-touch-icon" href="img/logo/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact Reports &amp; Issue Projects | Taiwan Wild at Heart Legal Defense Association</title>
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="stylesheet" href="assets/project.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.iss-card{display:block;background:var(--ink);color:var(--salt);border-radius:18px;padding:22px;text-decoration:none;transition:transform .2s}
+.iss-card:hover{transform:translateY(-3px)}
+.iss-card small{letter-spacing:.18em;opacity:.75;font-size:12px}
+.iss-card h3{font-family:var(--serif);font-size:24px;margin:6px 0 6px;line-height:1.25}
+.iss-card p{margin:0;font-size:14px;opacity:.88}
+.pj-card{border-top:5px solid var(--th) !important;display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;transition:border-color .2s,transform .2s}
+.pj-card:hover{border-color:var(--coral);transform:translateY(-2px)}
+.pj-card h3{color:var(--th);font-family:var(--serif);font-size:20px;margin:0 0 4px}
+.pj-card p{margin:0 0 10px;font-size:13.5px;color:var(--ink2)}
+.pj-card .st{font-size:12.5px;color:var(--ink2);font-weight:700}
+.pj-card .st.win{color:#fefefe;background:var(--thp);border-radius:4px;padding:1px 8px}
+.iss-card{background:var(--coral)}
+.iss-card h3{color:#fefefe}
+.pj-card{border-top:5px solid var(--thp) !important}
+.pj-card .thchip{background:var(--thp);color:color-mix(in srgb,var(--th) 55%,#000)}
+.pj-card .st.win{background:var(--thp);color:color-mix(in srgb,var(--th) 55%,#000)}
+.yrbar{display:flex;align-items:center;gap:8px;margin-top:16px}
+.yrbar>button{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--coral);background:var(--salt);color:var(--coral);font-size:18px;cursor:pointer}
+.yrbar>button:disabled{opacity:.3;cursor:default}
+.yrs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.yrs::-webkit-scrollbar{display:none}
+.yrs button{flex:none;scroll-snap-align:center;border:1.5px solid var(--line);background:var(--salt);color:var(--ink2);border-radius:999px;padding:7px 18px;font:700 15px var(--sans);cursor:pointer}
+.yrs button.on{background:var(--ink);border-color:var(--ink);color:var(--salt)}
+.yr-panel{touch-action:pan-y}
+.ar-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--coral-soft);color:var(--ink);border-radius:18px;padding:22px;text-decoration:none;transition:transform .2s}
+.ar-card:hover{transform:translateY(-3px)}
+.ar-card small{letter-spacing:.18em;color:var(--coral);font-size:12px;font-weight:700}
+.ar-card h3{font-family:var(--serif);font-size:24px;margin:6px 0 4px;line-height:1.25}
+.ar-card p{margin:0;font-size:14px;color:var(--ink2)}
+.ar-card b{flex:none;font-size:14px;color:var(--coral)}
+/* 跑馬燈：近期活動與新聞 */
+.ticker{background:color-mix(in srgb,var(--coral) 14%,#fefefe);border-bottom:1px solid var(--line);overflow:hidden}
+.tk-win{overflow:hidden}
+.tk-in{display:flex;width:max-content;animation:tk 110s linear infinite}
+.ticker:hover .tk-in,.ticker:focus-within .tk-in{animation-play-state:paused}
+.tk-track{display:flex;flex:none}
+.tk-track a{flex:none;display:flex;align-items:center;gap:8px;padding:11px 28px 11px 0;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tk-track a:hover{color:var(--coral)}
+.tk-track b{font-size:11.5px;letter-spacing:.08em;border-radius:4px;padding:1px 7px;color:#fefefe}
+.tk-n{background:var(--coral)}.tk-e{background:var(--ink2)}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tk-in{animation:none}.tk-win{overflow-x:auto}}
+@media(max-width:600px){.tk-track a{font-size:13px;padding:9px 22px 9px 0}.tk-in{animation-duration:90s}}
+.hero h1{margin-top:6px}
+.sec-note{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body data-home>
+<header class="hero" id="top"><div class="wrap">
+  <h1>Impact Reports<br><em>&amp; Issue Projects</em></h1>
+  <p>Monthly reports record our actions each month; issue project pages trace each case from start to finish with press releases and legal filings.</p>
+</div></header>
+<div class="ticker" aria-label="Recent news and events"><div class="wrap"><div class="tk-win"><div class="tk-in">
+  <div class="tk-track">
+    <a href="https://www.cna.com.tw/news/aipl/202612040099.aspx" target="_blank" rel="noopener"><b class="tk-n">News</b>Dec 04 · 8th International Workshop on Taiwanese White Dolphin Conservation: advisory panel recommendations</a>
+    <a href="https://www.ktnp.gov.tw/News_Content.aspx?n=5654361B474B8EFF&amp;sms=BF1954FACE1D31AD&amp;s=962798DEE46CE265" target="_blank" rel="noopener"><b class="tk-e">Event</b>Dec 11–13 · “Wild, Not Far” Wildlife Conservation Festival, Kaohsiung</a>
+    <a href="https://www.facebook.com/LightForGrowth/" target="_blank" rel="noopener"><b class="tk-e">Event</b>Dec 12 · Budai Music Festival booth</a>
+    <a href="https://www.wildatheart.org.tw/en/posts/2645" target="_blank" rel="noopener"><b class="tk-n">Report</b>Dec 15 · CREA: Health &amp; economic costs of Hsieh-Ho’s planned fossil gas units</a>
+    <a href="https://www.wildatheart.org.tw/posts/2646" target="_blank" rel="noopener"><b class="tk-n">News</b>Dec 15 · Proposed gas plant could cause 680 early deaths &amp; US$3.8 bn in health costs</a>
+    <a href="https://forms.gle/CfoVP2u8Gwgi9mii7" target="_blank" rel="noopener"><b class="tk-e">Event</b>Dec 23 · Degrowth lecture 3: Prosperity without growth</a>
+    <a href="https://wildatheart.org.tw/posts/2636" target="_blank" rel="noopener"><b class="tk-n">News</b>Nov 26 · Nuclear risk or a nuclear-free Taiwan?</a>
+    <a href="https://wildatheart.org.tw/posts/2635" target="_blank" rel="noopener"><b class="tk-n">News</b>Nov 23 · Silt is smothering the Datan algal reef</a>
+    <a href="https://wildatheart.org.tw/posts/2633" target="_blank" rel="noopener"><b class="tk-n">News</b>Nov 18 · TCC Hoping waste-burning case returns to court</a>
+  </div>
+</div></div></div></div>
+<main class="wrap">
+  <section id="issues">
+    <div class="kicker">Monthly Reports</div>
+    <h2>Monthly action records</h2>
+    <p class="sec-note">Individual monthly report pages are currently available in Chinese while English editions are being prepared.</p>
+    <div class="grid">
+      <a class="iss-card" href="2026-11.html"><small>2026 / 11 · IN CHINESE</small><h3>Ocean, Indigenous Lands &amp; Nuclear-Free</h3><p>Focus: A silt banquet—Datan algal reef is being buried</p></a>
+      <a class="iss-card" href="2026-10.html"><small>2026 / 10 · IN CHINESE</small><h3>Courts, Coast &amp; Classrooms</h3><p>Focus: Halting the world’s largest thermal power plant expansion</p></a>
+      <a class="iss-card" href="2026-09.html"><small>2026 / 09 · IN CHINESE</small><h3>White Dolphins, Farmland &amp; Grass Owls</h3><p>Focus: Groups sue Ministry of Environment to stop Taichung Port reclamation</p></a>
+      <a class="iss-card" href="2026-08.html"><small>2026 / 08 · IN CHINESE</small><h3>Courts, Ministry &amp; Intertidal Zone</h3><p>Focus: Coastal permit for the 3rd fossil gas terminal permanently revoked</p></a>
+      <a class="iss-card" href="2026-07.html"><small>2026 / 07 · IN CHINESE</small><h3>Taichung Port, Qiaotou Forest &amp; West Coast</h3><p>Focus: South reclamation area skipped a legally required EIA</p></a>
+      <a class="iss-card" href="2026-06.html"><small>2026 / 06 · IN CHINESE</small><h3>Wind Turbines, Forests &amp; Taichung Port</h3><p>Focus: Safety first, then energy transition</p></a>
+      <a class="iss-card" href="2026-05.html"><small>2026 / 05 · IN CHINESE</small><h3>Nuclear-Free Year 1, New Towns &amp; Shalun</h3><p>Focus: Marking one full year with zero nuclear power</p></a>
+      <a class="iss-card" href="2026-04.html"><small>2026 / 04 · IN CHINESE</small><h3>4th Terminal, Maanshan &amp; Mazu Pilgrimage</h3><p>Focus: Saving marine conservation zones threatened by fossil gas</p></a>
+      <a class="iss-card" href="2026-03.html"><small>2026 / 03 · IN CHINESE</small><h3>Keelung, Nan’ao &amp; West Coast</h3><p>Focus: Decommission first, then remediate the site</p></a>
+      <a class="iss-card" href="2026-02.html"><small>2026 / 02 · IN CHINESE</small><h3>Wetlands, Mines &amp; Taichung Port</h3><p>Focus: An international-grade wetland ten years in the waiting</p></a>
+      <a class="iss-card" href="2026-01.html"><small>2026 / 01 · IN CHINESE</small><h3>Algal Reef, White Dolphins &amp; Nuclear-Free</h3><p>Focus: 3rd terminal encroachment leaves Datan reef in crisis</p></a>
+    </div>
+  </section>
+  <section id="archive">
+    <div class="kicker">Annual Archive</div>
+    <h2>Past action records</h2>
+    <div class="yrbar"><button id="yrPrev" aria-label="Newer years">‹</button><div class="yrs" id="yrs"></div><button id="yrNext" aria-label="Older years">›</button></div>
+    <div class="yr-panel" id="yrPanel"></div>
+  </section>
+  <section id="projects">
+    <div class="kicker">Issue Projects</div>
+    <h2>Cases we’re tracking</h2>
+    <p class="sec-note">English issue project pages are being rolled out in stages; Hsieh-Ho Power Plant &amp; 4th Terminal is now live in English, while others link to their Chinese pages.</p>
+    <div class="grid">
+      <a class="pj-card th-energy" href="projects/kehe-en.html"><span class="thchip">Just Energy Transition</span><h3>Hsieh-Ho Power Plant &amp; 4th Terminal</h3><p>With soil remediation still incomplete, Taipower wants to demolish and build the 4th fossil gas terminal anyway.</p><span class="st">In court · Dec 15 CREA health cost report →</span></a>
+      <a class="pj-card th-ocean" href="projects/dolphin.html"><span class="thchip">Marine Ecology</span><h3>Protect the Taiwanese White Dolphin</h3><p>From discovery in 2003 and critical habitat designation to winning legal standing in court.</p><span class="st">Taichung Port reclamation lawsuit ongoing (in Chinese)</span></a>
+      <a class="pj-card th-ocean" href="projects/reef.html"><span class="thchip">Marine Ecology</span><h3>Datan Algal Reef &amp; 3rd Terminal</h3><p>18 temporary caissons are altering currents and burying endangered corals under silt.</p><span class="st">Coastal permit revoked; seeking suspension of south breakwater (in Chinese)</span></a>
+      <a class="pj-card th-energy" href="projects/taichung-power.html"><span class="thchip">Just Energy Transition</span><h3>Taichung Power Plant Gas Expansion</h3><p>8,100 MW of gas capacity would make it the world’s largest thermal power plant.</p><span class="st win">Court win: Gas Phase II EIA revoked (in Chinese)</span></a>
+      <a class="pj-card th-indig" href="projects/tcc-hoping.html"><span class="thchip">Indigenous Rights</span><h3>TCC Hoping Waste Co-Incineration (Dekalun)</h3><p>An Indigenous community just across the bridge has waited over six years for genuine free, prior and informed consent.</p><span class="st">Retrial ongoing (in Chinese)</span></a>
+      <a class="pj-card th-indig" href="projects/mining.html"><span class="thchip">Indigenous Rights</span><h3>Mining Act Reform &amp; Return Our Land</h3><p>From opposing Asia Cement’s extension to statutory reform—tracking whether every mine actually consulted local communities.</p><span class="st">24 mines still pending consultation &amp; consent (in Chinese)</span></a>
+      <a class="pj-card th-energy" href="projects/nuclear.html"><span class="thchip">Just Energy Transition</span><h3>Nuclear-Free Homeland &amp; Referendum</h3><p>After the referendum, the Cabinet moved to delete the nuclear-free homeland clause; we demand policy assessment and nuclear safety/waste accountability first.</p><span class="st">Opposing hasty repeal; demanding withdrawal (in Chinese)</span></a>
+      <a class="pj-card th-energy" href="projects/onshore-wind.html"><span class="thchip">Just Energy Transition</span><h3>Onshore Wind Turbines &amp; Community Protections</h3><p>Over twenty years without statutory setbacks, health impact rules, or emergency response standards.</p><span class="st">Monitoring Shimen, Changhua &amp; other wind EIAs (in Chinese)</span></a>
+      <a class="pj-card th-land" href="projects/shalun.html"><span class="thchip">Land &amp; Forests</span><h3>Shalun Science Park Expansion</h3><p>2.7 GW power demand, 312,000 tonnes of water a day, and 99% plantation forest offered as ecological compensation.</p><span class="st">Second-stage EIA scoping ongoing (in Chinese)</span></a>
+      <a class="pj-card th-land" href="projects/erlin.html"><span class="thchip">Land &amp; Forests</span><h3>Erlin Precision Machinery Park</h3><p>352 hectares of farmland caught in an outdated EIA stalled for 12 years.</p><span class="st">EIA committee sent back for revision (in Chinese)</span></a>
+      <a class="pj-card th-land" href="projects/qiaotou.html"><span class="thchip">Land &amp; Forests</span><h3>Qiaotou Forest &amp; Urban Woodlands</h3><p>Protecting Kaohsiung’s 100-hectare Qiaotou sugar-mill forest and Taipei’s Yangmingshan Zhu 6-6 hillsides.</p><span class="st">Monitoring Qiaotou &amp; defending Zhu 6-6 zoning (in Chinese)</span></a>
+      <a class="pj-card th-ocean" href="projects/wetland.html"><span class="thchip">Marine Ecology</span><h3>Changhua Coast International Wetland</h3><p>An international-grade tidal flat waiting more than a decade for official central-government designation.</p><span class="st">Awaiting statutory designation (in Chinese)</span></a>
+      <a class="pj-card th-wild" href="projects/wildlife.html"><span class="thchip">Wildlife Conservation</span><h3>Wildlife &amp; Free-Roaming Dogs and Cats</h3><p>From low-elevation hills to city parks, wildlife lives alongside us. Free-roaming dogs and cats are an invasive threat that requires responsible ownership.</p><span class="st">Advocating no-feeding zones &amp; feeder liability (in Chinese)</span></a>
+      <a class="pj-card th-degrowth" href="projects/degrowth.html"><span class="thchip">Degrowth</span><h3>Degrowth to Save the Environment</h3><p>Renewables cannot keep pace with endless demand growth: cutting throughput at the source toward sufficiency and equity.</p><span class="st">3rd lecture open for Dec 23 registration (in Chinese)</span></a>
+    </div>
+    <p class="sec-note">“Fossil gas” is what is commonly called natural gas; its import terminals are often called LNG terminals.</p>
+  </section>
+  <div class="act"><h2>Make every effort count</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://neti.cc/8r8JmWo" target="_blank" rel="noopener">Support Us <svg class="hrt" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></a></div></div>
+  <footer>Source: press releases from the Taiwan Wild at Heart Legal Defense Association website and our 2026 activity records.</footer>
+</main>
+<script>window.FTOC=[["#top","Overview"],["#issues","Monthly Reports"],["#archive","Annual Archive"],["#projects","Issue Projects"]];</script>
+<script>{const t=document.querySelector(".tk-track");if(t){const c=t.cloneNode(true);c.setAttribute("aria-hidden","true");c.querySelectorAll("a").forEach(a=>a.tabIndex=-1);t.parentNode.appendChild(c)}}</script>
+<script src="assets/nav.js"></script>
+<script>
+const AR="https://www.wildatheart.org.tw/posts/";
+const YEARS=[
+ {y:2025,ar:AR+"2567"},
+ {y:2024,ar:AR+"2430"},
+ {y:2023,ar:AR+"2217"},
+ {y:2022,ar:AR+"1961"},
+ {y:2021,ar:AR+"1877"},
+ {y:2020,ar:AR+"1791"},
+ {y:2019,ar:AR+"1699"}
+];
+const yrs=document.getElementById('yrs'),panel=document.getElementById('yrPanel'),prev=document.getElementById('yrPrev'),next=document.getElementById('yrNext');
+let cur=0;
+yrs.innerHTML=YEARS.map((x,i)=>`<button data-i="${i}">${x.y}</button>`).join('');
+function showY(i){cur=i;const x=YEARS[i];
+  yrs.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  {const b=yrs.children[i];yrs.scrollTo({left:b.offsetLeft-yrs.offsetLeft-(yrs.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
+  prev.disabled=i===0;next.disabled=i===YEARS.length-1;
+  panel.innerHTML=x.issues?`<div class="grid">${x.issues.map(([f,t,p])=>`<a class="iss-card" href="${f}"><small>${x.y} / ${f.slice(5,7)}</small><h3>${t}</h3><p>Focus: ${p}</p></a>`).join('')}</div>`
+   :`<div class="grid"><a class="ar-card" href="${x.ar}" target="_blank" rel="noopener"><div><small>${x.y} · ANNUAL REPORT</small><h3>Wild at Heart ${x.y} Annual Impact Report</h3><p>Highlights and outcomes from ${x.y}, compiled in our annual report.</p></div><b>Read annual report (in Chinese) ↗</b></a></div>`;}
+yrs.onclick=e=>{const b=e.target.closest('button');if(b)showY(+b.dataset.i)};
+prev.onclick=()=>cur>0&&showY(cur-1);
+next.onclick=()=>cur<YEARS.length-1&&showY(cur+1);
+let sx=null;
+panel.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+panel.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<50)return;dx<0?next.onclick():prev.onclick()});
+showY(0);
+</script>
+</body>
+</html>
