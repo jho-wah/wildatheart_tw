@@ -23,7 +23,7 @@ const EN=/^en/.test(document.documentElement.lang);
     const[md,t]=s.replace(/^\+/,"").split("|");if(!t||!ok(t)||NXSKIP.test(t))return;
     const[a,b]=md.split("/").map(Number);const R=s.replace(/^\+/,""),h=EN?((window.TR||{})[R]||clean(t)):clean(t).replace(/^鹿港(場館)?\s+/,"").replace(/^講座：/,"蠻野講座：");
     const isAohua=/^11\/7\|.*澳花議題走讀/.test(R);
-    SEV.push({d:`2026-${pad(a)}-${pad(b)}`,e:isAohua?"2026-11-08":undefined,k:kf(t),h:isAohua?(EN?"Aohua issues field walk":"澳花議題走讀"):h,u:isAohua?"../projects/aohua-walk.html":`../2026-${pad(+mo)}.html`,ul:isAohua?(EN?"Feature page (in Chinese)":"看專頁"):(EN?"Monthly report (in Chinese)":"看月報")});
+    SEV.push({d:`2026-${pad(a)}-${pad(b)}`,e:isAohua?"2026-11-08":undefined,k:kf(t),h:isAohua?(EN?"Aohua issues field walk":"澳花議題走讀"):h,u:isAohua?(EN?"../projects/aohua-walk-en.html":"../projects/aohua-walk.html"):`../2026-${pad(+mo)}.html`,ul:isAohua?(EN?"Feature page":"看專頁"):(EN?"Monthly report (in Chinese)":"看月報")});
   })));
   const OWN=(window.EVENTS||[]).filter(x=>!EN||x.en).map(x=>EN?Object.assign({},x,{h:x.en[0],p:x.en[1]}):x);
   const ALL=SEV.concat(OWN);
