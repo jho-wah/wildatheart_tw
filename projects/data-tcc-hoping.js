@@ -28,43 +28,58 @@ window.P={
   nav:"什麼是諮商同意",
   kicker:"制度解說",
   title:"什麼是原住民族「諮商同意權（FPIC）」？",
-  lede:"源自聯合國《原住民族權利宣言》（UNDRIP）與我國《原住民族基本法》第 21 條：凡在原住民族土地、部落及其周邊一定範圍內從事開發或資源利用，應在計畫動工與處分做成前，向部落提供完整、可理解的資訊並取得自主集體同意。",
+  lede:"源自聯合國《原住民族權利宣言》與我國《原住民族基本法》第 21 條：政府或私人在原住民族土地或部落周邊一定範圍內，從事土地開發、資源利用、生態保育或學術研究，應諮商並取得部落同意或參與，原住民並得分享相關利益。部落同意，由部落會議議決。",
   items:[
    {
     img:`<svg viewBox="0 0 160 80" role="img" aria-label="在開發動工與處分前，先由部落圍坐閱覽完整資訊並自主討論"><rect width="160" height="80" fill="#f7e8df"/><line x1="16" y1="22" x2="144" y2="22" stroke="#d88a68" stroke-width="2" stroke-dasharray="3 3"/><circle cx="34" cy="22" r="5" fill="#a24c27"/><text x="34" y="13" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">充分知情</text><circle cx="80" cy="22" r="5" fill="#a24c27"/><text x="80" y="13" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">事前討論</text><circle cx="126" cy="22" r="5" fill="#d88a68"/><text x="126" y="13" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">開發審查</text><ellipse cx="80" cy="63" rx="42" ry="8" fill="#fefefe" stroke="#a24c27" stroke-width="1.3"/><rect x="64" y="57" width="32" height="10" rx="2" fill="#f7e8df" stroke="#a24c27" stroke-width="1"/><g fill="#a24c27"><circle cx="44" cy="49" r="5.5"/><circle cx="66" cy="45" r="5.5"/><circle cx="94" cy="45" r="5.5"/><circle cx="116" cy="49" r="5.5"/></g></svg>`,
     h:"自由、事前且知情（Free, Prior, Informed）",
-    p:"「事前」是指在環評或開發許可核發之前，而非工程既成事實後才補辦說明；「知情」要求開發單位提供對等、白話且包含健康與環境風險評估的完整資料，不得以專業術語或資訊碎片化敷衍程序。",
+    p:"《原住民族權利宣言》第 32 條要求，國家在批准影響原住民族土地與資源的開發前，應透過原住民族自己的代表機構誠意協商，取得自由知情同意。重點不只是何時開會，而是整個過程是否真正自由、事前、知情：申請人的計畫內容、利益分享與共同參與管理的方式，都應先交給部落。",
     s:[
-     ["蠻野諮商同意辦法修法建言","https://www.wildatheart.org.tw/posts/2458"],
-     ["博碩士論文・原民傳統領域與開發衝突研究（陳姿聿，2022）","https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22110MCU00653005%22.&searchmode=basic"]
+     ["蠻野〈台灣諮商同意的現況與展望〉簡報（2025.01）",""],
+     ["〈部落會議、社區規程與原住民族參與空間〉講座簡報（2026.04.17）",""],
+     ["蠻野諮商同意辦法修法建言","https://www.wildatheart.org.tw/posts/2458"]
     ]
    },
    {
     img:`<svg viewBox="0 0 160 80" role="img" aria-label="山脈與沖積扇相連的傳統領域不應依公有或私有地界切割"><rect width="160" height="80" fill="#f7e8df"/><path d="M0 80V44L34 20L66 42L98 22L134 40L160 30V80Z" fill="#d88a68"/><path d="M12 66C48 54 112 54 148 66" fill="none" stroke="#fefefe" stroke-width="2"/><line x1="80" y1="26" x2="80" y2="74" stroke="#a24c27" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="80" cy="50" r="10" fill="#fefefe" stroke="#a24c27" stroke-width="1.6"/><path d="M75 45L85 55M85 45L75 55" stroke="#a24c27" stroke-width="1.8"/><text x="44" y="74" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">私有地</text><text x="116" y="74" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">公有地</text></svg>`,
     h:"傳統領域不區分公、私有土地",
-    p:"過去《劃設辦法》將傳統領域限於公有地，使工廠周邊私有地開發得以繞過部落。最高行政法院 112 上 487 號判決已確認，環境衝擊與部落生活範圍並不會在公私地界線前停下，傳統領域涵蓋整體既有文化與生活空間。",
+    p:"2017 年的《劃設辦法》把傳統領域限定為公有土地，排除私有地。最高行政法院 112 年度上字第 487 號判決認定，這項限制違反法律保留原則，也逾越了《原住民族基本法》第 21 條第 4 項的授權範圍。傳統領域早於現代的土地登記制度，形成時本來就沒有公私之分。",
     s:[
+     ["最高行政法院 112 年度上字第 487 號判決（PDF）","https://laws.gov.taipei/law/Judge/JudgeExport/F,112,%E4%B8%8A,487,001?type=7"],
      ["中央社・112 上 487 號判決報導","https://www.cna.com.tw/news/asoc/202506250392.aspx"],
-     ["報導者・環境與原住民族權益報導","https://www.twreporter.org/"]
+     ["〈台泥和平廠代燒垃圾與諮商同意行使範圍〉地理論壇簡報（2026.04.18）",""]
     ]
    },
    {
     img:`<svg viewBox="0 0 160 80" role="img" aria-label="水泥窯與氣化爐代燒生活垃圾帶來新增污染類型，應重新辦理環評與諮商"><rect width="160" height="80" fill="#f7e8df"/><rect x="17" y="34" width="22" height="36" rx="2" fill="#d88a68"/><rect x="45" y="26" width="20" height="44" rx="2" fill="#a24c27"/><path d="M49 20C51 14 59 14 61 20" fill="none" stroke="#a24c27" stroke-width="1.5"/><path d="M75 48H91" stroke="#a24c27" stroke-width="2"/><path d="M86 43L93 48L86 53" fill="none" stroke="#a24c27" stroke-width="1.8"/><text x="123" y="28" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">重辦環評</text><rect x="103" y="36" width="40" height="34" rx="5" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="123" y="56" font-size="7.5" font-weight="700" fill="#a24c27" text-anchor="middle">新污染</text></svg>`,
     h:"變更性質與風險時，應重辦環評與諮商",
-    p:"台泥和平廠從採礦製水泥轉為以氣化爐搭配水泥窯代燒每日 150 公噸以上生活垃圾，增加戴奧辛與揮發性有機物等未知風險，與最初設廠核准的污染類型不同，不能只靠「環差」過關而免除部落的再同意。",
+    p:"已核定的開發計畫要變更時，只有產業類別不變、污染總量不超過原核定量，才能用環境差異分析代替重新環評。台泥和平廠新設的再生資源利用中心，以氣化爐搭配水泥窯處理垃圾，屬於廢棄物再利用，與原本的水泥產業不同；基地位在沿海地區自然環境保護計畫的一般保護區、面積超過 1 公頃，和平廠區加上新設中心累計更達 56.3 公頃，都已達應實施環評的標準。",
     s:[
-     ["公視新聞・台泥和平廠爭議報導","https://news.pts.org.tw/article/836336"],
-     ["蠻野・要求重辦環評起訴新聞稿","https://www.wildatheart.org.tw/posts/1822"]
+     ["〈台泥和平廠代燒垃圾與諮商同意行使範圍〉地理論壇簡報（2026.04.18）",""],
+     ["蠻野・要求重辦環評起訴新聞稿","https://www.wildatheart.org.tw/posts/1822"],
+     ["公視新聞・台泥和平廠爭議報導","https://news.pts.org.tw/article/836336"]
     ]
    },
    {
     img:`<svg viewBox="0 0 160 80" role="img" aria-label="部落主體與對等協商的天平與守護之眼"><rect width="160" height="80" fill="#f7e8df"/><polygon points="80,14 114,34 80,54 46,34" fill="#fefefe" stroke="#a24c27" stroke-width="1.8"/><polygon points="80,22 98,34 80,46 62,34" fill="#d88a68"/><circle cx="80" cy="34" r="5" fill="#a24c27"/><line x1="28" y1="66" x2="132" y2="66" stroke="#a24c27" stroke-width="1.6"/><circle cx="36" cy="66" r="3" fill="#a24c27"/><circle cx="80" cy="66" r="3" fill="#a24c27"/><circle cx="124" cy="66" r="3" fill="#a24c27"/></svg>`,
-    h:"尊重部落自主決議與對等對話",
-    p:"諮商同意的本質是讓部落族人依自身文化脈絡與部落會議機制決定「同意、附條件同意或不同意」，並保有拒絕權與利益分享空間，而非由開發商主導宣傳或簡化為出席簽到。",
+    h:"由部落主導議事，可以附條件同意",
+    p:"鄉公所的角色是協助開會，議事應由部落依章程主導：何時開會、程序、申請案的性質、需要哪些資訊、議程與表決方式，都由部落決定。同意也不必一次全給，可以限定期限、分項同意、限制轉讓，或要求周邊地主同意。以礦業為例，相關公告草案讓部落與礦業權者共同訂定同意的效期，期滿前須重新進行諮商同意程序。",
     s:[
-     ["蠻野・更一審開庭記者會訴求","https://www.wildatheart.org.tw/posts/2633"],
-     ["博碩士論文・原住民族土地共管與程序探討（張哲源，2018）","https://ndltd.ncl.edu.tw/"]
+     ["〈部落會議、社區規程與原住民族參與空間〉講座簡報（2026.04.17）",""],
+     ["蠻野・更一審開庭記者會訴求","https://www.wildatheart.org.tw/posts/2633"]
     ]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="德卡倫部落會議議決同意事項：部落全體家戶代表過半數出席，出席者過半數贊成才通過；說明會前，部落會議先確認申請資訊是否充足"><rect width="160" height="80" fill="#f7e8df"/><g font-size="7.5" fill="#5c2713"><text x="10" y="16">家戶代表出席</text><text x="10" y="40">出席者贊成</text></g><rect x="66" y="9" width="84" height="9" rx="4.5" fill="#fefefe" stroke="#d88a68"/><rect x="66" y="9" width="48" height="9" rx="4.5" fill="#a24c27"/><rect x="66" y="33" width="84" height="9" rx="4.5" fill="#fefefe" stroke="#d88a68"/><rect x="66" y="33" width="48" height="9" rx="4.5" fill="#a24c27"/><path d="M108 6V46" stroke="#5c2713" stroke-width="1" stroke-dasharray="2 2"/><text x="108" y="54" font-size="7" font-weight="700" fill="#5c2713" text-anchor="middle">過半數</text><rect x="10" y="60" width="140" height="14" rx="7" fill="#a24c27"/><text x="80" y="70" font-size="7.5" font-weight="700" fill="#fefefe" text-anchor="middle">德卡倫：先確認申請資訊是否充足</text></svg>`,
+    h:"部落會議怎麼決定",
+    p:"以德卡倫部落會議為例：同意事項須由部落全體原住民家戶代表過半數出席、出席者過半數贊成才通過，原則上不記名投票。一般流程是申請人經鄉公所把資訊轉給部落會議，部落會議在 15 天前通知、召開說明會，再表決；德卡倫多了一道步驟，先開會確認申請人提供的資訊是否充足，不足就退回補件。",
+    s:[["蠻野〈台灣諮商同意的現況與展望〉簡報（2025.01）",""]]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="全國 737 個部落、550 個已成立的部落會議，原民會只有一位承辦人"><rect width="160" height="80" fill="#f7e8df"/><g text-anchor="middle"><text x="30" y="40" font-size="20" font-weight="700" fill="#a24c27">737</text><text x="30" y="54" font-size="7.5" fill="#5c2713">部落</text><text x="80" y="40" font-size="20" font-weight="700" fill="#a24c27">550</text><text x="80" y="54" font-size="7.5" fill="#5c2713">部落會議</text><text x="130" y="40" font-size="20" font-weight="700" fill="#5c2713">1</text><text x="130" y="54" font-size="7.5" fill="#5c2713">位承辦人</text></g><path d="M54 30V52M104 30V52" stroke="#d88a68" stroke-width="1"/><text x="80" y="72" font-size="7" fill="#5c2713" text-anchor="middle">原民會綜合規劃處</text></svg>`,
+    h:"制度的缺口與修法方向",
+    p:"實務上，部落會議章程常直接套用原民會範本，會議也多半只為第 21 條的同意事項召開；全國 737 個部落、550 個已成立的部落會議，原民會只由一位承辦人負責。修法方向包括：刪除第 21 條的「公有」二字、部落周邊範圍可參考環評的 10 公里標準，以及在鄉公所派駐受過訓練的專人，協助並記錄部落會議。",
+    s:[["蠻野〈台灣諮商同意的現況與展望〉簡報（2025.01）",""]]
    }
   ]
  },
@@ -113,6 +128,6 @@ window.P={
    {f:"11-1229.jpg",c:"遠眺和平車站本體與工業運輸動線"},
    {f:"11-1230.jpg",c:"台泥運礦專用鐵道與貨運列車"}]}
  ]}],
- extraSrc:"中央社、公視新聞、報導者及臺灣博碩士論文研究",
+ extraSrc:"中央社、公視新聞，以及 2025–2026 年諮商同意研究與講座簡報",
  cta:"讓部落的聲音被聽見"
 };
