@@ -185,17 +185,18 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
   const wa=hw&&hw.querySelector('.wl-act'),lg=document.querySelector('.mnav .lang');
   if(wa&&lg){wa.appendChild(lg);wa.parentNode.classList.add('has-act')}
   else{
-    const alt=document.querySelector(`head link[rel="alternate"][hreflang="${EN?'zh-Hant':'en'}"]`);
-    const lr=hw&&hw.querySelector('.wlogo-row');
-    if(alt&&alt.getAttribute('href')){
-      const a=document.createElement('a');
-      a.href=alt.getAttribute('href');
-      a.lang=EN?'zh-Hant':'en';a.hreflang=a.lang;
-      a.setAttribute('aria-label',EN?'中文版':'English version');
-      a.innerHTML=EN?'<span class="lang-l">中文</span><span class="lang-s">中</span>':'<span class="lang-l">English</span><span class="lang-s">EN</span>';
+    // 語言切換：頁面 head 裡每個 <link rel="alternate" hreflang> 各做一顆按鈕（中文 zh-Hant、台文 nan-Hant-TW、英文 en）
+    const lr=hw&&hw.querySelector('.wlogo-row'),cur=document.documentElement.lang||'zh-Hant';
+    const LB={'zh-Hant':['中文','中','中文版'],'nan-Hant-TW':['台文','台','台文版'],'en':['English','EN','English version']},ORD=Object.keys(LB);
+    const alts=[...document.querySelectorAll('head link[rel="alternate"][hreflang]')].filter(l=>LB[l.getAttribute('hreflang')]&&l.getAttribute('hreflang')!==cur&&l.getAttribute('href')).sort((x,y)=>ORD.indexOf(x.getAttribute('hreflang'))-ORD.indexOf(y.getAttribute('hreflang')));
+    const logo=lr&&lr.querySelector('.wlogo');
+    alts.forEach(l=>{
+      const h=l.getAttribute('hreflang'),[lt,st,al]=LB[h],a=document.createElement('a');
+      a.href=l.getAttribute('href');a.lang=h;a.hreflang=h;a.setAttribute('aria-label',al);
+      a.innerHTML=`<span class="lang-l">${lt}</span><span class="lang-s">${st}</span>`;
       if(wa){a.className='lang';wa.appendChild(a);lr.classList.add('has-act')}
-      else if(lr){a.className='wl-lang';lr.insertBefore(a,lr.firstChild)}
-    }
+      else if(lr){a.className='wl-lang';lr.insertBefore(a,logo||lr.firstChild)}
+    });
   }
   if(wa&&document.body.dataset.hnav!==undefined){
     const mLinks=[...document.querySelectorAll('.mnav a:not(.lang)')];
@@ -229,23 +230,33 @@ body[class*="th-"] .site-ft .sns a:hover{color:var(--th)}
   const sr=document.createElement('style');sr.textContent='.site-ft .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';document.head.appendChild(sr);
 })();
 
+
+/* 按鈕可點範圍：Logo 與語言按鈕疊在連結列之上，整個圖像都能點；小圓點按鈕往外擴大可點範圍 */
+(function(){
+  const s=document.createElement('style');
+  s.textContent=`.wl-r .wlogo-row{z-index:41}.wlogo,.wl-lang,.wl-act .lang{cursor:pointer}
+.aw-dots button,.sc-dots button{position:relative}.aw-dots button::after,.sc-dots button::after{content:"";position:absolute;inset:-9px -4px}`;
+  document.head.appendChild(s);
+})();
+
 /* 頁首連結列：右邊預留 Logo 與語言按鈕的寬度；連結放不下時橫向捲動、邊緣淡出（沒入），不疊到 Logo 與按鈕 */
 (function(){
   const hw=document.querySelector('.hero .wrap.wl-r');if(!hw)return;
   const row=hw.querySelector('.wlogo-row'),bar=hw.querySelector('.crumb')||hw.querySelector('.topnav');if(!row||!bar)return;
   const s=document.createElement('style');
-  s.textContent=`@media(min-width:601px){.wl-r .crumb,.wl-r .topnav{padding-right:var(--wl-res,250px)!important;max-width:none!important}.wl-r .crumb{flex-wrap:nowrap}}
-.crumb>a{flex:none;white-space:nowrap}
-.crumb .cmw{position:relative;flex:1 1 0;min-width:0;display:flex}.crumb .cm{flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none}.crumb .cm::-webkit-scrollbar{display:none}.crumb .cm-in{display:inline-flex;gap:12px;white-space:nowrap;align-items:baseline}
-.crumb .cmw:before,.crumb .cmw:after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none;z-index:1;opacity:0;transition:opacity .2s}.crumb .cmw:before{left:0;background:linear-gradient(90deg,var(--hbg,var(--coral)),transparent)}.crumb .cmw:after{right:0;background:linear-gradient(270deg,var(--hbg,var(--coral)),transparent)}.crumb .cmw.l:before,.crumb .cmw.r:after{opacity:1}`;
+  s.textContent=`@media(min-width:601px){.wl-r .crumb,.wl-r .topnav{padding-right:var(--wl-res,250px)!important;max-width:none!important}}
+.crumb,.topnav{flex-wrap:nowrap!important}
+.crumb>a,.topnav>a{flex:none;white-space:nowrap}
+:is(.crumb,.topnav) .cmw{position:relative;flex:1 1 0;min-width:0;display:flex}:is(.crumb,.topnav) .cm{flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none}:is(.crumb,.topnav) .cm::-webkit-scrollbar{display:none}:is(.crumb,.topnav) .cm-in{display:inline-flex;gap:12px;white-space:nowrap;align-items:baseline}
+:is(.crumb,.topnav) .cmw:before,:is(.crumb,.topnav) .cmw:after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none;z-index:1;opacity:0;transition:opacity .2s}:is(.crumb,.topnav) .cmw:before{left:0;background:linear-gradient(90deg,var(--hbg,var(--coral)),transparent)}:is(.crumb,.topnav) .cmw:after{right:0;background:linear-gradient(270deg,var(--hbg,var(--coral)),transparent)}:is(.crumb,.topnav) .cmw.l:before,:is(.crumb,.topnav) .cmw.r:after{opacity:1}`;
   document.head.appendChild(s);
   // 依 Logo 列的實際寬度預留空間（含語言按鈕），Logo 圖載入或視窗改變時重算
   const res=()=>hw.style.setProperty('--wl-res',Math.ceil(row.getBoundingClientRect().width+20)+'px');
   res();addEventListener('resize',res);
   const im=row.querySelector('img');if(im&&!im.complete)im.addEventListener('load',res);
   if(window.ResizeObserver)new ResizeObserver(res).observe(row);
-  // 手寫頁面的連結列：第一個連結以外的放進可捲動的列，和議題頁的月號列同樣做法
-  if(!bar.classList.contains('crumb')||bar.querySelector('.cm'))return;
+  // 手寫頁面與月報的連結列：第一個連結以外的放進可捲動的列，和議題頁的月號列同樣做法
+  if(bar.querySelector('.cm'))return;
   const kids=[...bar.children];if(kids.length<2)return;
   const w=document.createElement('span');w.className='cmw';w.innerHTML='<span class="cm"><span class="cm-in"></span></span>';
   const c=w.firstChild,inn=c.firstChild;kids.slice(1).forEach(k=>inn.appendChild(k));bar.appendChild(w);

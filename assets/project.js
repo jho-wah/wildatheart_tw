@@ -21,10 +21,10 @@ document.addEventListener('click',e=>{const z=e.target.closest('.dk-z,.wk-z');if
 const PROJECTS=[
  {id:"dolphin",th:"ocean",t:"守護台灣白海豚",en:"Protect the Taiwanese White Dolphin"},
  {id:"reef",th:"ocean",t:"守護藻礁・反三接",en:"Datan Algal Reef & 3rd Fossil Gas Terminal"},
- {id:"taichung-power",th:"energy",t:"監督中火擴建",en:"Taichung Power Plant Gas Expansion"},
+ {id:"taichung-power",th:"energy",t:"監督中火擴建",en:"Taichung Power Plant Gas Expansion",hasEn:true},
  {id:"tcc-hoping",th:"indig",t:"台泥和平廠代燒垃圾（德卡倫案）",en:"TCC Hoping Waste Co-Incineration (Dekalun)",hasEn:true},
  {id:"mining",th:"indig",t:"礦業法修法・還我土地",en:"Mining Act Reform & Return Our Land"},
- {id:"nuclear",th:"energy",t:"非核家園・核電公投",en:"Nuclear-Free Homeland & Referendum"},
+ {id:"nuclear",th:"energy",t:"非核家園・核電公投",en:"Nuclear-Free Homeland & Referendum",hasEn:true},
  {id:"kehe",th:"energy",t:"協和電廠・反協和四接",en:"Hsieh-Ho Power Plant & 4th Terminal",hasEn:true},
  {id:"onshore-wind",th:"energy",t:"陸域風機・能源轉型不犧牲地方",en:"Onshore Wind Turbines & Community Protections"},
  {id:"shalun",th:"land",t:"南科沙崙園區・拒水電怪獸",en:"Shalun Science Park Expansion"},
