@@ -341,7 +341,7 @@ PJ.push({
  title:"礦業法修法・還我土地",
  h1:"部落的同意<br><em>不能只剩行政程序</em>",
  sub:"1973 年亞洲水泥進駐花蓮太魯閣族的土地。族人發起「反亞泥‧還我土地」運動，蠻野從創會之初就陪著族人走進法院，也一路推動《礦業法》修法。2023 年修法三讀，既有礦場必須補辦原住民族諮商同意；我們持續追蹤每一座礦場是否真的問過部落。",
- now:"監督既有礦場補辦原住民族諮商同意",
+ now:"監督既有礦場補辦諮商同意；2026.12.22 亞泥新城山礦場首次補辦環評審查",
  issues:[],
  facts:[
   {n:"1973",u:"年",l:"亞泥進駐太魯閣族土地設廠"},
@@ -349,39 +349,78 @@ PJ.push({
   {n:"64",u:"礦",l:"修法後應補辦諮商同意的既有礦場"},
   {n:"24",u:"礦",l:"仍在辦理、尚未完成"}
  ],
+ milestone:{
+  k:"最新進度・2026.12.22",
+  h:"採礦 50 年，亞泥新城山礦場首次補辦環評（第一次審查會）",
+  p:"《礦業法》2023 年修法後大型礦場補辦環評第一案。12 月 22 日上午 09:30–10:00 舉行環評前記者會、10:00–12:00 召開第一次審查會。蠻野與地球公民基金會、反亞泥還我土地自救會共同要求：將三方會談的邊坡監測與土地返還承諾納入環評管制、釐清關礦後水土保持與安全監測主責，且土地返還不應以續租為前提。",
+  links:[]
+ },
+ blocks:[{
+  id:"acc-eia",
+  nav:"亞泥首次環評",
+  kicker:"重大指標個案",
+  title:"採礦 50 年，亞泥新城山礦場補辦環評",
+  lede:"亞泥新城山礦場 1974 年開採時《環評法》尚未立法，近年平均年產量將近 400 萬公噸。直到 2023 年《礦業法》修正通過後，才首次有法源必須補辦環評、接受環委審查與公民監督。本案為修法後大型礦場補辦環評首案，具有指標意義。",
+  items:[
+   {img:`<svg viewBox="0 0 160 80" role="img" aria-label="新城山礦場從 776 公尺開採至僅剩 135 公尺，挖掉超過一座台北 101 的高度 509 公尺"><rect width="160" height="80" fill="#f7e8df"/><line x1="12" y1="68" x2="148" y2="68" stroke="#c89e8a" stroke-width="1.2"/><path d="M18 68L48 14L82 68Z" fill="none" stroke="#d88a68" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M18 68L25 56L75 56L82 68Z" fill="#a24c27"/><text x="49" y="12" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">原高 776 m</text><text x="49" y="65" font-size="7.5" font-weight="700" fill="#fefefe" text-anchor="middle">僅剩 135 m</text><rect x="108" y="23" width="12" height="45" fill="#d88a68" rx="1"/><rect x="112" y="15" width="4" height="8" fill="#d88a68"/><text x="114" y="12" font-size="7.5" fill="#5c2713" text-anchor="middle">101 (509m)</text><text x="114" y="76" font-size="7" fill="#a24c27" font-weight="700" text-anchor="middle">挖掉逾一座 101</text></svg>`,
+    h:"776 公尺挖剩 135 公尺，10 年內恐將開採殆盡",
+    p:"新城山礦場目前大理石可採總量約 2,000 萬公噸，依近年年均近 400 萬公噸計算，將在 10 年內開採完畢。然而去年 6 月曾發生爆破飛石落入礦下玻士岸部落民宅，礦場上方仍具大規模崩塌潛勢；未來關礦後誰負責水土保持、地質安全與防災保全，亞泥與地礦中心必須明確交代。",
+    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）",""]]},
+   {img:`<svg viewBox="0 0 160 80" role="img" aria-label="本次環評僅列入無人機空拍與地動儀，遺漏 UAV-LiDAR、InSAR 與雙軸傾斜儀"><rect width="160" height="80" fill="#f7e8df"/><rect x="10" y="14" width="62" height="52" rx="6" fill="#fefefe" stroke="#d88a68" stroke-width="1.4"/><text x="41" y="28" font-size="7.5" font-weight="700" fill="#5c2713" text-anchor="middle">目前環評納入</text><text x="41" y="43" font-size="8" fill="#5c2713" text-anchor="middle">無人機空拍</text><text x="41" y="56" font-size="8" fill="#5c2713" text-anchor="middle">地動儀</text><rect x="82" y="14" width="68" height="52" rx="6" fill="#fefefe" stroke="#a24c27" stroke-width="1.6" stroke-dasharray="3 2"/><text x="116" y="28" font-size="7.5" font-weight="700" fill="#a24c27" text-anchor="middle">環評書件遺漏</text><text x="116" y="41" font-size="7.2" fill="#a24c27" font-weight="700" text-anchor="middle">UAV-LiDAR</text><text x="116" y="52" font-size="7.2" fill="#a24c27" font-weight="700" text-anchor="middle">InSAR</text><text x="116" y="63" font-size="7.2" fill="#a24c27" font-weight="700" text-anchor="middle">雙軸傾斜儀</text></svg>`,
+    h:"關鍵邊坡監測未納入環評保護對策",
+    p:"本次環評書件中，亞泥僅將「無人機空拍」與「地動儀」列為地質安全對策；三方會談邊坡監測小組決議的 UAV-LiDAR、InSAR 與雙軸傾斜儀均未納入。礦業風險不會隨關礦消失，不應依環評法施行細則第 37 條停止監測，監測結果也應完整公開並確實轉譯給部落族人。",
+    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）",""]]},
+   {img:`<svg viewBox="0 0 160 80" role="img" aria-label="土地返還不應以簽訂續租租約為前提，並應回復可耕種狀態"><rect width="160" height="80" fill="#f7e8df"/><rect x="12" y="22" width="52" height="36" rx="6" fill="#fefefe" stroke="#d88a68" stroke-width="1.4"/><text x="38" y="38" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">返還</text><text x="38" y="50" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">原保地</text><line x1="68" y1="40" x2="92" y2="40" stroke="#a24c27" stroke-width="2"/><path d="M76 34L84 46M84 34L76 46" stroke="#a24c27" stroke-width="2.2"/><rect x="96" y="22" width="52" height="36" rx="6" fill="#a24c27"/><text x="122" y="38" font-size="7.5" font-weight="700" fill="#fefefe" text-anchor="middle">拒絕綁定</text><text x="122" y="50" font-size="7.5" font-weight="700" fill="#fefefe" text-anchor="middle">續租合約</text><text x="80" y="72" font-size="7" fill="#5c2713" text-anchor="middle">關礦前 4 年協商轉型與再利用</text></svg>`,
+    h:"土地返還不能綁定續租，更要回復可耕作",
+    p:"2024 年原民會依「土地真相調查報告」擬訂「原住民保留地權利回復計畫」，卻要求族人先同意續租給亞泥才能領回權狀。我們主張返還不應以簽租約為前提，原本可耕種的土地須回復至可耕作狀態（非僅植生綠化），並於關礦前 4 年協商轉型計畫與提撥後續監測基金。",
+    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）",""]]}
+  ]
+ }],
  home:{id:"now",nav:"補辦進度",kicker:"修法之後",title:"有提出，不等於已完成",lede:"2023 年《礦業法》修正後，位在原住民族土地上、過去沒有辦理諮商同意的既有礦場，都要補辦。",items:[
   {img:`<svg viewBox="0 0 160 80" role="img" aria-label="64 座應補辦的礦場中，24 座尚未完成"><rect width="160" height="80" fill="#f7e8df"/><text x="146" y="25" font-size="11" font-weight="700" fill="#a24c27" text-anchor="end">未完成 <tspan font-size="14">24</tspan></text><rect class="blink" x="92" y="33" width="54" height="14" rx="4" fill="#a24c27"/><rect x="14" y="33" width="82.5" height="14" rx="4" fill="#d88a68"/><rect x="92" y="33" width="4.5" height="14" fill="#d88a68"/><text x="80" y="66" font-size="10" fill="#5c2713" text-anchor="middle">應補辦 64 礦</text></svg>`,h:"64 礦應補辦，24 礦未完成",p:"這 24 礦都已提出申請，卻還沒走完程序。我們要求公開每一案走到哪一步、涉及哪些部落、為什麼還沒完成。",s:[["蠻野與經濟部地質調查及礦業管理中心會議（2026/9/3）"]]},
   {img:`<svg viewBox="0 0 160 80" role="img" aria-label="部落會議圍坐討論，礦場說明攤開在桌上"><rect width="160" height="80" fill="#f7e8df"/><path d="M0 80V54L28 30L52 46L70 34L96 52L126 28L160 50V80Z" fill="#d88a68"/><path d="M96 52L126 28L138 36L118 58Z" fill="#a24c27"/><ellipse cx="62" cy="64" rx="34" ry="8" fill="#fefefe" stroke="#a24c27" stroke-width="1.4"/><g fill="#a24c27"><circle cx="30" cy="52" r="6"/><circle cx="50" cy="48" r="6"/><circle cx="74" cy="48" r="6"/><circle cx="94" cy="52" r="6"/></g></svg>`,h:"部落要能真正知情",p:"礦場在哪、範圍多大、開採到哪裡，部落要先拿到看得懂的資訊，有時間討論，才能作成決定。",s:[["礦業法修法應落實原民保障","https://wildatheart.org.tw/posts/1922"]]},
   {img:`<svg viewBox="0 0 160 80" role="img" aria-label="礦場持續開挖，部落可以再次要求說明"><rect width="160" height="80" fill="#f7e8df"/><path d="M0 80V40L40 18L80 34L120 14L160 32V80Z" fill="#d88a68"/><path d="M60 80V52H68V44H76V36H90V80Z" fill="#a24c27"/><g fill="#fefefe" stroke="#a24c27" stroke-width="1.3"><path d="M106 22H146V40H124L118 47V40H106Z"/></g><text x="126" y="35" font-size="12" font-weight="700" fill="#a24c27" text-anchor="middle">?</text></svg>`,h:"同意不是一次就永久",p:"部落當年的同意，是依當時的資訊作成。礦場持續開發、出現新狀況時，部落應可要求業者說明、重新檢視。",s:[["蠻野與經濟部地質調查及礦業管理中心會議（2026/9/3）"]]}
  ]},
  stages:["還我土地","推動修法","修法三讀","監督補辦"],stage:3,
- askTitle:"礦業改革不能停在修法",
+ askTitle:"礦業改革不能停在修法，亞泥補辦環評應成指標",
  asks:[
   "礦業權「設定」與「展限」都是新的開發階段，應依《原住民族基本法》第 21 條辦理諮商同意，不只限於用地核定。",
-  "原民諮商應定期舉辦，落實部落的參與及利益共享。",
-  "強化資訊公開：說明會提升為聽證會，民眾意見應具體回覆。",
-  "礦業權展限期間上限應由 20 年縮短。"
+  "原民諮商應定期舉辦，落實部落的參與及利益共享；強化資訊公開，說明會提升為聽證會並具體回覆意見。",
+  "礦業權展限期間上限應由 20 年縮短。",
+  "亞泥補辦環評應納入採礦期間與關礦後的環境保護對策（含地下水脈、地表沖刷、水污染防治），並將三方會談邊坡監測（UAV-LiDAR、InSAR、雙軸傾斜儀）與土地返還承諾列為環評管制事項，關礦後不得逕依施行細則第 37 條停止監測，並設立環評監督小組。",
+  "依《礦業法》第 65 條落實環境部與地礦中心聯合稽查，完整公開並轉譯監測成果給礦下族人，明確交代關礦後的水土保持義務與地質安全主責單位。",
+  "土地返還不應以簽訂續租租約為前提；若族人不願出租應調整規劃排除相關土地，原可耕種土地應回復至可耕作狀態，並於關礦前 4 年共同協商礦場轉型與土地再利用計畫、提撥後續監測與轉型基金。"
  ],
  askSrc:[["礦業法修法應落實原民保障","1922"],["政府應完成包含民間訴求的礦業法修法及礦業改革","1921"]],
  tl:[
-  {d:"1973",k:"背景",t:"亞洲水泥到花蓮設廠",p:"協調會後，秀林鄉公所將大批原住民保留地轉租亞泥，塗銷 212 筆原住民耕作權。",pr:"847",prl:"見文章"},
-  {d:"1994",k:"背景",big:1,t:"「反亞泥‧還我土地」運動",p:"太魯閣族女性伊貢‧希凡（田春綢）與丈夫丸山忠夫發現可疑的拋棄同意文書，組織族人成立自救會。",pr:"847",prl:"見文章"},
+  {d:"1957",k:"背景",t:"華東工業取得新城山礦場礦權"},
+  {d:"1973",k:"背景",t:"亞洲水泥到花蓮設廠",p:"亞泥取得原屬華東工業之礦權，向秀林鄉公所承租原住民保留地，過程涉欺騙族人、未經同意塗銷 212 筆耕作權。",pr:"847",prl:"見文章"},
+  {d:"1974",k:"背景",t:"亞泥新城山礦場正式開始開採",p:"開採時《環境影響評估法》尚未立法。"},
+  {d:"1977",k:"背景",t:"經濟部礦業局首次展延新城山礦權 20 年（至 1997 年到期）"},
+  {d:"1994",k:"背景",big:1,t:"《環評法》立法與「反亞泥‧還我土地」運動",p:"《環境影響評估法》立法但既有礦場無須經環評審查；同年太魯閣族女性伊貢‧希凡（田春綢）與丈夫丸山忠夫發現可疑的拋棄同意文書，組織族人成立自救會。",pr:"847",prl:"見文章"},
+  {d:"1997",k:"背景",t:"經濟部礦業局再次展延新城山礦權 20 年（至 2017 年到期）"},
   {d:"2004",k:"法律行動",t:"協助族人辦理土地所有權移轉登記",p:"蠻野與博仲法律事務所協助族人，同時研擬修改《礦業法》第 47 條「先行使用土地」規定。",pr:"1987",prl:"見文章"},
   {d:"2012/10/19",k:"開庭・判決",big:1,t:"原民會訴願決定：國家應協助族人取得土地所有權",pr:"847",prl:"見文章"},
   {d:"2013/10/03",k:"開庭・判決",t:"台北高等行政法院一審：亞泥沒有起訴資格，駁回",pr:"847",prl:"見文章"},
   {d:"2014/12",k:"開庭・判決",big:1,t:"終於還我土地：兩名第一代地主取得土地所有權",p:"2014 年 3 月最高行政法院判決原民會與族人勝訴確定；同年 12 月花蓮縣政府完成移轉登記。",pr:"1987",prl:"見文章"},
-  {d:"2017/03",k:"背景",big:1,t:"經濟部火速通過亞泥新城山礦權展限 20 年",p:"立法院經濟委員會才要求暫停礦權展限，經濟部已在修法前放行。",pr:"1987",prl:"見文章"},
+  {d:"2017/03",k:"背景",big:1,t:"經濟部火速通過亞泥新城山礦權展限 20 年（至 2037 年）",p:"立法院提出《礦業法》修法並要求暫停展限，礦務局仍在草案送出前放行。",pr:"1987",prl:"見文章"},
   {d:"2017/12/07",k:"新聞稿・聲明",t:"聯合聲明：政院假改革，真護航，政院版礦業法四大皆空",pr:"1395"},
+  {d:"2018",k:"會議",big:1,t:"總統府原轉會主導三場「三方會談」（3/25、7/21、12/25）",p:"政府、部落與亞泥會談決議啟動「土地流失真相調查」及「居住安全地質調查」。"},
+  {d:"2019",k:"法律行動",t:"自救會與地球公民基金會提起行政訴訟",p:"針對展限前未踐行《原基法》第 21 條諮商同意權，訴請撤銷礦業權展限處分。"},
   {d:"2019/09/11",k:"記者會",t:"「礦業法」非修不可 立法院這會期應列為最優先法案",pr:"1653"},
-  {d:"2021/09",k:"開庭・判決",big:1,t:"最高行政法院判決族人勝訴確定：展限前未辦諮商同意，違法",pr:"1987",prl:"見文章"},
-  {d:"2022/02/12",k:"背景",t:"玻士岸部落會議表決亞泥續採 183 公頃保留地",p:"294 票同意、45 票反對。部分族人質疑程序瑕疵，提起訴訟。",pr:"https://news.ltn.com.tw/news/society/breakingnews/5636098",prl:"自由時報"},
+  {d:"2021/09",k:"開庭・判決",big:1,t:"最高行政法院判決亞泥敗訴確定：展限前未辦諮商同意，違法",p:"判決應撤銷採礦執照，但依當時《礦業法》規定該礦場仍可繼續經營。",pr:"1987",prl:"見文章"},
+  {d:"2022/02/12",k:"背景",t:"玻士岸部落會議表決亞泥續採 183 公頃保留地",p:"294 票同意、45 票不同意。部分族人質疑程序瑕疵，提起訴訟。",pr:"https://news.ltn.com.tw/news/society/breakingnews/5636098",prl:"自由時報"},
+  {d:"2022",k:"報告",t:"行政院核定「亞泥新城山礦場租用原住民族土地真相調查報告」",p:"認定土地租用過程有瑕疵、忽略傳統慣習，應回復原住民保留地權利。"},
   {d:"2022/12/12",k:"新聞稿・聲明",t:"政府應完成包含民間訴求的礦業法修法及礦業改革",pr:"1921",prl:"簡報"},
   {d:"2022/12/14",k:"新聞稿・聲明",t:"投書｜礦業法修法應落實原民保障",pr:"1922"},
-  {d:"2023/05/26",k:"修法",big:1,t:"《礦業法》三讀：刪除霸王條款，既有礦場補辦原民諮商同意",p:"新礦業用地核定前要辦諮商同意；既有礦業用地未曾辦理者，應於施行後 1 年內補辦。",pr:"https://www.cna.com.tw/news/aipl/202305265007.aspx",prl:"中央社"},
+  {d:"2023/05/26",k:"修法",big:1,t:"《礦業法》三讀：刪除霸王條款，既有礦場須補辦環評與諮商同意",p:"新礦業用地核定前須辦諮商同意，既有礦場須於 3 年內補辦環評；依附帶決議，修法前申請之展限期間不得逾 5 年（2029 年到期）。",pr:"https://www.cna.com.tw/news/aipl/202305265007.aspx",prl:"中央社"},
+  {d:"2023",k:"報告",t:"「新城山礦場細部地質調查暨環境地質安全評估報告」出爐",p:"揭露已採礦完畢邊坡的地質情況，並擬定長期監測計畫與因應措施。"},
+  {d:"2024",k:"背景",t:"原民會擬訂「原住民保留地權利回復計畫」",p:"依真相調查報告辦理權利回復，卻要求族人先同意續租給亞泥採礦才能取回權狀，引發不滿。"},
   {d:"2024/07/03",k:"背景",t:"經濟部核准亞泥礦業權展延",p:"部分族人已提起訴願，處理中。",pr:"https://news.ltn.com.tw/news/society/breakingnews/5636098",prl:"自由時報"},
   {d:"2025/04/16",k:"新聞稿・聲明",t:"「諮商取得原住民族部落同意參與辦法」修正草案預告",p:"亞泥案的諮商同意是推動修法的爭議案件之一。",pr:"2458"},
+  {d:"2025/06",k:"事件",t:"亞泥爆破飛石落入礦下玻士岸部落民宅",p:"引發長期居住在礦下的族人安全與身心恐懼，凸顯安全預警與監測資訊公開轉譯的迫切性。"},
   {d:"2026/01/03",k:"會議",t:"喬朗礦權說明會（克尼布部落會議）"},
-  {d:"2026/02/03",k:"審查",t:"亞洲水泥補辦環境影響說明書"},
+  {d:"2026/02/03",k:"審查",t:"亞泥新城山礦場啟動環評程序，召開地方說明會"},
   {d:"2026/02/04",k:"會議",t:"合盛礦業展延說明會"},
   {d:"2026/04/15",k:"開庭・判決",t:"亞泥案（玻士岸部落會議有效性）準備程序"},
   {d:"2026/04/28",k:"審查",t:"大發石礦補辦環評說明會（德卡倫部落）"},
@@ -389,9 +428,11 @@ PJ.push({
   {d:"2026/07/03",k:"會議",t:"115 年礦業法修法成果座談會"},
   {d:"2026/09/03",k:"會議",big:1,t:"與地礦中心、原民會開會：礦場展延諮商同意爭議",p:"地礦中心說明 64 礦應補辦，40 礦完成、24 礦辦理中。我們要求公開逐案進度，並釐清部落在礦場持續開發期間如何要求重新說明。"},
   {d:"2026/09/22",k:"會議",t:"華隆大理石礦場說明會（克尼布部落會議）"},
-  {d:"2026/10/30",k:"開庭・判決",t:"亞泥案部落會議決議訴訟宣判：北高行駁回",p:"法院認為部落會議決議屬事實行為，應在經濟部展限處分的爭訟中一併審查諮商同意程序。",pr:"https://news.ltn.com.tw/news/society/breakingnews/5636098",prl:"自由時報",inIssue:false}
+  {d:"2026/10/30",k:"開庭・判決",t:"亞泥案部落會議決議訴訟宣判：北高行駁回",p:"法院認為部落會議決議屬事實行為，應在經濟部展限處分的爭訟中一併審查諮商同意程序。",pr:"https://news.ltn.com.tw/news/society/breakingnews/5636098",prl:"自由時報",inIssue:false},
+  {d:"2026/12/22",k:"記者會",big:1,t:"「採礦 50 年，亞泥首次環評」環評前記者會（09:30–10:00）",p:"蠻野與地球公民基金會、反亞泥還我土地自救會共同提出呼籲：將三方會談邊坡監測（UAV-LiDAR、InSAR、雙軸傾斜儀）與土地返還承諾納入環評管制，並拒絕以續租作為土地返還前提。",inIssue:false},
+  {d:"2026/12/22",k:"審查",big:1,t:"亞泥新城山礦場補辦環評第一次審查會（10:00–12:00）",p:"2023 年《礦業法》修法後大型礦場補辦環評首案，開採超過 50 年來首次公開環境衝擊與保護對策，接受環評委員審查與公民監督。",inIssue:false}
  ],
- extraSrc:"中央社、自由時報報導",
+ extraSrc:"中央社、自由時報報導，以及 2026.12.22「採礦 50 年，亞泥首次環評」聯合新聞稿與亞泥新城山礦場開發大事記",
  cta:"一起盯住還沒問過部落的礦場"
 });
 PJ.push({
@@ -648,8 +689,140 @@ PJ.push({
   "限制環評展延次數與期限；會議公告後原則上不得再展延，並公開展延理由。"
  ],
  askSrc:[["06.05 新聞稿","2585"],["06.10 聲明","2589"]],
+ blocks:[
+  {id:"shimen",nav:"石門尖鹿里",kicker:"石門區",title:"被風機包圍的尖鹿里",lede:"石門區在全台最北端，人口不到一萬人，是台灣第一座核電廠的所在地，也是本島第一座陸域風機的設置地點。",items:[
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="時間軸：2003 年台電在尖鹿里設置本島第一座陸域風機，共 6 座約 4MW，當年不需環評；2015 年蘇迪勒颱風毀損其中 2 座；2026 年 5 月 6 日，台電石門風力發電更新計畫通過環評初審；5 月 27 日，台泥石門綠能風機召開第三次初審。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <line x1="30" y1="62" x2="30" y2="162" stroke="#e5dab6" stroke-width="3"/>
+  <g fill="#79641d"><circle cx="30" cy="30" r="7"/></g><g fill="#a24c27"><circle cx="30" cy="70" r="7"/><circle cx="30" cy="110" r="7"/><circle cx="30" cy="150" r="7"/></g>
+  <line x1="30" y1="37" x2="30" y2="63" stroke="#e5dab6" stroke-width="3"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700">
+    <g font-size="12.5" fill="#572e10"><text x="46" y="35">2003</text><text x="46" y="75">2015</text><text x="46" y="115">2026.05.06</text><text x="46" y="155">2026.05.27</text></g>
+    <g font-size="11" fill="#79641d"><text x="124" y="35">本島第一座陸域風機 6 座</text></g>
+    <g font-size="11" fill="#a24c27"><text x="124" y="75">蘇迪勒颱風毀損 2 座</text><text x="124" y="115">台電更新案過環評初審</text><text x="124" y="155">台泥風機案第三次初審</text></g>
+    <text x="124" y="50" font-size="10" fill="#8a7a6a">當年不需環評、不需地方同意</text>
+  </g>
+</svg>`,h:"風機在這裡二十多年",p:"2003 年，台電在石門區尖鹿里設置本島第一座陸域風機，共 6 座約 4MW。當年風機不需環評，也不需取得地方同意。2015 年蘇迪勒颱風毀損其中 2 座，風機的安全性受到質疑。",s:[["05.26 文章","https://www.wildatheart.org.tw/posts/2579"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="示意圖：舊風機高約 70 公尺，新風機高約 200 公尺，將近三倍。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <g stroke="#c2a952" stroke-width="1" stroke-dasharray="3 3"><line x1="20" y1="114" x2="300" y2="114"/><line x1="20" y1="24" x2="300" y2="24"/></g>
+  <line x1="14" y1="164" x2="306" y2="164" stroke="#572e10" stroke-width="1.5"/>
+  <g stroke="#8a7a6a" stroke-width="3" stroke-linecap="round"><line x1="80" y1="164" x2="80" y2="128"/><path d="M80 128V110M80 128L95 136M80 128L65 136" stroke-width="2.5"/></g>
+  <g stroke="#79641d" stroke-width="4" stroke-linecap="round"><line x1="220" y1="164" x2="220" y2="64"/><path d="M220 64V24M220 64L255 84M220 64L185 84" stroke-width="3"/></g>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700" text-anchor="middle">
+    <text x="80" y="104" font-size="15" fill="#572e10">70 m</text><text x="80" y="178" font-size="11" fill="#572e10">舊風機</text>
+    <text x="268" y="44" font-size="17" fill="#a24c27">200 m</text><text x="220" y="178" font-size="11" fill="#572e10">新風機</text>
+    <text x="150" y="60" font-size="12" fill="#a24c27">將近 3 倍</text>
+  </g>
+</svg>`,h:"新風機更大更高",p:"台電「石門風力發電更新計畫」規劃新建 3 座風機，共約 15MW，高度從 70 公尺增加到約 200 公尺，將近原本的三倍。儘管地方反對，仍在 2026 年 5 月 6 日通過環評初審。新風機 500 公尺內有八戶住宅，居民受到的影響，不會因人數少而減輕。",s:[["05.26 文章","https://www.wildatheart.org.tw/posts/2579"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="地圖：台電新風機 3 座、台泥新風機 2 座，500 公尺範圍大多落在尖鹿里內；石門國小、石門國中位於尖鹿里西側，核一廠在東南。依台電、台泥環說書地圖重繪。">
+  <defs><clipPath id="owLand"><path d="M-19.2 79.4L15.0 82.1L25.4 78.8L46.7 79.7L49.9 77.6L56.3 77.3L54.2 74.5L53.9 71.3L58.5 69.6L62.8 69.5L64.6 55.6L61.6 49.2L67.6 48.2L72.4 42.6L77.4 37.2L83.2 35.4L88.4 34.2L93.9 32.4L116.6 28.0L120.2 28.9L138.0 26.2L146.6 27.7L213.2 69.6L214.7 73.7L219.3 77.0L228.5 81.5L243.2 83.1L248.8 81.5L256.0 81.2L272.7 86.8L279.3 85.5L281.1 89.2L290.9 94.7L297.8 94.6L299.4 99.0L309.2 104.2L319.6 111.2L337.9 123.9L337.9 332.0L-19.2 332.0Z"/></clipPath></defs>
+  <rect width="320" height="180" fill="#fefefe"/>
+  <g clip-path="url(#owLand)">
+    <rect width="320" height="180" fill="#f1ebd8"/>
+    <path d="M186.0 182L186.0 162.2L186.3 147.9L189.0 141.3L188.1 135.0L185.4 127.5L188.8 118.6L192.6 112.6L191.2 97.1L190.8 92.2L194.9 81.2L204.0 57.6L186.3 45.2L178.8 39.6L169.2 34.8L160.3 30.6L145.3 21.3L138.8 21.1L126.4 18.8L105.3 25.3L81.7 24.4L61.6 46.2L57.2 44.5L59.2 48.6L61.5 51.9L56.9 55.8L51.8 60.4L55.1 62.4L53.6 65.3L51.5 65.9L52.4 73.3L54.5 80.3L57.8 86.1L61.6 86.8L62.8 89.8L62.8 94.0L64.6 97.8L58.6 100.6L62.2 104.5L62.2 107.8L65.8 112.4L68.8 112.6L70.7 115.5L70.0 118.0L75.0 124.0L78.4 123.9L79.9 127.7L80.2 131.1L82.3 134.4L85.6 142.5L88.4 151.6L86.8 162.2L86.8 182Z" fill="#e5dab6" stroke="#c2a952" stroke-width="1.2" stroke-dasharray="4 3"/>
+  </g>
+  <path d="M-19.2 79.4L15.0 82.1L25.4 78.8L46.7 79.7L49.9 77.6L56.3 77.3L54.2 74.5L53.9 71.3L58.5 69.6L62.8 69.5L64.6 55.6L61.6 49.2L67.6 48.2L72.4 42.6L77.4 37.2L83.2 35.4L88.4 34.2L93.9 32.4L116.6 28.0L120.2 28.9L138.0 26.2L146.6 27.7L213.2 69.6L214.7 73.7L219.3 77.0L228.5 81.5L243.2 83.1L248.8 81.5L256.0 81.2L272.7 86.8L279.3 85.5L281.1 89.2L290.9 94.7L297.8 94.6L299.4 99.0L309.2 104.2L319.6 111.2L337.9 123.9" fill="none" stroke="#c2a952" stroke-width="1.5"/>
+  <g fill="#a24c27" fill-opacity=".1" stroke="#a24c27" stroke-width="1" stroke-dasharray="3 2"><circle cx="185.4" cy="76.1" r="38.4"/><circle cx="185.1" cy="99.0" r="38.4"/><circle cx="183.8" cy="114.3" r="38.4"/></g>
+  <g fill="#d88a68" fill-opacity=".12" stroke="#d88a68" stroke-width="1" stroke-dasharray="3 2"><circle cx="120.8" cy="61.0" r="38.4"/><circle cx="110.1" cy="79.1" r="38.4"/></g>
+  <g fill="#8a7a6a"><circle cx="169.2" cy="55.6" r="2"/><circle cx="183.6" cy="64.7" r="2"/><circle cx="179.4" cy="86.3" r="2"/></g>
+  <g fill="#a24c27" stroke="#fefefe" stroke-width="1.5"><circle cx="185.4" cy="76.1" r="4.5"/><circle cx="185.1" cy="99.0" r="4.5"/><circle cx="183.8" cy="114.3" r="4.5"/></g>
+  <g fill="#d88a68" stroke="#fefefe" stroke-width="1.5"><circle cx="120.8" cy="61.0" r="4.5"/><circle cx="110.1" cy="79.1" r="4.5"/></g>
+  <g fill="#572e10"><circle cx="61.5" cy="75.1" r="2.8"/><circle cx="38.3" cy="84.3" r="2.8"/><rect x="240.3" y="143.2" width="7" height="7"/></g>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700">
+    <g font-size="9" fill="#572e10" stroke="#fefefe" stroke-width="2.5" paint-order="stroke"><text x="57" y="68" text-anchor="end">石門國小</text><text x="34" y="96">石門國中</text><text x="252" y="150">核一廠</text></g>
+    <text x="120" y="142" font-size="12" fill="#79641d" text-anchor="middle">尖鹿里</text>
+    <g font-size="9">
+      <circle cx="240" cy="12" r="4" fill="#a24c27"/><text x="248" y="15" fill="#a24c27">台電新風機 3 座</text>
+      <circle cx="240" cy="26" r="4" fill="#d88a68"/><text x="248" y="29" fill="#a24c27">台泥新風機 2 座</text>
+      <circle cx="240" cy="40" r="4" fill="none" stroke="#a24c27" stroke-dasharray="2 1.5"/><text x="248" y="43" fill="#8a7a6a">風機 500 公尺範圍</text>
+      <circle cx="240" cy="54" r="2" fill="#8a7a6a"/><text x="248" y="57" fill="#8a7a6a">舊風機</text>
+    </g>
+    <text x="312" y="174" font-size="7" font-weight="400" fill="#8a7a6a" text-anchor="end">依台電、台泥環說書地圖重繪</text>
+    <g fill="#572e10"><rect x="10" y="168" width="38.4" height="3"/><text x="52" y="172" font-size="8.5">500 m</text></g>
+  </g>
+</svg>`,h:"5 座風機，圍著一個里",p:"台電更新案通過環評後，台泥主導的「石門綠能石門區風力發電開發計畫」也在審查中，共 2 座約 8.6MW。兩案合計，5 座近 200 公尺高的風機不是分散在石門全區，而是同時包圍人口不到 1,500 人的尖鹿里。",s:[["05.26 文章","https://www.wildatheart.org.tw/posts/2579"]]}
+  ]},
+  {id:"noise",nav:"噪音模擬",kicker:"噪音模擬",title:"環說書說「無影響」，與研究不符",items:[
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="台電與台泥的環境影響說明書都評定新風機的噪音屬於無影響或可忽略影響，台泥環說書寫噪音增量介於 0.0 到 0.2 分貝。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <rect x="14" y="16" width="292" height="62" rx="10" fill="#f8f6ed" stroke="#e5dab6"/>
+  <rect x="14" y="92" width="292" height="62" rx="10" fill="#f8f6ed" stroke="#e5dab6"/>
+  <g fill="#a24c27"><rect x="128" y="44" width="164" height="24" rx="12"/><rect x="128" y="120" width="164" height="24" rx="12"/></g>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700">
+    <g font-size="12.5" fill="#572e10"><text x="28" y="38">台電環說書</text><text x="28" y="114">台泥環說書</text></g>
+    <text x="28" y="62" font-size="11" fill="#79641d">低頻噪音模擬</text>
+    <text x="28" y="138" font-size="11" fill="#79641d">增量 0.0–0.2 dB(A)</text>
+    <g font-size="11.5" fill="#fefefe" text-anchor="middle"><text x="210" y="60">無影響或可忽略影響</text><text x="210" y="136">無影響或可忽略影響</text></g>
+    <text x="160" y="172" font-size="11" text-anchor="middle" fill="#572e10">噪音增量都不到 1 分貝</text>
+  </g>
+</svg>`,h:"開發單位：噪音增量不到一分貝",p:"台電與台泥都在環境影響說明書中評定新風機的噪音屬「無影響或可忽略影響」；台泥環說書寫噪音增量介於 0.0～0.2 dB(A)。",s:[["05.26 文章","https://www.wildatheart.org.tw/posts/2579"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="中研院環境變遷研究中心 2021 年的研究指出，風機低頻噪音會導致頭痛、耳鳴、睡眠障礙，並可能增加癲癇、心血管疾病的風險。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <path d="M22 90q12-30 24 0t24 0 24 0 24 0" fill="none" stroke="#c2a952" stroke-width="3"/>
+  <text x="70" y="128" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#79641d">低頻噪音</text>
+  <path d="M128 90h22" stroke="#79641d" stroke-width="2"/><path d="M148 85l7 5-7 5z" fill="#79641d"/>
+  <g fill="#f1ebd8" stroke="#a24c27"><rect x="166" y="22" width="66" height="28" rx="14"/><rect x="240" y="22" width="66" height="28" rx="14"/><rect x="166" y="60" width="140" height="28" rx="14"/></g>
+  <g fill="#fefefe" stroke="#a24c27" stroke-dasharray="4 3"><rect x="166" y="104" width="66" height="28" rx="14"/><rect x="240" y="104" width="66" height="28" rx="14"/></g>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700" text-anchor="middle">
+    <g font-size="11.5" fill="#a24c27"><text x="199" y="40">頭痛</text><text x="273" y="40">耳鳴</text><text x="236" y="78">睡眠障礙</text><text x="199" y="122">癲癇</text><text x="273" y="122">心血管</text></g>
+    <text x="236" y="150" font-size="10" fill="#8a7a6a">虛線：可能增加風險</text>
+    <text x="160" y="172" font-size="10.5" fill="#572e10">中研院環境變遷研究中心 2021 年研究</text>
+  </g>
+</svg>`,h:"研究：低頻噪音影響健康",p:"文章引述中研院環境變遷研究中心 2021 年的研究：風機的低頻噪音會導致頭痛、耳鳴、睡眠障礙等健康問題，並可能增加癲癇、心血管疾病的風險。",s:[["05.26 文章","https://www.wildatheart.org.tw/posts/2579"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="風機噪音的問題在於長時間的低頻噪音，不只是音量；套用模擬交通、工業區噪音的方法，無法反映實際情形。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <rect x="14" y="20" width="136" height="120" rx="10" fill="#f8f6ed" stroke="#e5dab6"/>
+  <rect x="170" y="20" width="136" height="120" rx="10" fill="#79641d"/>
+  <g fill="#c2a952"><rect x="34" y="84" width="14" height="36"/><rect x="56" y="60" width="14" height="60"/><rect x="78" y="96" width="14" height="24"/><rect x="100" y="70" width="14" height="50"/></g>
+  <path d="M186 96q10-18 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#e5dab6" stroke-width="3"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700" text-anchor="middle">
+    <text x="82" y="44" font-size="12" fill="#572e10">現行模擬：看音量</text>
+    <text x="238" y="44" font-size="12" fill="#fefefe">風機問題：低頻、長時間</text>
+    <text x="82" y="134" font-size="10" fill="#8a7a6a">套用交通、工業區方法</text>
+    <text x="238" y="130" font-size="10.5" fill="#e5dab6">日夜持續</text>
+    <text x="160" y="166" font-size="12" fill="#a24c27">評估方式需要檢討</text>
+  </g>
+</svg>`,h:"評估方式本身有缺陷",p:"風機的問題在於長時間、持續的低頻噪音，而不只是音量。沿用模擬交通、工業區噪音的方法，過去訂定的噪音管制規範也不一定適合，模擬結果才會與研究不符。",s:[["05.26 文章","https://www.wildatheart.org.tw/posts/2579"]]}
+  ]},
+  {id:"power",nav:"發電給誰",kicker:"發電給誰",title:"發的電，遠超過在地需要",items:[
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="長條圖：台電新風機預估年發電 5,200 萬度，台泥新風機 2,260 萬度；石門區年用電 1,300 萬度，尖鹿里年用電 243 萬度。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <g fill="#79641d"><rect x="86" y="18" width="160" height="24" rx="4"/></g>
+  <g fill="#c2a952"><rect x="86" y="54" width="70" height="24" rx="4"/></g>
+  <g fill="#8a7a6a"><rect x="86" y="102" width="40" height="24" rx="4"/><rect x="86" y="138" width="7.5" height="24" rx="2"/></g>
+  <line x1="14" y1="90" x2="306" y2="90" stroke="#e5dab6" stroke-dasharray="4 3"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700">
+    <g font-size="11" fill="#572e10"><text x="14" y="35">台電新風機</text><text x="14" y="71">台泥新風機</text><text x="14" y="119">石門區用電</text><text x="14" y="155">尖鹿里用電</text></g>
+    <g font-size="12"><text x="254" y="35" fill="#79641d">5,200 萬度</text><text x="164" y="71" fill="#79641d">2,260 萬度</text><text x="134" y="119" fill="#572e10">1,300 萬度</text><text x="101" y="155" fill="#572e10">243 萬度</text></g>
+  </g>
+</svg>`,h:"一年發電量 vs. 一年用電量",p:"台電預估新風機年發電 5,200 萬度，台泥預估 2,260 萬度；尖鹿里年用電量只有 243 萬度，整個石門區也只有 1,300 萬度。風機總發電量遠超過在地需求，建設不是為了地方。",s:[["05.26 文章","https://www.wildatheart.org.tw/posts/2579"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="犧牲區示意：環境破壞集中由弱勢地區的少數人承擔，開發的利益則流向外部。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <ellipse cx="96" cy="100" rx="78" ry="54" fill="#f1ebd8" stroke="#a24c27" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g stroke="#79641d" stroke-width="3" stroke-linecap="round"><path d="M70 130V82M70 82V62M70 82L86 92M70 82L54 92"/><path d="M122 130V90M122 90V72M122 90L136 98M122 90L108 98"/></g>
+  <path d="M184 100H262" stroke="#79641d" stroke-width="3"/><path d="M260 92l12 8-12 8z" fill="#79641d"/>
+  <path d="M222 74l-8 14h8l-6 12 14-17h-8l6-9z" fill="#a24c27"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700" text-anchor="middle">
+    <text x="96" y="36" font-size="13" fill="#a24c27">犧牲區 sacrifice zone</text>
+    <text x="96" y="148" font-size="10.5" fill="#572e10">少數人承擔環境破壞</text>
+    <text x="290" y="96" font-size="11" fill="#572e10">利益</text><text x="290" y="112" font-size="11" fill="#572e10">外流</text>
+    <text x="228" y="134" font-size="10.5" fill="#79641d">沒有補償</text>
+  </g>
+</svg>`,h:"能源換了，開發方式沒換",p:"「犧牲區」指造成環境破壞的開發，在權力主宰下設在弱勢地區，讓少數人承受破壞，利益卻流向外部。選址不當、沒有總量管制的再生能源，也會造成新的犧牲區：我們改變了能源，卻沒有改變以犧牲為前提的開發方式。",s:[["05.26 文章","https://www.wildatheart.org.tw/posts/2579"]]}
+  ]},
+  {id:"shimen-deck",nav:"懶人包",kicker:"懶人包",deckRatio:"1/1",title:"是發展？還是犧牲？——被風機包圍的石門區",lede:"地圖資料來源：台電、台泥環說書。封面圖片來源：北海岸及觀音山國家風景區管理處。",deck:[
+   ["onshore-wind/1.jpg","是發展？還是犧牲？被迫接受陸域風機 20 多年，面對更多風機的石門區。05.06 台電石門更新風機環評通過，05.27 台泥石門綠能風機環評三審。"],
+   ["onshore-wind/2.jpg","石門區與風機的歷史。石門區尖鹿里地圖，標示市鎮中心、石門國小、石門國中、核一廠、台電舊風機（每座 0.66MW）、2015 年已毀壞的風機，以及風機 500 公尺範圍。"],
+   ["onshore-wind/3.jpg","風機更新、新建案加重威脅。石門區尖鹿里地圖，標示台電新風機 3 座共 15MW、台泥新風機 2 座共 8.6MW，以及風機 500 公尺範圍；台電將保留一台舊風機做紀念用，不拆除。"],
+   ["onshore-wind/4.jpg","台電與台泥環說書都評定風機噪音屬「無影響或可忽略影響」。與科學和事實悖離的噪音模擬。"],
+   ["onshore-wind/5.jpg","承擔環境問題的犧牲區（sacrifice zone）。國家「發展」下，地方的犧牲。"],
+   ["onshore-wind/6.jpg","台電新風機預估年發電 5,200 萬度、台泥 2,260 萬度；石門區年用電 1,300 萬度、尖鹿里 243 萬度。"]
+  ]}
+ ],
  tl:[
   {d:"2003",k:"背景",t:"台電在石門區尖鹿里設置本島第一座陸域風機",p:"當年風機不需環評，也不需取得地方同意。",pr:"2579",prl:"見文章"},
+  {d:"2015",k:"背景",t:"蘇迪勒颱風毀損石門 2 座風機",p:"台電 2003 年設置的 6 座風機中，有 2 座毀損，風機安全性受到質疑。",pr:"2579",prl:"見文章"},
   {d:"2026/05/06",k:"審查",t:"台電「石門風力發電更新計畫」通過環評初審",p:"新設三座風機，高度從 70 公尺增加到約 200 公尺。",pr:"2579",prl:"見文章"},
   {d:"2026/05/26",k:"新聞稿・聲明",t:"是發展？還是犧牲？——被風機包圍的石門區",p:"台泥「石門綠能」風機案 05.27 第三次初審前發表。尖鹿里不到 1,500 人，將被 5 座近 200 公尺的風機包圍。",pr:"2579"},
   {d:"2026/06/04",k:"新聞稿・聲明",t:"先有安全，再談能源——台電風機第三度起火，應儘速檢討災害處理機制",pr:"2584"},
@@ -848,20 +1021,214 @@ PJ.push({
  askTitle:"我們呼籲環境部及台電",
  asks:[
   "放棄上訴，直接進入二階環評。",
-  "燃氣二期裝置容量降到 2,600MW。",
-  "燃煤備用機組訂出啟動標準，燃煤與燃氣機組都要有落日計畫。",
-  "甲烷逸漏要納入溫室氣體評估。",
-  "依最新空品標準，評估營運期間的空污。"
+  "考量地方環境承載力，燃氣二期裝置容量降到 2,600MW。",
+  "參考燃氣一期環評承諾，訂出燃煤備用機組的啟動標準，燃煤與燃氣機組都要有落日計畫。",
+  "甲烷逸漏納入溫室氣體評估，建立 MRV（監測、報告與查證）及 LDAR（洩漏偵測與修復）機制。",
+  "評估全廠火力機組採用 CCUS（碳捕捉、利用與封存）的可行性，並適時採用。",
+  "依法評估營運期間的空污，適用最新空品標準，提出環境保護對策。"
  ],
  askSrc:[["10.08 新聞稿","2626"]],
+ extraSrc:"環境權保障基金會案件說明、公民行動影音紀錄資料庫 2025.07.11 新聞稿",
+ threatsKicker:"環評的問題",
+ threatsTitle:"全球最大火力發電廠，環評出了哪些問題？",
+ threatsFig:`<svg viewBox="0 0 720 250" role="img" aria-label="長條圖：中火現有燃油加燃煤裝置容量 5,780MW；台電燃氣計畫一期 2,600MW、二期 5,500MW，合計 8,100MW，光燃氣就足以成為全球最大火力發電廠；燃氣完成後仍有 6 座燃煤機組留作備用。">
+  <rect width="720" height="250" fill="#fefefe"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif">
+    <text x="20" y="30" font-size="14" font-weight="700" fill="#572e10">中火現有燃油＋燃煤</text>
+    <rect x="20" y="40" width="371" height="40" rx="6" fill="#8a7a6a"/>
+    <text x="404" y="67" font-size="18" font-weight="700" fill="#572e10">5,780 MW</text>
+    <text x="20" y="118" font-size="14" font-weight="700" fill="#572e10">台電燃氣計畫</text>
+    <rect x="20" y="128" width="167" height="40" rx="6" fill="#c2a952"/>
+    <rect x="189" y="128" width="353" height="40" rx="6" fill="#79641d"/>
+    <g text-anchor="middle" font-size="13" font-weight="700"><text x="103" y="153" fill="#572e10">一期 2,600</text><text x="365" y="153" fill="#fefefe">二期 5,500</text></g>
+    <text x="554" y="152" font-size="18" font-weight="700" fill="#a24c27">8,100 MW</text>
+    <text x="554" y="172" font-size="12" font-weight="700" fill="#a24c27">全球最大火力發電廠</text>
+    <text x="20" y="222" font-size="13" font-weight="700" fill="#572e10">完工後仍留作備用的燃煤機組</text>
+    <g fill="#8a7a6a"><path d="M214 228v-24l6-6h8v30z"/><path d="M240 228v-24l6-6h8v30z"/><path d="M266 228v-24l6-6h8v30z"/><path d="M292 228v-24l6-6h8v30z"/><path d="M318 228v-24l6-6h8v30z"/><path d="M344 228v-24l6-6h8v30z"/></g>
+    <text x="366" y="223" font-size="15" font-weight="700" fill="#572e10">× 6 座</text>
+  </g>
+</svg>`,
+ threatsFigCap:"資料來源：蠻野 2026.10.08 新聞稿、環境權保障基金會案件說明。長條依裝置容量等比例繪製。",
+ threats:[
+  ["只走最快速的審查","全球最大的火力發電廠，卻被認定對環境無重大影響之虞，只開一次專案小組、一次環評大會，沒有表決也沒有共識決就通過。"],
+  ["空污：標準用錯、營運期沒評","台電提供較寬鬆的舊空品標準；施工期間超標卻沒進二階環評；營運期間的空污也沒有依法評估。"],
+  ["溫室氣體：可以排到 2050 年後","完工後排放仍有 21,160Kt，只比 2022 年少約 2 成；6 座燃氣與 6 座備用燃煤機組都沒有落日計畫。"],
+  ["甲烷逸漏：完全沒評估","化石氣主要成分是甲烷，運輸、裝卸、儲存都會逸漏，增加溫室氣體，也可能造成爆炸、火災。"]
+ ],
+ blocks:[
+  {after:"threats",id:"review",nav:"審查程序",kicker:"審查程序",title:"一期審得嚴，二期草草通過",lede:"同一座電廠的兩期燃氣計畫，審查密度差很多。",items:[
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="燃氣一期一階環評至少開了 4 次專案小組、1 次環評大會，並為燃煤備用機組訂出嚴格的啟動條件；燃氣二期只開 1 次專案小組、1 次環評大會，沒有任何啟動條件。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <line x1="160" y1="12" x2="160" y2="136" stroke="#e5dab6" stroke-width="2"/>
+  <g fill="#c2a952"><rect x="22" y="38" width="26" height="26" rx="4"/><rect x="54" y="38" width="26" height="26" rx="4"/><rect x="86" y="38" width="26" height="26" rx="4"/><rect x="118" y="38" width="26" height="26" rx="4"/><rect x="227" y="38" width="26" height="26" rx="4"/></g>
+  <g fill="#79641d"><rect x="60" y="88" width="40" height="26" rx="4"/><rect x="220" y="88" width="40" height="26" rx="4"/></g>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle">
+    <text x="80" y="26" font-size="13" font-weight="700" fill="#572e10">燃氣一期</text><text x="240" y="26" font-size="13" font-weight="700" fill="#572e10">燃氣二期</text>
+    <g font-size="11" fill="#572e10"><text x="80" y="80">專案小組 ≥4 次</text><text x="240" y="80">專案小組 1 次</text><text x="80" y="130">環評大會 1 次</text><text x="240" y="130">環評大會 1 次</text></g>
+    <rect x="14" y="144" width="132" height="26" rx="13" fill="#79641d"/><text x="80" y="161" font-size="11" font-weight="700" fill="#fefefe">備用燃煤：嚴格啟動條件</text>
+    <rect x="174" y="144" width="132" height="26" rx="13" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="240" y="161" font-size="11" font-weight="700" fill="#a24c27">備用燃煤：沒有啟動條件</text>
+  </g>
+</svg>`,h:"會議次數差很多",p:"燃氣一期在一階環評至少開了 4 次專案小組、1 次環評大會，並為燃煤備用機組訂出嚴格的啟動條件；燃氣二期只開 1 次專案小組、1 次環評大會，沒有任何啟動條件。",s:[["環境權保障基金會案件說明","https://erf.org.tw/legal-action/%E5%8F%B0%E4%B8%AD%E9%9B%BB%E5%BB%A0%E7%AC%AC%E4%BA%8C%E6%9C%9F%E6%96%B0%E5%BB%BA%E7%87%83%E6%B0%A3%E6%A9%9F%E7%B5%84/"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="環評大會沒有舉手投票，也沒有共識決，主席就逕行宣布通過。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <path d="M160 44V56H80V66M160 56H240V66M80 106V120H240V106M160 120V132" fill="none" stroke="#c2a952" stroke-width="2"/>
+  <path d="M154 130l6 8 6-8z" fill="#a24c27"/>
+  <rect x="100" y="14" width="120" height="30" rx="8" fill="#f1ebd8" stroke="#c2a952"/>
+  <rect x="20" y="66" width="120" height="40" rx="8" fill="#fefefe" stroke="#e5dab6" stroke-width="2"/>
+  <rect x="180" y="66" width="120" height="40" rx="8" fill="#fefefe" stroke="#e5dab6" stroke-width="2"/>
+  <rect x="70" y="142" width="180" height="30" rx="8" fill="#a24c27"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle" font-weight="700">
+    <text x="160" y="34" font-size="13" fill="#572e10">環評大會</text>
+    <text x="80" y="84" font-size="12.5" fill="#572e10">舉手投票</text><text x="80" y="100" font-size="11" fill="#a24c27">✕ 沒有</text>
+    <text x="240" y="84" font-size="12.5" fill="#572e10">共識決</text><text x="240" y="100" font-size="11" fill="#a24c27">✕ 沒有</text>
+    <text x="160" y="162" font-size="13" fill="#fefefe">主席逕行宣布通過</text>
+  </g>
+</svg>`,h:"沒有表決，主席就宣布通過",p:"環評大會沒有舉手投票，也沒有詢問有無異議的共識決程序，主席就逕自宣布通過環評審查。",s:[["10.08 新聞稿","https://www.wildatheart.org.tw/posts/2626"],["環境權保障基金會案件說明","https://erf.org.tw/legal-action/%E5%8F%B0%E4%B8%AD%E9%9B%BB%E5%BB%A0%E7%AC%AC%E4%BA%8C%E6%9C%9F%E6%96%B0%E5%BB%BA%E7%87%83%E6%B0%A3%E6%A9%9F%E7%B5%84/"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="化石氣儲槽安全、燃煤減量規劃、空污及溫室氣體減量等事項，只要求會後補件納入定稿，沒有再開會實質討論。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <g fill="#f1ebd8" stroke="#c2a952"><rect x="14" y="18" width="130" height="40" rx="6"/><rect x="14" y="66" width="130" height="40" rx="6"/><rect x="14" y="114" width="130" height="40" rx="6"/></g>
+  <path d="M146 38L196 82M146 86H196M146 134L196 92" fill="none" stroke="#c2a952" stroke-width="2"/>
+  <rect x="198" y="58" width="108" height="56" rx="8" fill="#79641d"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle" font-weight="700">
+    <g font-size="11.5" fill="#572e10"><text x="79" y="42">化石氣儲槽安全</text><text x="79" y="90">燃煤減量規劃</text><text x="79" y="138">空污・溫室氣體減量</text></g>
+    <text x="252" y="83" font-size="13" fill="#fefefe">會後補件</text><text x="252" y="102" font-size="11" fill="#f1ebd8">納入定稿</text>
+    <text x="252" y="142" font-size="11.5" fill="#a24c27">沒有再開會討論</text>
+  </g>
+</svg>`,h:"重要事項，留到會後補件",p:"化石氣儲槽安全、燃煤減量、空污及溫室氣體減量等重要事項，只要求台電補充納入定稿，沒有再就補正資料開會實質討論；參照最高行政法院 102 年度判字第 120 號判決，程序有瑕疵。",s:[["公民行動影音紀錄資料庫","https://www.civilmedia.tw/archives/133950"],["環境權保障基金會案件說明","https://erf.org.tw/legal-action/%E5%8F%B0%E4%B8%AD%E9%9B%BB%E5%BB%A0%E7%AC%AC%E4%BA%8C%E6%9C%9F%E6%96%B0%E5%BB%BA%E7%87%83%E6%B0%A3%E6%A9%9F%E7%B5%84/"]]}
+  ]},
+  {after:"threats",id:"air",nav:"空污",kicker:"空氣污染",title:"空污評估，標準用錯、期間漏評",items:[
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="2024 年 9 月 30 日《空氣品質標準》修正為較嚴的新標準；10 月 30 日環評大會審議時，台電提供的仍是較寬鬆的舊標準。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <line x1="24" y1="84" x2="296" y2="84" stroke="#c2a952" stroke-width="3"/>
+  <circle cx="80" cy="84" r="8" fill="#79641d"/><circle cx="240" cy="84" r="8" fill="#a24c27"/>
+  <rect x="20" y="104" width="120" height="34" rx="8" fill="#79641d"/>
+  <rect x="180" y="104" width="120" height="34" rx="8" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle" font-weight="700">
+    <text x="80" y="36" font-size="12.5" fill="#572e10">2024.09.30</text><text x="80" y="58" font-size="12" fill="#79641d">空品標準修正</text>
+    <text x="240" y="36" font-size="12.5" fill="#572e10">2024.10.30</text><text x="240" y="58" font-size="12" fill="#a24c27">環評大會</text>
+    <text x="80" y="126" font-size="12" fill="#fefefe">新標準（較嚴）</text>
+    <text x="240" y="126" font-size="12" fill="#a24c27">仍用舊標準</text>
+    <text x="160" y="166" font-size="11.5" fill="#572e10">台電提供較寬鬆的舊標準送審</text>
+  </g>
+</svg>`,h:"標準修正了，送審仍用舊的",p:"《空氣品質標準》在 2024 年 9 月 30 日修正，10 月 30 日環評大會審議時，台電提供的仍是較寬鬆的舊標準，適用法規錯誤。",s:[["公民行動影音紀錄資料庫","https://www.civilmedia.tw/archives/133950"],["10.08 新聞稿","https://www.wildatheart.org.tw/posts/2626"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="施工期間無論用舊標準或新標準都超標，卻沒有進入二階環評；營運期間的空污則沒有依法評估。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <rect x="14" y="14" width="140" height="26" rx="13" fill="#e5dab6"/><rect x="166" y="14" width="140" height="26" rx="13" fill="#e5dab6"/>
+  <g fill="#a24c27"><rect x="24" y="68" width="88" height="14" rx="3"/><rect x="24" y="114" width="88" height="14" rx="3"/></g>
+  <g stroke="#572e10" stroke-width="2"><line x1="86" y1="62" x2="86" y2="88"/><line x1="72" y1="108" x2="72" y2="134"/></g>
+  <rect x="176" y="54" width="120" height="76" rx="8" fill="#fefefe" stroke="#a24c27" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700">
+    <g text-anchor="middle" font-size="12.5" fill="#79641d"><text x="84" y="32">施工期間</text><text x="236" y="32">營運期間</text></g>
+    <g font-size="11" fill="#572e10"><text x="24" y="60">舊標準</text><text x="24" y="106">新標準</text></g>
+    <g font-size="11" fill="#a24c27"><text x="118" y="80">超標</text><text x="118" y="126">超標</text></g>
+    <text x="236" y="98" font-size="16" text-anchor="middle" fill="#a24c27">沒有評估</text>
+    <text x="84" y="162" font-size="12" text-anchor="middle" fill="#a24c27">沒進二階環評</text>
+    <text x="236" y="162" font-size="12" text-anchor="middle" fill="#572e10">燃煤轉備用≠免評估</text>
+  </g>
+</svg>`,h:"施工期超標，營運期沒評",p:"無論用舊標準或新標準，施工期間都超標，卻沒有依法進入二階環評。台電主張算入燃煤減量後整體排放減少，但本案開發的是燃氣機組，燃煤轉備用只是減緩措施，營運期間的空污仍應依法評估。",s:[["環境權保障基金會案件說明","https://erf.org.tw/legal-action/%E5%8F%B0%E4%B8%AD%E9%9B%BB%E5%BB%A0%E7%AC%AC%E4%BA%8C%E6%9C%9F%E6%96%B0%E5%BB%BA%E7%87%83%E6%B0%A3%E6%A9%9F%E7%B5%84/"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="示意圖：台中、彰化、南投同屬中部空品區，中火的空污會擴散，環評時空污量可相互抵換，三地居民都是法律上的利害關係人。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <rect x="14" y="24" width="292" height="144" rx="18" fill="#f8f6ed" stroke="#c2a952" stroke-dasharray="5 4"/>
+  <circle cx="124" cy="90" r="30" fill="#e5dab6"/><circle cx="96" cy="140" r="22" fill="#e5dab6"/><circle cx="204" cy="134" r="24" fill="#e5dab6"/>
+  <path d="M60 70Q80 62 96 70M60 84Q72 110 84 122M62 76Q140 70 184 114" fill="none" stroke="#a24c27" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M40 92V66l6-6h8v32z" fill="#79641d"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle" font-weight="700">
+    <text x="160" y="46" font-size="13" fill="#79641d">中部空品區</text>
+    <text x="48" y="108" font-size="11" fill="#572e10">中火</text>
+    <g font-size="12" fill="#572e10"><text x="124" y="95">台中</text><text x="96" y="145">彰化</text><text x="204" y="139">南投</text></g>
+    <text x="256" y="78" font-size="13" fill="#572e10">原告 10 位</text><text x="256" y="96" font-size="11" fill="#79641d">住在中彰投</text>
+  </g>
+</svg>`,h:"空污不分縣界",p:"原告是住在台中、彰化、南投的 10 位居民。部分原告住處離中火超過 10 公里，但空污會擴散，中彰投同屬「中部空品區」，環評時空污量可相互抵換，居民都是法律上的利害關係人。",s:[["公民行動影音紀錄資料庫","https://www.civilmedia.tw/archives/133950"]]}
+  ]},
+  {after:"threats",id:"climate",nav:"淨零與甲烷",kicker:"氣候",title:"蓋到 2037 年，排到 2050 年後",items:[
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="長條圖：中火 2022 年溫室氣體排放 26,548Kt；燃氣計畫 2037 年完工後仍允許排放 21,160Kt，約只減 2 成；2050 年淨零目標為零，但計畫允許繼續排放到 2050 年後。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <rect x="40" y="40" width="60" height="110" fill="#8a7a6a"/>
+  <rect x="130" y="62" width="60" height="88" fill="#c2a952"/>
+  <rect x="230" y="62" width="60" height="88" fill="none" stroke="#a24c27" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="24" y1="150" x2="304" y2="150" stroke="#572e10" stroke-width="1.5"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle" font-weight="700">
+    <text x="70" y="32" font-size="12" fill="#572e10">26,548 Kt</text>
+    <text x="160" y="54" font-size="12" fill="#572e10">21,160 Kt</text>
+    <text x="160" y="34" font-size="11" fill="#a24c27">約 −2 成</text>
+    <text x="260" y="34" font-size="11" fill="#79641d">淨零目標：0</text>
+    <text x="260" y="54" font-size="12" fill="#a24c27">仍可排放</text>
+    <text x="260" y="114" font-size="24" fill="#a24c27">?</text>
+    <g font-size="11.5" fill="#572e10"><text x="70" y="168">2022</text><text x="160" y="168">2037 完工後</text><text x="260" y="168">2050 之後</text></g>
+  </g>
+</svg>`,h:"只減 2 成，還能一直排",p:"依環境部數據，中火 2022 年溫室氣體排放 26,548Kt；燃氣計畫 2037 年完工後仍允許排放 21,160Kt，減量有限，而且可以繼續排到 2050 年後。碳捕捉、混氫燃燒的說明都只有寥寥數字。",s:[["環境權保障基金會案件說明","https://erf.org.tw/legal-action/%E5%8F%B0%E4%B8%AD%E9%9B%BB%E5%BB%A0%E7%AC%AC%E4%BA%8C%E6%9C%9F%E6%96%B0%E5%BB%BA%E7%87%83%E6%B0%A3%E6%A9%9F%E7%B5%84/"],["10.08 新聞稿","https://www.wildatheart.org.tw/posts/2626"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="《氣候變遷因應法》第 4 條訂 2050 年淨零排放、第 5 條要求逐步降低化石燃料依賴；中火的 6 座燃氣機組與 6 座備用燃煤機組卻都沒有落日計畫。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <rect x="14" y="20" width="136" height="140" rx="10" fill="#79641d"/>
+  <rect x="170" y="20" width="136" height="140" rx="10" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/>
+  <g fill="#c2a952"><circle cx="196" cy="64" r="6"/><circle cx="213" cy="64" r="6"/><circle cx="230" cy="64" r="6"/><circle cx="247" cy="64" r="6"/><circle cx="264" cy="64" r="6"/><circle cx="281" cy="64" r="6"/></g>
+  <g fill="#8a7a6a"><rect x="190" y="94" width="12" height="12" rx="2"/><rect x="207" y="94" width="12" height="12" rx="2"/><rect x="224" y="94" width="12" height="12" rx="2"/><rect x="241" y="94" width="12" height="12" rx="2"/><rect x="258" y="94" width="12" height="12" rx="2"/><rect x="275" y="94" width="12" height="12" rx="2"/></g>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle" font-weight="700">
+    <text x="82" y="44" font-size="12.5" fill="#fefefe">氣候變遷因應法</text>
+    <g font-size="11" fill="#e5dab6"><text x="82" y="74">第 4 條</text><text x="82" y="122">第 5 條</text></g>
+    <text x="82" y="92" font-size="12" fill="#fefefe">2050 淨零排放</text>
+    <text x="82" y="140" font-size="10.5" fill="#fefefe">逐步降低化石燃料依賴</text>
+    <text x="160" y="98" font-size="24" fill="#a24c27">≠</text>
+    <text x="238" y="44" font-size="12.5" fill="#572e10">中火燃氣計畫</text>
+    <g font-size="10.5" fill="#572e10"><text x="238" y="86">燃氣 6 座</text><text x="238" y="122">備用燃煤 6 座</text></g>
+    <text x="238" y="146" font-size="12" fill="#a24c27">都沒有落日計畫</text>
+  </g>
+</svg>`,h:"與《氣候變遷因應法》衝突",p:"《氣候變遷因應法》第 4 條訂下 2050 年淨零排放，第 5 條要求擬定逐步降低化石燃料依賴的中長期策略。本案新設的燃氣機組與轉備用的燃煤機組，卻都沒有落日計畫。",s:[["公民行動影音紀錄資料庫","https://www.civilmedia.tw/archives/133950"],["10.08 新聞稿","https://www.wildatheart.org.tw/posts/2626"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="甲烷 20 年內的暖化潛勢約為二氧化碳的 82 倍；化石氣在運輸、裝卸、儲存的每個環節都可能逸漏。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <rect x="56" y="28" width="3" height="16" fill="#8a7a6a"/>
+  <rect x="56" y="58" width="246" height="16" rx="3" fill="#a24c27"/>
+  <g fill="#f1ebd8" stroke="#c2a952"><rect x="14" y="108" width="80" height="34" rx="8"/><rect x="120" y="108" width="80" height="34" rx="8"/><rect x="226" y="108" width="80" height="34" rx="8"/></g>
+  <path d="M96 125h18M202 125h18" stroke="#79641d" stroke-width="2"/><path d="M112 120l6 5-6 5zM218 120l6 5-6 5z" fill="#79641d"/>
+  <g fill="#a24c27"><path d="M54 150c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z"/><path d="M160 150c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z"/><path d="M266 150c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z"/></g>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" font-weight="700">
+    <g font-size="11.5" fill="#572e10"><text x="14" y="41">CO₂</text><text x="14" y="71">甲烷</text><text x="66" y="41">1</text></g>
+    <text x="296" y="71" font-size="11.5" text-anchor="end" fill="#fefefe">82 倍（20 年）</text>
+    <text x="160" y="98" font-size="11" text-anchor="middle" fill="#572e10">每個環節都可能逸漏</text>
+    <g font-size="12" text-anchor="middle" fill="#572e10"><text x="54" y="130">運輸</text><text x="160" y="130">裝卸</text><text x="266" y="130">儲存</text></g>
+  </g>
+</svg>`,h:"甲烷逸漏，沒有評估",p:"甲烷 20 年內的暖化潛勢約為二氧化碳的 82 倍。2025 年 3 月，GHGSAT 衛星偵測到國內多處化石氣設施嚴重逸漏；同年 9 月，興達燃氣機組試運轉時因化石氣洩漏發生爆炸、火災。台電卻沒有評估甲烷逸漏的影響。",s:[["環境權保障基金會案件說明","https://erf.org.tw/legal-action/%E5%8F%B0%E4%B8%AD%E9%9B%BB%E5%BB%A0%E7%AC%AC%E4%BA%8C%E6%9C%9F%E6%96%B0%E5%BB%BA%E7%87%83%E6%B0%A3%E6%A9%9F%E7%B5%84/"],["10.08 新聞稿","https://www.wildatheart.org.tw/posts/2626"]]}
+  ]},
+  {after:"threats",id:"way-out",nav:"出路",kicker:"出路",title:"以節能與再生能源取代化石燃料",items:[
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="中火二期、協和四接、台電五接、三接二期等尚未完工的化石能源設施，應全面檢討，改以節能及再生能源取代。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <rect x="14" y="20" width="120" height="28" rx="14" fill="#79641d"/>
+  <g fill="#f1ebd8" stroke="#c2a952"><rect x="14" y="58" width="120" height="28" rx="14"/><rect x="14" y="96" width="120" height="28" rx="14"/><rect x="14" y="134" width="120" height="28" rx="14"/></g>
+  <path d="M142 92H184" stroke="#79641d" stroke-width="3"/><path d="M182 84l10 8-10 8z" fill="#79641d"/>
+  <rect x="198" y="40" width="108" height="104" rx="12" fill="#79641d"/>
+  <circle cx="252" cy="72" r="12" fill="#e5dab6"/>
+  <g stroke="#e5dab6" stroke-width="2"><path d="M252 52v-6M252 98v-6M232 72h-6M278 72h-6"/></g>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle" font-weight="700">
+    <text x="74" y="39" font-size="12" fill="#fefefe">中火二期</text>
+    <g font-size="12" fill="#572e10"><text x="74" y="77">協和四接</text><text x="74" y="115">台電五接</text><text x="74" y="153">三接二期</text></g>
+    <text x="164" y="80" font-size="11" fill="#79641d">全面檢討</text>
+    <text x="252" y="114" font-size="13" fill="#fefefe">節能</text><text x="252" y="133" font-size="13" fill="#fefefe">再生能源</text>
+  </g>
+</svg>`,h:"尚未完工的，應該全面檢討",p:"《氣候變遷因應法》第 5 條第 3 項第 2 款要求擬定逐步降低化石燃料依賴的中長期策略。中火二期等尚未完工的化石能源設施，應全面檢討，改以低碳、低污染的節能及再生能源取代，避免橋接能源成為空污與碳排的枷鎖。",s:[["12.15 新聞稿","https://www.wildatheart.org.tw/posts/2646"]]},
+   {img:`<svg viewBox="0 0 320 180" role="img" aria-label="地熱可以 24 小時發電，不是間歇性能源，不需以橋接為由讓化石燃料延命。">
+  <rect width="320" height="180" fill="#fefefe"/>
+  <circle cx="84" cy="90" r="54" fill="#f8f6ed" stroke="#79641d" stroke-width="4"/>
+  <g stroke="#c2a952" stroke-width="2"><path d="M84 40v8M84 132v8M34 90h8M126 90h8"/></g>
+  <rect x="148" y="112" width="166" height="30" rx="15" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/>
+  <g font-family="'Noto Sans TC','PingFang TC',sans-serif" text-anchor="middle" font-weight="700">
+    <text x="84" y="98" font-size="30" fill="#79641d">24</text><text x="84" y="118" font-size="11" fill="#572e10">小時</text>
+    <text x="236" y="62" font-size="17" fill="#572e10">地熱</text>
+    <text x="236" y="86" font-size="11.5" fill="#79641d">不是間歇性能源</text>
+    <text x="231" y="132" font-size="10.5" fill="#a24c27">✕ 以「橋接」讓化石燃料延命</text>
+  </g>
+</svg>`,h:"中火除役，以再生能源替代",p:"2023 年，當時的總統參選人提出中火應陸續除役、積極用再生能源取代。蠻野投書主張，同樣的標準也應適用其他化石燃料電廠：地熱可以 24 小時發電，不需以「橋接」為藉口，讓化石燃料延命。",s:[["投書｜中火除役以再生能源替代，協和也應轉再生","https://www.wildatheart.org.tw/posts/2098"]]}
+  ]}
+ ],
  tl:[
   {d:"2018",k:"背景",t:"台電推行以氣代煤，提出中火燃氣一期、二期計畫",p:"一期 2,600MW、二期 5,500MW；中火現有燃油及燃煤總裝置容量 5,780MW。",pr:"2626",prl:"見新聞稿"},
-  {d:"2024",k:"背景",big:1,t:"燃氣二期快速通過一階環評，地方居民提起行政訴訟",p:"只開了一次專案小組、一次環評大會就通過。居民委由環境權保障基金會與蠻野的專職律師提告。",pr:"2626",prl:"見新聞稿"},
+  {d:"2024/10/30",k:"審查",big:1,t:"燃氣二期在環評大會通過一階環評",p:"只開了一次專案小組、一次環評大會；大會沒有表決也沒有共識決，主席就宣布通過，審議時用的還是修正前的舊空品標準。",pr:"2626",prl:"見新聞稿"},
+  {d:"2025/07/11",k:"背景",big:1,t:"中彰投 10 位居民對環境部提起行政訴訟",p:"訴願遭駁回後，居民委由環境權保障基金會與蠻野的專職律師，向臺北高等行政法院請求撤銷燃氣二期環評結論。"},
   {d:"2026/03/04",k:"開庭・判決",t:"開庭"},
   {d:"2026/03/18",k:"審查",t:"台中電廠第二期新建燃氣機組計畫影響說明會"},
   {d:"2026/05/06",k:"開庭・判決",t:"開庭"},
   {d:"2026/08/06",k:"開庭・判決",t:"言詞辯論庭",p:"指出環評大會沒有表決也沒有共識決，主席就逕行通過；台電用較寬鬆的空品標準送審，也沒有評估營運期間的空污。"},
   {d:"2026/10/08",k:"開庭・判決",big:1,t:"地方居民成功撤銷全球最大火力發電廠環評許可",p:"臺北高等行政法院判決撤銷中火燃氣二期的環評結論。",pr:"2626"},
+  {d:"2026/12/15",k:"新聞稿・聲明",t:"呼籲全面檢討中火二期等尚未完工的化石能源設施",p:"依《氣候變遷因應法》逐步降低化石燃料依賴，改以節能及再生能源取代。",pr:"2646",prl:"見新聞稿"}
  ],
  cta:"讓這場勝訴被更多人看見"
 });
@@ -895,43 +1262,58 @@ PJ.push({
   nav:"什麼是諮商同意",
   kicker:"制度解說",
   title:"什麼是原住民族「諮商同意權（FPIC）」？",
-  lede:"源自聯合國《原住民族權利宣言》（UNDRIP）與我國《原住民族基本法》第 21 條：凡在原住民族土地、部落及其周邊一定範圍內從事開發或資源利用，應在計畫動工與處分做成前，向部落提供完整、可理解的資訊並取得自主集體同意。",
+  lede:"源自聯合國《原住民族權利宣言》與我國《原住民族基本法》第 21 條：政府或私人在原住民族土地或部落周邊一定範圍內，從事土地開發、資源利用、生態保育或學術研究，應諮商並取得部落同意或參與，原住民並得分享相關利益。部落同意，由部落會議議決。",
   items:[
    {
     img:`<svg viewBox="0 0 160 80" role="img" aria-label="在開發動工與處分前，先由部落圍坐閱覽完整資訊並自主討論"><rect width="160" height="80" fill="#f7e8df"/><line x1="16" y1="22" x2="144" y2="22" stroke="#d88a68" stroke-width="2" stroke-dasharray="3 3"/><circle cx="34" cy="22" r="5" fill="#a24c27"/><text x="34" y="13" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">充分知情</text><circle cx="80" cy="22" r="5" fill="#a24c27"/><text x="80" y="13" font-size="8" font-weight="700" fill="#a24c27" text-anchor="middle">事前討論</text><circle cx="126" cy="22" r="5" fill="#d88a68"/><text x="126" y="13" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">開發審查</text><ellipse cx="80" cy="63" rx="42" ry="8" fill="#fefefe" stroke="#a24c27" stroke-width="1.3"/><rect x="64" y="57" width="32" height="10" rx="2" fill="#f7e8df" stroke="#a24c27" stroke-width="1"/><g fill="#a24c27"><circle cx="44" cy="49" r="5.5"/><circle cx="66" cy="45" r="5.5"/><circle cx="94" cy="45" r="5.5"/><circle cx="116" cy="49" r="5.5"/></g></svg>`,
     h:"自由、事前且知情（Free, Prior, Informed）",
-    p:"「事前」是指在環評或開發許可核發之前，而非工程既成事實後才補辦說明；「知情」要求開發單位提供對等、白話且包含健康與環境風險評估的完整資料，不得以專業術語或資訊碎片化敷衍程序。",
+    p:"《原住民族權利宣言》第 32 條要求，國家在批准影響原住民族土地與資源的開發前，應透過原住民族自己的代表機構誠意協商，取得自由知情同意。重點不只是何時開會，而是整個過程是否真正自由、事前、知情：申請人的計畫內容、利益分享與共同參與管理的方式，都應先交給部落。",
     s:[
-     ["蠻野諮商同意辦法修法建言","https://www.wildatheart.org.tw/posts/2458"],
-     ["博碩士論文・原民傳統領域與開發衝突研究（陳姿聿，2022）","https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22110MCU00653005%22.&searchmode=basic"]
+     ["蠻野〈台灣諮商同意的現況與展望〉簡報（2025.01）",""],
+     ["〈部落會議、社區規程與原住民族參與空間〉講座簡報（2026.04.17）",""],
+     ["蠻野諮商同意辦法修法建言","https://www.wildatheart.org.tw/posts/2458"]
     ]
    },
    {
     img:`<svg viewBox="0 0 160 80" role="img" aria-label="山脈與沖積扇相連的傳統領域不應依公有或私有地界切割"><rect width="160" height="80" fill="#f7e8df"/><path d="M0 80V44L34 20L66 42L98 22L134 40L160 30V80Z" fill="#d88a68"/><path d="M12 66C48 54 112 54 148 66" fill="none" stroke="#fefefe" stroke-width="2"/><line x1="80" y1="26" x2="80" y2="74" stroke="#a24c27" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="80" cy="50" r="10" fill="#fefefe" stroke="#a24c27" stroke-width="1.6"/><path d="M75 45L85 55M85 45L75 55" stroke="#a24c27" stroke-width="1.8"/><text x="44" y="74" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">私有地</text><text x="116" y="74" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">公有地</text></svg>`,
     h:"傳統領域不區分公、私有土地",
-    p:"過去《劃設辦法》將傳統領域限於公有地，使工廠周邊私有地開發得以繞過部落。最高行政法院 112 上 487 號判決已確認，環境衝擊與部落生活範圍並不會在公私地界線前停下，傳統領域涵蓋整體既有文化與生活空間。",
+    p:"2017 年的《劃設辦法》把傳統領域限定為公有土地，排除私有地。最高行政法院 112 年度上字第 487 號判決認定，這項限制違反法律保留原則，也逾越了《原住民族基本法》第 21 條第 4 項的授權範圍。傳統領域早於現代的土地登記制度，形成時本來就沒有公私之分。",
     s:[
+     ["最高行政法院 112 年度上字第 487 號判決（PDF）","https://laws.gov.taipei/law/Judge/JudgeExport/F,112,%E4%B8%8A,487,001?type=7"],
      ["中央社・112 上 487 號判決報導","https://www.cna.com.tw/news/asoc/202506250392.aspx"],
-     ["報導者・環境與原住民族權益報導","https://www.twreporter.org/"]
+     ["〈台泥和平廠代燒垃圾與諮商同意行使範圍〉地理論壇簡報（2026.04.18）",""]
     ]
    },
    {
     img:`<svg viewBox="0 0 160 80" role="img" aria-label="水泥窯與氣化爐代燒生活垃圾帶來新增污染類型，應重新辦理環評與諮商"><rect width="160" height="80" fill="#f7e8df"/><rect x="17" y="34" width="22" height="36" rx="2" fill="#d88a68"/><rect x="45" y="26" width="20" height="44" rx="2" fill="#a24c27"/><path d="M49 20C51 14 59 14 61 20" fill="none" stroke="#a24c27" stroke-width="1.5"/><path d="M75 48H91" stroke="#a24c27" stroke-width="2"/><path d="M86 43L93 48L86 53" fill="none" stroke="#a24c27" stroke-width="1.8"/><text x="123" y="28" font-size="8.5" font-weight="700" fill="#5c2713" text-anchor="middle">重辦環評</text><rect x="103" y="36" width="40" height="34" rx="5" fill="#fefefe" stroke="#a24c27" stroke-width="1.5"/><text x="123" y="56" font-size="7.5" font-weight="700" fill="#a24c27" text-anchor="middle">新污染</text></svg>`,
     h:"變更性質與風險時，應重辦環評與諮商",
-    p:"台泥和平廠從採礦製水泥轉為以氣化爐搭配水泥窯代燒每日 150 公噸以上生活垃圾，增加戴奧辛與揮發性有機物等未知風險，與最初設廠核准的污染類型不同，不能只靠「環差」過關而免除部落的再同意。",
+    p:"已核定的開發計畫要變更時，只有產業類別不變、污染總量不超過原核定量，才能用環境差異分析代替重新環評。台泥和平廠新設的再生資源利用中心，以氣化爐搭配水泥窯處理垃圾，屬於廢棄物再利用，與原本的水泥產業不同；基地位在沿海地區自然環境保護計畫的一般保護區、面積超過 1 公頃，和平廠區加上新設中心累計更達 56.3 公頃，都已達應實施環評的標準。",
     s:[
-     ["公視新聞・台泥和平廠爭議報導","https://news.pts.org.tw/article/836336"],
-     ["蠻野・要求重辦環評起訴新聞稿","https://www.wildatheart.org.tw/posts/1822"]
+     ["〈台泥和平廠代燒垃圾與諮商同意行使範圍〉地理論壇簡報（2026.04.18）",""],
+     ["蠻野・要求重辦環評起訴新聞稿","https://www.wildatheart.org.tw/posts/1822"],
+     ["公視新聞・台泥和平廠爭議報導","https://news.pts.org.tw/article/836336"]
     ]
    },
    {
     img:`<svg viewBox="0 0 160 80" role="img" aria-label="部落主體與對等協商的天平與守護之眼"><rect width="160" height="80" fill="#f7e8df"/><polygon points="80,14 114,34 80,54 46,34" fill="#fefefe" stroke="#a24c27" stroke-width="1.8"/><polygon points="80,22 98,34 80,46 62,34" fill="#d88a68"/><circle cx="80" cy="34" r="5" fill="#a24c27"/><line x1="28" y1="66" x2="132" y2="66" stroke="#a24c27" stroke-width="1.6"/><circle cx="36" cy="66" r="3" fill="#a24c27"/><circle cx="80" cy="66" r="3" fill="#a24c27"/><circle cx="124" cy="66" r="3" fill="#a24c27"/></svg>`,
-    h:"尊重部落自主決議與對等對話",
-    p:"諮商同意的本質是讓部落族人依自身文化脈絡與部落會議機制決定「同意、附條件同意或不同意」，並保有拒絕權與利益分享空間，而非由開發商主導宣傳或簡化為出席簽到。",
+    h:"由部落主導議事，可以附條件同意",
+    p:"鄉公所的角色是協助開會，議事應由部落依章程主導：何時開會、程序、申請案的性質、需要哪些資訊、議程與表決方式，都由部落決定。同意也不必一次全給，可以限定期限、分項同意、限制轉讓，或要求周邊地主同意。以礦業為例，相關公告草案讓部落與礦業權者共同訂定同意的效期，期滿前須重新進行諮商同意程序。",
     s:[
-     ["蠻野・更一審開庭記者會訴求","https://www.wildatheart.org.tw/posts/2633"],
-     ["博碩士論文・原住民族土地共管與程序探討（張哲源，2018）","https://ndltd.ncl.edu.tw/"]
+     ["〈部落會議、社區規程與原住民族參與空間〉講座簡報（2026.04.17）",""],
+     ["蠻野・更一審開庭記者會訴求","https://www.wildatheart.org.tw/posts/2633"]
     ]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="德卡倫部落會議議決同意事項：部落全體家戶代表過半數出席，出席者過半數贊成才通過；說明會前，部落會議先確認申請資訊是否充足"><rect width="160" height="80" fill="#f7e8df"/><g font-size="7.5" fill="#5c2713"><text x="10" y="16">家戶代表出席</text><text x="10" y="40">出席者贊成</text></g><rect x="66" y="9" width="84" height="9" rx="4.5" fill="#fefefe" stroke="#d88a68"/><rect x="66" y="9" width="48" height="9" rx="4.5" fill="#a24c27"/><rect x="66" y="33" width="84" height="9" rx="4.5" fill="#fefefe" stroke="#d88a68"/><rect x="66" y="33" width="48" height="9" rx="4.5" fill="#a24c27"/><path d="M108 6V46" stroke="#5c2713" stroke-width="1" stroke-dasharray="2 2"/><text x="108" y="54" font-size="7" font-weight="700" fill="#5c2713" text-anchor="middle">過半數</text><rect x="10" y="60" width="140" height="14" rx="7" fill="#a24c27"/><text x="80" y="70" font-size="7.5" font-weight="700" fill="#fefefe" text-anchor="middle">德卡倫：先確認申請資訊是否充足</text></svg>`,
+    h:"部落會議怎麼決定",
+    p:"以德卡倫部落會議為例：同意事項須由部落全體原住民家戶代表過半數出席、出席者過半數贊成才通過，原則上不記名投票。一般流程是申請人經鄉公所把資訊轉給部落會議，部落會議在 15 天前通知、召開說明會，再表決；德卡倫多了一道步驟，先開會確認申請人提供的資訊是否充足，不足就退回補件。",
+    s:[["蠻野〈台灣諮商同意的現況與展望〉簡報（2025.01）",""]]
+   },
+   {
+    img:`<svg viewBox="0 0 160 80" role="img" aria-label="全國 737 個部落、550 個已成立的部落會議，原民會只有一位承辦人"><rect width="160" height="80" fill="#f7e8df"/><g text-anchor="middle"><text x="30" y="40" font-size="20" font-weight="700" fill="#a24c27">737</text><text x="30" y="54" font-size="7.5" fill="#5c2713">部落</text><text x="80" y="40" font-size="20" font-weight="700" fill="#a24c27">550</text><text x="80" y="54" font-size="7.5" fill="#5c2713">部落會議</text><text x="130" y="40" font-size="20" font-weight="700" fill="#5c2713">1</text><text x="130" y="54" font-size="7.5" fill="#5c2713">位承辦人</text></g><path d="M54 30V52M104 30V52" stroke="#d88a68" stroke-width="1"/><text x="80" y="72" font-size="7" fill="#5c2713" text-anchor="middle">原民會綜合規劃處</text></svg>`,
+    h:"制度的缺口與修法方向",
+    p:"實務上，部落會議章程常直接套用原民會範本，會議也多半只為第 21 條的同意事項召開；全國 737 個部落、550 個已成立的部落會議，原民會只由一位承辦人負責。修法方向包括：刪除第 21 條的「公有」二字、部落周邊範圍可參考環評的 10 公里標準，以及在鄉公所派駐受過訓練的專人，協助並記錄部落會議。",
+    s:[["蠻野〈台灣諮商同意的現況與展望〉簡報（2025.01）",""]]
    }
   ]
  },
@@ -980,7 +1362,7 @@ PJ.push({
    {f:"11-1229.jpg",c:"遠眺和平車站本體與工業運輸動線"},
    {f:"11-1230.jpg",c:"台泥運礦專用鐵道與貨運列車"}]}
  ]}],
- extraSrc:"中央社、公視新聞、報導者及臺灣博碩士論文研究",
+ extraSrc:"中央社、公視新聞，以及 2025–2026 年諮商同意研究與講座簡報",
  cta:"讓部落的聲音被聽見"
 });
 PJ.push({
