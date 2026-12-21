@@ -26,7 +26,7 @@ const PROJECTS=[
  {id:"mining",th:"indig",t:"礦業法修法・還我土地",en:"Mining Act Reform & Return Our Land"},
  {id:"nuclear",th:"energy",t:"非核家園・核電公投",en:"Nuclear-Free Homeland & Referendum",hasEn:true},
  {id:"kehe",th:"energy",t:"協和電廠・反協和四接",en:"Hsieh-Ho Power Plant & 4th Terminal",hasEn:true},
- {id:"onshore-wind",th:"energy",t:"陸域風機・能源轉型不犧牲地方",en:"Onshore Wind Turbines & Community Protections"},
+ {id:"onshore-wind",th:"energy",t:"陸域風機・能源轉型不犧牲地方",en:"Onshore Wind Turbines & Community Protections",hasEn:true},
  {id:"shalun",th:"land",t:"南科沙崙園區・拒水電怪獸",en:"Shalun Science Park Expansion"},
  {id:"erlin",th:"land",t:"二林精機・守住台糖農地",en:"Erlin Precision Machinery Park"},
  {id:"qiaotou",th:"land",t:"守護森林與都市林",en:"Qiaotou Forest & Urban Woodlands"},
