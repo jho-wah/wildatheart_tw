@@ -27,15 +27,15 @@ window.P={
    {img:`<svg viewBox="0 0 160 80" role="img" aria-label="新城山礦場從 776 公尺開採至僅剩 135 公尺，挖掉超過一座台北 101 的高度 509 公尺"><rect width="160" height="80" fill="#f7e8df"/><line x1="12" y1="68" x2="148" y2="68" stroke="#c89e8a" stroke-width="1.2"/><path d="M18 68L48 14L82 68Z" fill="none" stroke="#d88a68" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M18 68L25 56L75 56L82 68Z" fill="#a24c27"/><text x="49" y="12" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">原高 776 m</text><text x="49" y="65" font-size="7.5" font-weight="700" fill="#fefefe" text-anchor="middle">僅剩 135 m</text><rect x="108" y="23" width="12" height="45" fill="#d88a68" rx="1"/><rect x="112" y="15" width="4" height="8" fill="#d88a68"/><text x="114" y="12" font-size="7.5" fill="#5c2713" text-anchor="middle">101 (509m)</text><text x="114" y="76" font-size="7" fill="#a24c27" font-weight="700" text-anchor="middle">挖掉逾一座 101</text></svg>`,
     h:"776 公尺挖剩 135 公尺，10 年內恐將開採殆盡",
     p:"新城山礦場目前大理石可採總量約 2,000 萬公噸，依近年年均近 400 萬公噸計算，將在 10 年內開採完畢。然而去年 6 月曾發生爆破飛石落入礦下玻士岸部落民宅，礦場上方仍具大規模崩塌潛勢；未來關礦後誰負責水土保持、地質安全與防災保全，亞泥與地礦中心必須明確交代。",
-    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）",""]]},
+    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）","https://wildatheart.org.tw/posts/2647"]]},
    {img:`<svg viewBox="0 0 160 80" role="img" aria-label="本次環評僅列入無人機空拍與地動儀，遺漏 UAV-LiDAR、InSAR 與雙軸傾斜儀"><rect width="160" height="80" fill="#f7e8df"/><rect x="10" y="14" width="62" height="52" rx="6" fill="#fefefe" stroke="#d88a68" stroke-width="1.4"/><text x="41" y="28" font-size="7.5" font-weight="700" fill="#5c2713" text-anchor="middle">目前環評納入</text><text x="41" y="43" font-size="8" fill="#5c2713" text-anchor="middle">無人機空拍</text><text x="41" y="56" font-size="8" fill="#5c2713" text-anchor="middle">地動儀</text><rect x="82" y="14" width="68" height="52" rx="6" fill="#fefefe" stroke="#a24c27" stroke-width="1.6" stroke-dasharray="3 2"/><text x="116" y="28" font-size="7.5" font-weight="700" fill="#a24c27" text-anchor="middle">環評書件遺漏</text><text x="116" y="41" font-size="7.2" fill="#a24c27" font-weight="700" text-anchor="middle">UAV-LiDAR</text><text x="116" y="52" font-size="7.2" fill="#a24c27" font-weight="700" text-anchor="middle">InSAR</text><text x="116" y="63" font-size="7.2" fill="#a24c27" font-weight="700" text-anchor="middle">雙軸傾斜儀</text></svg>`,
     h:"關鍵邊坡監測未納入環評保護對策",
     p:"本次環評書件中，亞泥僅將「無人機空拍」與「地動儀」列為地質安全對策；三方會談邊坡監測小組決議的 UAV-LiDAR、InSAR 與雙軸傾斜儀均未納入。礦業風險不會隨關礦消失，不應依環評法施行細則第 37 條停止監測，監測結果也應完整公開並確實轉譯給部落族人。",
-    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）",""]]},
+    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）","https://wildatheart.org.tw/posts/2647"]]},
    {img:`<svg viewBox="0 0 160 80" role="img" aria-label="土地返還不應以簽訂續租租約為前提，並應回復可耕種狀態"><rect width="160" height="80" fill="#f7e8df"/><rect x="12" y="22" width="52" height="36" rx="6" fill="#fefefe" stroke="#d88a68" stroke-width="1.4"/><text x="38" y="38" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">返還</text><text x="38" y="50" font-size="8" font-weight="700" fill="#5c2713" text-anchor="middle">原保地</text><line x1="68" y1="40" x2="92" y2="40" stroke="#a24c27" stroke-width="2"/><path d="M76 34L84 46M84 34L76 46" stroke="#a24c27" stroke-width="2.2"/><rect x="96" y="22" width="52" height="36" rx="6" fill="#a24c27"/><text x="122" y="38" font-size="7.5" font-weight="700" fill="#fefefe" text-anchor="middle">拒絕綁定</text><text x="122" y="50" font-size="7.5" font-weight="700" fill="#fefefe" text-anchor="middle">續租合約</text><text x="80" y="72" font-size="7" fill="#5c2713" text-anchor="middle">關礦前 4 年協商轉型與再利用</text></svg>`,
     h:"土地返還不能綁定續租，更要回復可耕作",
     p:"2024 年原民會依「土地真相調查報告」擬訂「原住民保留地權利回復計畫」，卻要求族人先同意續租給亞泥才能領回權狀。我們主張返還不應以簽租約為前提，原本可耕種的土地須回復至可耕作狀態（非僅植生綠化），並於關礦前 4 年協商轉型計畫與提撥後續監測基金。",
-    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）",""]]}
+    s:[["「採礦 50 年，亞泥首次環評」聯合新聞稿（2026.12.22）","https://wildatheart.org.tw/posts/2647"]]}
   ]
  }],
  home:{id:"now",nav:"補辦進度",kicker:"修法之後",title:"有提出，不等於已完成",lede:"2023 年《礦業法》修正後，位在原住民族土地上、過去沒有辦理諮商同意的既有礦場，都要補辦。",items:[
@@ -91,7 +91,7 @@ window.P={
   {d:"2026/09/03",k:"會議",big:1,t:"與地礦中心、原民會開會：礦場展延諮商同意爭議",p:"地礦中心說明 64 礦應補辦，40 礦完成、24 礦辦理中。我們要求公開逐案進度，並釐清部落在礦場持續開發期間如何要求重新說明。"},
   {d:"2026/09/22",k:"會議",t:"華隆大理石礦場說明會（克尼布部落會議）"},
   {d:"2026/10/30",k:"開庭・判決",t:"亞泥案部落會議決議訴訟宣判：北高行駁回",p:"法院認為部落會議決議屬事實行為，應在經濟部展限處分的爭訟中一併審查諮商同意程序。",pr:"https://news.ltn.com.tw/news/society/breakingnews/5636098",prl:"自由時報",inIssue:false},
-  {d:"2026/12/22",k:"記者會",big:1,t:"「採礦 50 年，亞泥首次環評」環評前記者會（09:30–10:00）",p:"蠻野與地球公民基金會、反亞泥還我土地自救會共同提出呼籲：將三方會談邊坡監測（UAV-LiDAR、InSAR、雙軸傾斜儀）與土地返還承諾納入環評管制，並拒絕以續租作為土地返還前提。",inIssue:false},
+  {d:"2026/12/22",k:"記者會",big:1,t:"「採礦 50 年，亞泥首次環評」環評前記者會（09:30–10:00）",p:"蠻野與地球公民基金會、反亞泥還我土地自救會共同提出呼籲：將三方會談邊坡監測（UAV-LiDAR、InSAR、雙軸傾斜儀）與土地返還承諾納入環評管制，並拒絕以續租作為土地返還前提。",pr:"2647",prl:"新聞稿",inIssue:false},
   {d:"2026/12/22",k:"審查",big:1,t:"亞泥新城山礦場補辦環評第一次審查會（10:00–12:00）",p:"2023 年《礦業法》修法後大型礦場補辦環評首案，開採超過 50 年來首次公開環境衝擊與保護對策，接受環評委員審查與公民監督。",inIssue:false}
  ],
  extraSrc:"中央社、自由時報報導，以及 2026.12.22「採礦 50 年，亞泥首次環評」聯合新聞稿與亞泥新城山礦場開發大事記",
